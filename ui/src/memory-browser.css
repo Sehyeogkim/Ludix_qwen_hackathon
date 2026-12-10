@@ -524,3 +524,15 @@
     transition: none !important;
   }
 }
+
+/* 2026-12-10: tabs, raw view, sortable headers */
+.memory-db-tabs { display: inline-flex; gap: 2px; padding: 2px; border-radius: 7px; background: rgba(127,127,127,.18); }
+.memory-db-tab { border: 0; background: transparent; color: inherit; font: 600 13px/1 inherit; padding: 7px 14px; border-radius: 5px; cursor: pointer; }
+.memory-db-tab[aria-pressed="true"] { background: #f0b429; color: #081a2b; }
+.memory-db-raw { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 5px; padding: 6px 10px; cursor: pointer; font-size: 12px; }
+.memory-db-raw:disabled { opacity: .35; cursor: default; }
+.memory-db-rawview { margin: 0; padding: 14px; white-space: pre-wrap; font: 12px/1.55 ui-monospace, monospace; }
+.memory-db-sortable button { all: unset; cursor: pointer; font-weight: 700; }
+.memory-db-sortable button:hover { text-decoration: underline; }
+.memory-db-table-list, .memory-db-sqlite-list { display: grid; gap: 2px; margin-bottom: 10px; }
+.memory-db-table-list .memory-db-table-name { text-align: left; font-size: 12px; }

@@ -4,8 +4,12 @@ import sqliteWasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 import "./memory-browser.css";
 
 let sqlitePromise;
-const INITIAL_SQL =
-  "SELECT id, layer, pattern, recovered, utility\nFROM memories\nLIMIT 100;";
+const TAB_SQL = {
+  md: "SELECT line, section, failure_type, object, stat, text\nFROM memory_md\nORDER BY line;",
+  autorag:
+    "SELECT id, layer, failure_type, object, recovered, final_success, utility, lesson, text\nFROM cards\nWHERE failure_type = 'grasp_miss'\nORDER BY utility DESC\nLIMIT 500;",
+};
+const INITIAL_SQL = TAB_SQL.md;
 const PAGE_SIZE = 50;
 const MAX_ROWS = 2000;
 const quote = (s) => `'${String(s).replace(/'/g, "''")}'`;
@@ -113,8 +117,27 @@ export function createMemoryBrowser({
     title,
   );
   const headActions = node("div", "memory-db-head-actions");
-  headActions.append(node("span", "memory-db-readonly", "READ ONLY · SQLite"));
-  const closeButton = node("button", "memory-db-close", "닫기 · Esc");
+  const tabs = node("nav", "memory-db-tabs");
+  tabs.setAttribute("aria-label", "기억 종류");
+  const tabButtons = {};
+  for (const [key, label] of [
+    ["md", "memory.md"],
+    ["autorag", "AutoRAG"],
+  ]) {
+    const b = node("button", "memory-db-tab", label);
+    b.type = "button";
+    b.dataset.tab = key;
+    tabButtons[key] = b;
+    tabs.append(b);
+  }
+  const rawButton = node("button", "memory-db-raw", "원문 보기");
+  rawButton.type = "button";
+  headActions.append(
+    tabs,
+    rawButton,
+    node("span", "memory-db-readonly", "READ ONLY · SQLite"),
+  );
+  const closeButton = node("button", "memory-db-close", "← 돌아가기");
   closeButton.type = "button";
   closeButton.setAttribute("aria-label", "기억 사서함 닫기");
   headActions.append(closeButton);
@@ -128,26 +151,13 @@ export function createMemoryBrowser({
   const body = node("div", "memory-db-body");
   const schema = node("aside", "memory-db-schema");
   schema.setAttribute("aria-label", "기억 테이블과 필터");
-  schema.append(node("strong", "memory-db-schema-heading", "TABLES"));
-  const tableButton = node("button", "memory-db-table-name", "▦ memories");
+  const tableList = node("div", "memory-db-table-list");
+  schema.append(tableList);
+  const tableButton = node("button", "memory-db-table-name", "▦ cards");
   tableButton.type = "button";
-  schema.append(tableButton);
-  for (const [name, type] of [
-    ["id", "TEXT"],
-    ["layer", "TEXT"],
-    ["pattern", "TEXT"],
-    ["recovered", "INTEGER"],
-    ["utility", "REAL"],
-    ["text", "TEXT"],
-    ["source", "TEXT"],
-    ["target", "TEXT"],
-    ["failure_type", "TEXT"],
-    ["method", "TEXT"],
-  ]) {
-    const col = node("div", "memory-db-column");
-    col.append(node("span", "", name), node("small", "", type));
-    schema.append(col);
-  }
+  schema.append(node("strong", "memory-db-schema-heading", "memory.sqlite (원본 행 수)"));
+  const sqliteList = node("div", "memory-db-sqlite-list");
+  schema.append(sqliteList);
   schema.append(node("strong", "memory-db-schema-heading", "CARD LAYERS"));
   const layers = node("div", "memory-db-layers");
   schema.append(layers);
@@ -167,20 +177,20 @@ export function createMemoryBrowser({
   for (const [value, label] of [
     ["", "SQL 예제…"],
     [
-      "SELECT id, layer, pattern, recovered, utility FROM memories LIMIT 100;",
-      "카드 100개 조회",
+      "SELECT line, section, failure_type, object, stat, text FROM memory_md ORDER BY line;",
+      "memory.md 전체",
     ],
     [
-      "SELECT layer, COUNT(*) AS cards FROM memories GROUP BY layer ORDER BY cards DESC;",
+      "SELECT layer, COUNT(*) AS cards FROM cards GROUP BY layer ORDER BY cards DESC;",
       "카드 종류별 집계",
     ],
     [
-      "SELECT id, layer, utility, target FROM memories WHERE recovered = 1 ORDER BY utility DESC LIMIT 100;",
-      "복구 관측 카드",
+      "SELECT situation_key, method, n, n_recovered, utility FROM situation_methods ORDER BY utility DESC;",
+      "상황별 방법 utility",
     ],
     [
-      "SELECT id, failure_type, target, text FROM memories WHERE failure_type = 'grasp_miss' LIMIT 100;",
-      "헛손질 기억 조회",
+      "SELECT * FROM cards WHERE failure_type = 'grasp_miss' ORDER BY utility DESC LIMIT 200;",
+      "grasp_miss 카드 (utility 순)",
     ],
   ]) {
     const opt = node("option", "", label);
@@ -194,12 +204,12 @@ export function createMemoryBrowser({
   );
   queryPanel.append(queryLabel, editor, queryTools);
   const filterBar = node("div", "memory-db-filter-bar");
-  const searchLabel = node("label", "", "카드 검색");
+  const searchLabel = node("label", "", "필터");
   searchLabel.htmlFor = "memory-db-search";
   const search = node("input", "memory-db-search");
   search.id = "memory-db-search";
   search.type = "search";
-  search.placeholder = "카드 ID, 물체, 실패, 내용";
+  search.placeholder = "필터: ID, 물체, 실패 유형, 내용";
   const searchButton = node("button", "", "검색");
   searchButton.type = "button";
   filterBar.append(searchLabel, search, searchButton);
@@ -233,6 +243,10 @@ export function createMemoryBrowser({
     cardsById = new Map(),
     results = { columns: [], values: [] },
     page = 0,
+    sort = { col: -1, dir: 1 },
+    activeTab = "md",
+    rawText = "",
+    showRaw = false,
     truncated = false,
     destroyed = false,
     focusReturn;
@@ -243,16 +257,22 @@ export function createMemoryBrowser({
     searchButton.disabled = busy;
     preset.disabled = busy;
     tableButton.disabled = busy;
+    rawButton.disabled = busy || activeTab !== "md";
     editor.disabled = busy;
   };
   setBusy(true);
+  tabButtons.md.setAttribute("aria-pressed", "true");
+  tabButtons.autorag.setAttribute("aria-pressed", "false");
   function renderDetail(row, columns = []) {
     detail.replaceChildren(node("h3", "", "카드 상세"));
     const id = columns.indexOf("id"),
-      memory = id >= 0 ? cardsById.get(String(row[id])) : null;
+      memory =
+        id >= 0 && columns.includes("layer")
+          ? cardsById.get(String(row[id]))
+          : null;
     if (!memory) {
       detail.append(
-        node("p", "memory-db-empty", "집계 결과 또는 ID가 없는 행입니다."),
+        node("p", "memory-db-empty", "선택한 행의 모든 열입니다."),
         node(
           "pre",
           "memory-db-record",
@@ -269,7 +289,14 @@ export function createMemoryBrowser({
     const attrs = node("dl", "memory-db-attributes");
     for (const [label, val] of [
       ["종류", memory.layer],
-      ["패턴", memory.pattern],
+      [
+        "최종 성공",
+        memory.final_success == null
+          ? "미기재"
+          : memory.final_success
+            ? "예"
+            : "아니요",
+      ],
       [
         "복구 관측",
         memory.recovered == null
@@ -281,19 +308,29 @@ export function createMemoryBrowser({
       ["utility", memory.utility ?? "미기재"],
       ["대상", memory.target || "미기재"],
       ["실패 유형", memory.failure_type || "미기재"],
-      ["출처", memory.source || "미기재"],
+
     ])
       attrs.append(node("dt", "", label), node("dd", "", val));
     detail.append(
       attrs,
       node("h4", "", "원본 기억 내용"),
-      node("pre", "memory-db-record", memory.text || "내용 미기재"),
+      node(
+        "pre",
+        "memory-db-record",
+        memory.lesson || memory.text || "내용 미기재",
+      ),
     );
   }
   function renderResults() {
     const pages = Math.max(1, Math.ceil(results.values.length / PAGE_SIZE));
     page = Math.max(0, Math.min(page, pages - 1));
     resultBox.replaceChildren();
+    if (showRaw) {
+      resultBox.append(node("pre", "memory-db-rawview", rawText));
+      pageText.textContent = "memory.md 원문";
+      previous.disabled = next.disabled = true;
+      return;
+    }
     if (!results.columns.length || !results.values.length)
       resultBox.append(
         node(
@@ -313,11 +350,24 @@ export function createMemoryBrowser({
       const thead = node("thead"),
         tr = node("tr");
       tr.append(node("th", "memory-db-rownum", "#"));
-      for (const c of results.columns) {
-        const th = node("th", "", c);
+      results.columns.forEach((c, ci) => {
+        const th = node("th", "memory-db-sortable");
         th.scope = "col";
+        const b = node(
+          "button",
+          "",
+          c + (sort.col === ci ? (sort.dir > 0 ? " ▲" : " ▼") : ""),
+        );
+        b.type = "button";
+        b.title = "눌러서 정렬";
+        b.addEventListener("click", () => sortBy(ci));
+        th.setAttribute(
+          "aria-sort",
+          sort.col === ci ? (sort.dir > 0 ? "ascending" : "descending") : "none",
+        );
+        th.append(b);
         tr.append(th);
-      }
+      });
       tr.append(node("th", "", "상세"));
       thead.append(tr);
       table.append(thead);
@@ -360,7 +410,35 @@ export function createMemoryBrowser({
     previous.disabled = page === 0;
     next.disabled = page >= pages - 1;
   }
+  function sortBy(ci) {
+    sort = { col: ci, dir: sort.col === ci ? -sort.dir : 1 };
+    const d = sort.dir;
+    results.values.sort((a, b) => {
+      const x = a[ci],
+        y = b[ci];
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return (typeof x === "number" && typeof y === "number"
+        ? x - y
+        : String(x).localeCompare(String(y))) * d;
+    });
+    page = 0;
+    renderResults();
+  }
+  function setTab(tab, run = true) {
+    activeTab = tab;
+    showRaw = false;
+    rawButton.textContent = "원문 보기";
+    for (const [k, b] of Object.entries(tabButtons))
+      b.setAttribute("aria-pressed", String(k === tab));
+    rawButton.disabled = !db || tab !== "md";
+    layers.closest(".memory-db-schema")?.setAttribute("data-tab", tab);
+    search.value = "";
+    if (run) execute(TAB_SQL[tab]);
+  }
   function execute(sql = editor.value) {
+    showRaw = false;
+    rawButton.textContent = "원문 보기";
     if (!db) return;
     try {
       const checked = validateMemoryQuery(sql);
@@ -385,6 +463,7 @@ export function createMemoryBrowser({
       }
       results = { columns, values: rows };
       page = 0;
+      sort = { col: -1, dir: 1 };
       status.classList.remove("error");
       status.textContent = `${rows.length.toLocaleString()}행${truncated ? ` 이상 · 최대 ${MAX_ROWS.toLocaleString()}행 표시` : ""} · ${(performance.now() - started).toFixed(1)} ms · 읽기 전용`;
       renderResults();
@@ -397,15 +476,21 @@ export function createMemoryBrowser({
   function searchCards(layer = "") {
     const terms = search.value.trim();
     const where = [];
+    if (activeTab === "md" && !layer) {
+      const like = quote(`%${terms}%`);
+      return execute(
+        `SELECT line, section, failure_type, object, stat, text\nFROM memory_md${terms ? `\nWHERE (section LIKE ${like} OR failure_type LIKE ${like} OR object LIKE ${like} OR stat LIKE ${like} OR text LIKE ${like})` : ""}\nORDER BY line;`,
+      );
+    }
     if (layer) where.push(`layer = ${quote(layer)}`);
     if (terms) {
       const like = quote(`%${terms}%`);
       where.push(
-        `(id LIKE ${like} OR text LIKE ${like} OR target LIKE ${like} OR failure_type LIKE ${like} OR pattern LIKE ${like})`,
+        `(id LIKE ${like} OR text LIKE ${like} OR lesson LIKE ${like} OR object LIKE ${like} OR failure_type LIKE ${like})`,
       );
     }
     execute(
-      `SELECT id, layer, pattern, recovered, utility, target, failure_type\nFROM memories${where.length ? `\nWHERE ${where.join(" AND ")}` : ""}\nLIMIT 1000;`,
+      `SELECT id, layer, failure_type, object, recovered, final_success, utility, lesson, text\nFROM cards${where.length ? `\nWHERE ${where.join(" AND ")}` : ""}\nORDER BY utility DESC\nLIMIT 1000;`,
     );
   }
   async function initialize() {
@@ -415,10 +500,12 @@ export function createMemoryBrowser({
       const payload = await loadCards();
       if (destroyed) return;
       const meta = payload.meta || {};
-      cards = (Array.isArray(payload) ? payload : payload.cards || [])
-        .filter(Boolean)
-        .map(normalizeMemory);
+      const cardTable = payload.cards || { columns: [], rows: [] };
+      cards = cardTable.rows.map((r) =>
+        Object.fromEntries(cardTable.columns.map((c, i) => [c, r[i]])),
+      );
       cardsById = new Map(cards.map((c) => [c.id, c]));
+      rawText = payload.memory_md?.raw || "";
       const SQL = await (sqlitePromise ||= initSqlJs({
         locateFile: () => sqliteWasmUrl,
       }).catch((error) => {
@@ -427,41 +514,61 @@ export function createMemoryBrowser({
       }));
       if (destroyed) return;
       db = new SQL.Database();
-      db.run(
-        "CREATE TABLE memories (id TEXT, layer TEXT, pattern TEXT, recovered INTEGER, utility REAL, text TEXT, source TEXT, target TEXT, failure_type TEXT, method TEXT)",
-      );
+      const tableDefs = [
+        ["memory_md", payload.memory_md],
+        ["cards", cardTable],
+        ["card_utility", payload.card_utility],
+        ["situation_methods", payload.situation_methods],
+        ["lessons", payload.lessons],
+        [
+          "source_tables",
+          {
+            columns: ["name", "rows"],
+            rows: (payload.sqlite_tables || []).map((t) => [t.name, t.rows]),
+          },
+        ],
+      ].filter(([, t]) => t?.columns?.length);
       db.run("BEGIN TRANSACTION");
-      const insert = db.prepare(
-        "INSERT INTO memories VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      );
-      try {
-        for (const c of cards)
-          insert.run([
-            c.id,
-            c.layer,
-            c.pattern,
-            c.recovered,
-            c.utility,
-            c.text,
-            c.source,
-            c.target,
-            c.failure_type,
-            c.method,
-          ]);
-      } finally {
-        insert.free();
+      for (const [name, t] of tableDefs) {
+        db.run(
+          `CREATE TABLE ${name} (${t.columns.map((c) => `"${c}"`).join(", ")})`,
+        );
+        const insert = db.prepare(
+          `INSERT INTO ${name} VALUES (${t.columns.map(() => "?").join(", ")})`,
+        );
+        try {
+          for (const r of t.rows) insert.run(r);
+        } finally {
+          insert.free();
+        }
       }
       db.run(
-        "COMMIT; CREATE INDEX memory_id ON memories(id); CREATE INDEX memory_layer ON memories(layer); PRAGMA query_only=ON;",
+        "COMMIT; CREATE INDEX card_id ON cards(id); CREATE INDEX card_layer ON cards(layer); CREATE VIEW memories AS SELECT * FROM cards; PRAGMA query_only=ON;",
       );
+      tableList.replaceChildren(node("strong", "memory-db-schema-heading", "TABLES"));
+      for (const [name, t] of tableDefs) {
+        const b = node("button", "memory-db-table-name", `▦ ${name} (${t.rows.length.toLocaleString()})`);
+        b.type = "button";
+        b.title = t.columns.join(", ");
+        b.addEventListener("click", () => {
+          search.value = "";
+          execute(`SELECT * FROM ${name} LIMIT 500;`);
+        });
+        tableList.append(b);
+      }
+      sqliteList.replaceChildren();
+      for (const t of payload.sqlite_tables || []) {
+        const col = node("div", "memory-db-column");
+        col.append(node("span", "", t.name), node("small", "", t.rows.toLocaleString()));
+        sqliteList.append(col);
+      }
       const provenance =
         meta.conditions ||
         meta.description ||
         meta.label ||
         meta.source ||
         "브라우저에 적재한 기억 카드 · 원본 기록 유지";
-      source.textContent = `${cards.length.toLocaleString()} cards · ${typeof provenance === "string" ? provenance : JSON.stringify(provenance)}`;
-      tableButton.textContent = `▦ memories (${cards.length.toLocaleString()})`;
+      source.textContent = `최종 평가에 쓴 기억 그대로 · memory.md ${payload.memory_md?.rows?.length || 0}행 · AutoRAG ${cards.length.toLocaleString()} cards · ${typeof provenance === "string" ? provenance : JSON.stringify(provenance)}`;
       layers.replaceChildren();
       const counts = new Map();
       for (const c of cards)
@@ -469,10 +576,14 @@ export function createMemoryBrowser({
       for (const [layer, count] of counts) {
         const b = node("button", "", `${layer} · ${count.toLocaleString()}`);
         b.type = "button";
-        b.addEventListener("click", () => searchCards(layer));
+        b.addEventListener("click", () => {
+          setTab("autorag", false);
+          searchCards(layer);
+        });
         layers.append(b);
       }
       setBusy(false);
+      rawButton.disabled = activeTab !== "md";
     })().catch((error) => {
       loading = null;
       db?.close();
@@ -499,9 +610,10 @@ export function createMemoryBrowser({
       const opts = typeof initial === "string" ? { id: initial } : initial;
       if (opts?.id || opts?.cardId)
         execute(
-          `SELECT * FROM memories WHERE id = ${quote(opts.id || opts.cardId)} LIMIT 1;`,
+          `SELECT * FROM cards WHERE id = ${quote(opts.id || opts.cardId)} LIMIT 1;`,
         );
       else if (opts?.sql || opts?.query) execute(opts.sql || opts.query);
+      else if (opts?.tab) setTab(opts.tab);
       else execute(editor.value || INITIAL_SQL);
       editor.focus();
     } catch {
@@ -532,9 +644,12 @@ export function createMemoryBrowser({
       searchCards();
     }
   });
-  listen(tableButton, "click", () => {
-    search.value = "";
-    execute(INITIAL_SQL);
+  for (const [k, b] of Object.entries(tabButtons))
+    listen(b, "click", () => setTab(k));
+  listen(rawButton, "click", () => {
+    showRaw = !showRaw;
+    rawButton.textContent = showRaw ? "표로 보기" : "원문 보기";
+    renderResults();
   });
   listen(preset, "change", () => {
     if (preset.value) execute(preset.value);

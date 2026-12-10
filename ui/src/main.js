@@ -1,6 +1,5 @@
 // Written 2026-12-10. Recorded robot motion, with optional illustrative factory effects.
 import { Stage, DEFAULT_VIEW } from "./stage.js";
-import { createTracePanel } from "./trace-panel.js";
 import { createMemoryBrowser } from "./memory-browser.js";
 
 const $ = (s) => document.querySelector(s);
@@ -28,8 +27,6 @@ const state = {
   effects: !matchMedia("(prefers-reduced-motion: reduce)").matches,
 };
 let stage = null;
-let tracePanel = null;
-let memoryBrowser = null;
 function status(s) {
   $("#status").textContent = s;
   $("#status").hidden = !s;
@@ -75,70 +72,6 @@ const phaseNames = {
   done: "배출 완료",
 };
 state.cycle = 1;
-function agentModels(r) {
-  if (!r) return { orchestrator: "기록 대기", advisor: "기록 대기" };
-  const orchestrator =
-    r.calls?.find((c) => c.model)?.model ||
-    (r.set.startsWith("q4") ? "qwen4-max" : "gpt-6-luna");
-  const cfg = state.results?.sets[r.set]?.config;
-  const advisor =
-    r.cond === "C"
-      ? "미사용 · memory.md"
-      : r.cond === "B"
-        ? "미사용 · no memory"
-        : cfg?.advisor === "agent_qwen_flash"
-          ? "qwen3.8-flash"
-          : "모델 미기록";
-  return { orchestrator, advisor };
-}
-function syncTrace() {
-  const r = state.rollout;
-  if (r) r.agentModels = agentModels(r);
-  tracePanel?.update({
-    rollout: r,
-    frame: stage?.frame || 0,
-    phase: state.phase,
-    playing: state.playing,
-    loading: state.loading,
-  });
-  const ready = !!(r && stage?.current && !state.loading);
-  const step = (stage?.frame || 0) * (r?.stride || 1);
-  const points = (r?.calls || []).map((c) => c.step || 0);
-  $("#tracePrev").disabled = !ready || !points.some((x) => x < step);
-  $("#traceNext").disabled = !ready || !points.some((x) => x > step);
-  if (r) {
-    const m = r.agentModels;
-    $("#headerModels").textContent = `${m.orchestrator} · ${m.advisor}`;
-  }
-}
-function seekTrace(step) {
-  if (!state.rollout || !stage?.current || state.loading) return;
-  setPlaying(false);
-  stage.rest();
-  setPhase("play");
-  stage.seek(Math.round(step / state.rollout.stride));
-  if (stage.frame === state.rollout.qpos.length - 1) setPhase("finished");
-  syncPlayer();
-}
-$("#tracePrev").onclick = () => {
-  const at = (stage?.frame || 0) * (state.rollout?.stride || 1);
-  seekTrace(
-    Math.max(
-      0,
-      ...(state.rollout?.calls || [])
-        .map((c) => c.step || 0)
-        .filter((x) => x < at),
-    ),
-  );
-};
-$("#traceNext").onclick = () => {
-  const at = (stage?.frame || 0) * (state.rollout?.stride || 1);
-  const next = (state.rollout?.calls || [])
-    .map((c) => c.step || 0)
-    .filter((x) => x > at)
-    .sort((a, b) => a - b)[0];
-  if (next != null) seekTrace(next);
-};
 function setPhase(p) {
   state.phase = p;
   state.phaseT = 0;
@@ -148,7 +81,6 @@ function setPhase(p) {
   controls();
 }
 function controls() {
-  syncTrace();
   const ready = !!(stage?.current && state.rollout && !state.loading);
   const robotPhase = ["play", "finished"].includes(state.phase);
   $("#play").disabled = $("#scrub").disabled = !ready || !robotPhase;
@@ -205,7 +137,7 @@ function setPlaying(p) {
   if (p && (!stage?.current || !state.rollout || state.loading)) return;
   if (p && state.phase === "finished") {
     stage.rest();
-    stage.seek(0);
+    seekTo(0);
     setPhase("play");
   }
   if (p && state.phase === "idle" && !state.effects) setPhase("play");
@@ -217,7 +149,7 @@ function beginFeed() {
   setPlaying(false);
   if (state.phase === "done") state.cycle++;
   stage.rest();
-  stage.seek(0);
+  seekTo(0);
   setPhase(state.effects ? "feed" : "play");
   if (state.effects) {
     stage.feed(0);
@@ -229,7 +161,7 @@ function resetReplay() {
   if (!stage?.current || !state.rollout || state.loading) return;
   setPlaying(false);
   stage.rest();
-  stage.seek(0);
+  seekTo(0);
   setPhase(state.effects ? "idle" : "play");
   if (state.effects) stage.feed(0);
   syncPlayer();
@@ -246,15 +178,28 @@ function tick(t) {
         setPlaying(false);
       }
     } else if (state.phase === "play") {
-      acc += dt;
-      while (acc >= 1 / r.fps) {
-        acc -= 1 / r.fps;
-        if (stage.frame >= r.qpos.length - 1) {
-          setPhase("finished");
-          setPlaying(false);
-          break;
+      if (state.hold) {
+        state.hold.t += dt;
+        if (state.hold.t >= state.hold.stages.length * HOLD) {
+          state.hold = null;
+          state.nextCall++;
         }
-        stage.seek(stage.frame + 1);
+      } else if (dueCall(r)) startHold(r);
+      else {
+        acc += dt;
+        while (acc >= 1 / r.fps) {
+          acc -= 1 / r.fps;
+          if (stage.frame >= r.qpos.length - 1) {
+            setPhase("finished");
+            setPlaying(false);
+            break;
+          }
+          stage.seek(stage.frame + 1);
+          if (dueCall(r)) {
+            acc = 0;
+            break;
+          }
+        }
       }
     } else if (state.phase === "push") {
       state.phaseT += dt;
@@ -283,7 +228,7 @@ $("#scrub").oninput = (e) => {
   if (!stage?.current || state.loading) return;
   setPlaying(false);
   setPhase("play");
-  stage.seek(+e.target.value);
+  seekTo(+e.target.value);
   syncPlayer();
   if (stage.frame === state.rollout.qpos.length - 1) {
     setPhase("finished");
@@ -298,6 +243,70 @@ $("#effects").onchange = (e) => {
   resetReplay();
 };
 $("#viewBtn").onclick = () => stage?.view(DEFAULT_VIEW);
+// Drag handles: right column width and schema/terminal split, kept in localStorage for recording sessions.
+const layoutEl = $(".console-layout"),
+  schemaEl = $("#schema");
+const sizers = {
+  rightW: {
+    el: $("#splitV"),
+    key: "ui.rightW",
+    apply: (v) => (layoutEl.style.gridTemplateColumns = v ? `minmax(0, 1fr) ${v}px` : ""),
+    fromPointer: (e) => layoutEl.getBoundingClientRect().right - e.clientX,
+    current: () => $("#inspector").getBoundingClientRect().width,
+    clamp: (v) => Math.min(Math.max(v, 320), innerWidth - 360),
+    sign: -1, // ArrowLeft widens the right column
+  },
+  schemaH: {
+    el: $("#splitH"),
+    key: "ui.schemaH",
+    apply: (v) => {
+      schemaEl.style.height = v ? `${v}px` : "";
+      schemaEl.classList.toggle("sized", !!v);
+    },
+    fromPointer: (e) => e.clientY - schemaEl.getBoundingClientRect().top,
+    current: () => schemaEl.getBoundingClientRect().height,
+    clamp: (v) => Math.min(Math.max(v, 140), $("#inspector").getBoundingClientRect().height - 90),
+    sign: 1,
+  },
+};
+for (const s of Object.values(sizers)) {
+  const set = (v, save) => {
+    s.apply(v && s.clamp(v));
+    if (save) v ? localStorage.setItem(s.key, String(Math.round(s.clamp(v)))) : localStorage.removeItem(s.key);
+  };
+  const saved = Number(localStorage.getItem(s.key));
+  if (saved) set(saved);
+  s.el.onpointerdown = (e) => {
+    e.preventDefault();
+    s.el.setPointerCapture(e.pointerId);
+    s.el.classList.add("dragging");
+    s.el.onpointermove = (m) => set(s.fromPointer(m));
+    s.el.onpointerup = (u) => {
+      set(s.fromPointer(u), true);
+      s.el.classList.remove("dragging");
+      s.el.onpointermove = s.el.onpointerup = null;
+    };
+  };
+  s.el.ondblclick = () => set(0, true);
+  s.el.onkeydown = (e) => {
+    const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    set(s.current() + d * s.sign * 20, true);
+  };
+}
+async function setSwap(model) {
+  state.swap = model;
+  $("#swapSel").value = model;
+  state.overlayKey = null;
+  try {
+    await stage?.setSwap(model);
+  } catch {
+    status("Tripo models could not load.");
+  }
+  syncPlayer();
+}
+$("#swapSel").onchange = (e) => setSwap(e.target.value);
 $("#fullscreen").onclick = async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -316,10 +325,7 @@ document.addEventListener("fullscreenchange", () =>
 );
 window.addEventListener("keydown", (e) => {
   if (
-    document.querySelector("dialog[open]") ||
-    e.target.closest(
-      "input,button,select,textarea,a,summary,[contenteditable],.trace-terminal",
-    )
+    e.target.closest("input,button,select,textarea,a,summary,[contenteditable]")
   )
     return;
   if (e.key.toLowerCase() === "v") stage?.view(DEFAULT_VIEW);
@@ -330,7 +336,6 @@ window.addEventListener("keydown", (e) => {
   }
 });
 function syncPlayer() {
-  syncTrace();
   const r = state.rollout;
   if (!r || !stage?.current) return;
   const step = stage.frame * (r.stride || 1),
@@ -351,11 +356,12 @@ function syncPlayer() {
     state.curCall = cur;
     renderCall();
   }
+  renderTerminal();
   const fail = r.failures
     .filter((f) => f.step != null && f.step <= step)
     .at(-1);
   const done = r.goal?.[Math.min(r.goal.length - 1, stage.frame)];
-  const key = `${r.id}:${cur}:${fail?.step}:${done?.join()}:${step >= r.success_step}:${state.phase}`;
+  const key = `${r.id}:${cur}:${fail?.step}:${done?.join()}:${step >= r.success_step}:${state.phase}:${state.swap}`;
   if (key === state.overlayKey) return;
   state.overlayKey = key;
   $("#overlay").innerHTML =
@@ -373,7 +379,212 @@ function syncPlayer() {
             )
             .join(" · ")}</span>`
         : ""
-    }${fail ? `<span class="chip warn">Failure / ${esc(fail.type)} @${fail.step}</span>` : ""}${r.success_step != null && step >= r.success_step ? '<span class="chip ok">✓ Task success</span>' : ["finished", "done"].includes(state.phase) && !r.success ? '<span class="chip bad">× Task incomplete</span>' : ""}`;
+    }${state.swap ? `<span class="chip swap">물체: ${esc($("#swapSel").selectedOptions[0].text)} · 겉모양만 교체, 동작은 생수병 기록</span>` : ""}${fail ? `<span class="chip warn">Failure / ${esc(fail.type)} @${fail.step}</span>` : ""}${r.success_step != null && step >= r.success_step ? '<span class="chip ok">✓ Task success</span>' : ["finished", "done"].includes(state.phase) && !r.success ? '<span class="chip bad">× Task incomplete</span>' : ""}`;
+}
+// Terminal = the recorded calls[] of this rollout, revealed up to the current step. Nothing is called live.
+const SKILLS = new Set(["grasp", "place_in", "open_gripper", "close_gripper", "move_to", "move_above", "locate", "locate_px", "detect", "vla", "check_grasp", "check_goal"]);
+function skillChain(code) {
+  const seq = [];
+  for (const [, f] of String(code || "").matchAll(/\b([a-z_]+)\(/g))
+    if (SKILLS.has(f) && seq.at(-1) !== f) seq.push(f);
+  return seq.length > 4 ? [...seq.slice(0, 4), "…"] : seq;
+}
+const HOLD = 0.9; // seconds per agent stage while the robot waits for a call (shortened from the recorded latency)
+const failKo = { grasp_miss: "집기 실패(빈손)", drop: "떨어뜨림" };
+function termEntries(r) {
+  const row = (s, tag, cls, text) =>
+    `<span class="t-time">${clock(s / (r.stride * r.fps))}</span> <span class="t-tag ${cls}">${tag}</span> ${text}`;
+  const kind = { start: "초기 계획", subtask_start: "다음 작업 계획", anomaly: "복구 계획" };
+  const out = r.failures
+    .filter((f) => f.step != null)
+    .map((f) => ({ step: f.step, rank: 0, kind: "fail", html: row(f.step, "실패", "fail", `<span class="t-bad">${esc(f.type)}</span>`) }));
+  r.calls.forEach((c, i) => {
+    const s = c.step || 0,
+      qwen = /^qwen/.test(c.model || ""),
+      push = (st, html) => out.push({ step: s, rank: 1, kind: "call", i, st, html });
+    if (c.query) {
+      const by = {};
+      for (const k of c.cards || [])
+        if (k.pattern && k.pattern !== "none") by[k.pattern] = (by[k.pattern] || 0) + 1;
+      const mix = Object.entries(by).map(([k, n]) => `${esc(k)} ${n}`).join(" · ");
+      const why = { start: "시작", subtask_start: "다음 작업", anomaly: "실패 상황" }[c.when] || c.when;
+      push("rag", row(s, "AutoRAG", "rag", `${esc(why)} 경험 검색 → 카드 ${(c.cards || []).length}장${c.when === "anomaly" && mix ? ` <span class="t-dim">${mix}</span>` : ""}`));
+      if (c.advice)
+        push("adv", row(s, qwen ? "Qwen" : "LLM", qwen ? "qwen" : "llm", `${qwen ? "qwen3.8-flash" : "advisor"} · 경험 요약 조언`));
+    }
+    const chain = skillChain(c.code);
+    push(
+      "plan",
+      row(s, qwen ? "Qwen" : "LLM", qwen ? "qwen" : "llm", `${esc(c.model || "LLM")} · ${esc(kind[c.when] || c.when)}${c.latency_s != null ? ` <span class="t-dim">${c.latency_s.toFixed(1)}s</span>` : ""}`) +
+        (chain.length ? `\n        <span class="t-dim">└</span> <span class="t-code">${chain.map(esc).join(" → ")}</span>` : ""),
+    );
+  });
+  const end = r.success_step ?? (r.qpos.length - 1) * r.stride;
+  out.push({ step: end, rank: 2, kind: "done", html: r.success ? row(end, "성공", "ok", "작업 완료 <span class=\"t-dim\">LIBERO 판정</span>") : row(end, "미완료", "fail", "작업 미완료 <span class=\"t-dim\">LIBERO 판정</span>") });
+  // Stable sort: at one step, failure first, then each call's own AutoRAG → advisor → orchestrator lines in recorded order.
+  return out.sort((a, b) => a.step - b.step || a.rank - b.rank);
+}
+// Jumping (scrub, event click, restart) marks earlier calls as handled; only calls reached by playing get the staged hold.
+function seekTo(f) {
+  const r = state.rollout;
+  stage.seek(f);
+  state.hold = null;
+  state.nextCall = f === 0 || !r ? 0 : r.calls.filter((c) => (c.step || 0) <= f * r.stride).length;
+}
+function dueCall(r) {
+  return state.nextCall < r.calls.length && (r.calls[state.nextCall].step || 0) <= stage.frame * r.stride;
+}
+const callStages = (c) => [c.when === "anomaly" ? "fail" : "observe", ...(c.query ? ["rag"] : []), ...(c.query && c.advice ? ["adv"] : []), "plan"];
+function startHold(r) {
+  state.hold = { i: state.nextCall, t: 0, stages: callStages(r.calls[state.nextCall]) };
+}
+const holdStage = (h) => h.stages[Math.min(h.stages.length - 1, Math.floor(h.t / HOLD))];
+function renderTerminal() {
+  const r = state.rollout,
+    log = $("#termLog");
+  if (!r) {
+    state.termKey = null;
+    renderSchema(null, "idle");
+    log.innerHTML = '<p class="t-dim">기록을 불러오는 중…</p>';
+    return;
+  }
+  if (state.termFor !== r) {
+    state.termFor = r;
+    state.term = termEntries(r);
+  }
+  const step = stage?.current ? stage.frame * r.stride : Infinity,
+    h = state.hold,
+    cur = h && holdStage(h),
+    ended = r.success_step != null ? step >= r.success_step : ["finished", "done"].includes(state.phase) || step === Infinity;
+  const shown = state.term.filter((e) =>
+    e.kind === "fail" ? e.step <= step
+    : e.kind === "done" ? ended
+    : e.i < state.nextCall || (h && e.i === h.i && h.stages.indexOf(e.st) <= h.stages.indexOf(cur)),
+  );
+  const sst = cur || (ended ? (r.success ? "done" : "end") : state.nextCall > 0 ? "exec" : "idle");
+  const key = `${r.id}:${shown.length}:${sst}`;
+  if (key === state.termKey) return;
+  state.termKey = key;
+  renderSchema(r, sst);
+  const mem = r.set.startsWith("q4")
+    ? r.cond === "D" ? "AutoRAG Agent (k=300)" : "memory.md (정적)"
+    : { B: "없음", C: "memory.md (정적)", D: "AutoRAG" }[r.cond] || r.cond;
+  const head = `<span class="t-dim">$ robomem replay · 녹화 기록 재생 (실시간 호출 아님)\n  기억: ${esc(mem)} · 조건 ${esc(r.cond)} · init ${r.init}</span>`;
+  log.innerHTML = `<pre>${[head, ...shown.map((e) => e.html)].join("\n")}\n<span class="t-cursor">▌</span></pre>`;
+  log.scrollTop = log.scrollHeight;
+}
+// System map from the team deck (도헌, #autorag_hackathon 2026-12-10 16:05): same boxes and wires, drawn here as SVG.
+// [x, y, w, h, title, color]; b blue, o orange (memory), p purple (orchestrator), r red (failure), g green (success)
+const MAP_BOX = {
+  rollout: [22, 14, 106, 58, "로봇 롤아웃", "b"],
+  record: [142, 14, 106, 58, "판마다 기록", "b"],
+  extract: [262, 14, 106, 58, "사건·복구\n추출", "b"],
+  card: [382, 14, 106, 58, "기억 카드 .md", "b"],
+  index: [356, 104, 132, 58, "AutoRAG 색인", "o"],
+  task: [22, 226, 106, 64, "과제 지시", "b"],
+  orch: [160, 226, 172, 64, "Qwen 오케스트레이터", "p"],
+  search: [372, 226, 116, 64, "기억 검색", "o"],
+  newcard: [22, 358, 106, 64, "새 기억 카드", "g"],
+  exec: [160, 358, 172, 64, "실행", "b"],
+  fail: [372, 358, 116, 64, "실패 감지", "r"],
+};
+// [path, color, label, label x, label y, anchor]
+const MAP_EDGE = {
+  rr: ["M128 43H142", "b"],
+  re: ["M248 43H262", "b"],
+  ec: ["M368 43H382", "b"],
+  ci: ["M435 72V104", "o"],
+  is: ["M390 162V226", "o", "비슷한 카드", 384, 196, "end"],
+  to: ["M128 258H160", "p"],
+  so: ["M372 258H332", "o", "조언", 352, 247, "middle"],
+  ox: ["M246 290V358", "p", "코드", 253, 326, "start"],
+  xf: ["M332 390H372", "r"],
+  fs: ["M430 358V290", "r", "다시 검색", 437, 326, "start"],
+  xn: ["M160 390H128", "g", "성공", 144, 379, "middle"],
+  loop: ["M22 390H10V43H22", "g"],
+};
+const OFFLINE = { b: ["rollout", "record", "extract", "card", "index"], e: ["rr", "re", "ec", "ci"] };
+function arrowHead(d) {
+  let x = 0, y = 0, px = 0, py = 0;
+  for (const [, cmd, a, b] of d.matchAll(/([MHV])([\d.]+)(?: ([\d.]+))?/g)) {
+    [px, py] = [x, y];
+    if (cmd === "M") [x, y] = [+a, +b];
+    else if (cmd === "H") x = +a;
+    else y = +a;
+  }
+  const dx = Math.sign(x - px), dy = Math.sign(y - py), s = 7, w = 4.5;
+  return `M${x} ${y}L${x - dx * s - dy * w} ${y - dy * s + dx * w}L${x - dx * s + dy * w} ${y - dy * s - dx * w}Z`;
+}
+const titleSpans = (t, cx) => {
+  const lines = t.split("\n");
+  return lines.map((l, i) => `<tspan x="${cx}" dy="${i ? 1.15 : -0.575 * (lines.length - 1)}em">${esc(l)}</tspan>`).join("");
+};
+function buildMap() {
+  const edges = Object.entries(MAP_EDGE).map(([k, [d, c, label, lx, ly, anchor]]) =>
+    `<g class="ed c-${c}" data-e="${k}"><path class="ln" d="${d}"/><path class="hd" d="${arrowHead(d)}"/>${label ? `<text x="${lx}" y="${ly}" text-anchor="${anchor}">${label}</text>` : ""}</g>`);
+  const boxes = Object.entries(MAP_BOX).map(([k, [x, y, w, h, t, c]]) =>
+    `<g class="bx c-${c}" data-n="${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/><text y="${y + h / 2}">${titleSpans(t, x + w / 2)}</text></g>`);
+  $("#schMap").innerHTML = `<text class="lane" x="22" y="121">↑ 기억 만들기 · 오프라인</text><path class="lane-line" d="M22 137H340"/><text class="lane" x="22" y="157">↓ 일하며 배우기 · 온라인</text>${edges.join("")}${boxes.join("")}<g class="badge c-p" data-b="qwen"><rect x="263" y="217" width="66" height="18" rx="9"/><text x="296" y="226">Qwen API</text></g><g class="badge c-o" data-b="rag"><rect x="402" y="217" width="90" height="18" rx="9"/><text x="447" y="226">AutoRAG Agent</text></g>`;
+}
+buildMap();
+function setMapTitle(k, t) {
+  const [x, , w] = MAP_BOX[k],
+    el = $(`#schMap [data-n="${k}"] text`);
+  if (el.dataset.t !== t) (el.dataset.t = t), (el.innerHTML = titleSpans(t, x + w / 2));
+}
+// boxes and wires that light up for one playback stage of a recorded call
+function mapStage(c, st, mem) {
+  const md = mem === "md";
+  return {
+    observe: { b: [c?.when === "start" ? "task" : "exec"], e: [] },
+    fail: { b: ["fail"], e: ["xf"] },
+    rag: { b: ["search", "index"], e: ["is", ...(c?.when === "anomaly" ? ["fs"] : [])] },
+    adv: { b: ["search"], e: ["so"] },
+    plan: { b: ["orch", ...(md ? ["search"] : [])], e: [...(c?.when === "start" ? ["to"] : []), ...(c?.query || md ? ["so"] : [])] },
+    exec: { b: ["exec"], e: ["ox"] },
+    done: { b: ["exec", "newcard"], e: ["xn", "loop"] },
+    end: { b: ["fail"], e: [] },
+  }[st] || { b: [], e: [] };
+}
+function renderSchema(r, sst) {
+  const box = $("#schema"),
+    h = state.hold,
+    c = r?.calls[h ? h.i : Math.max(0, state.nextCall - 1)],
+    qwen = /^qwen/.test(c?.model || "qwen"),
+    mem = !r || r.calls.some((x) => x.query) ? "rag" : r.cond === "B" ? "none" : "md";
+  box.dataset.stage = sst;
+  // everything already played: finished calls, then the finished stages of the call being held
+  const hist = [];
+  if (r) {
+    for (let i = 0; i < state.nextCall; i++) for (const s of [...callStages(r.calls[i]), "exec"]) hist.push(mapStage(r.calls[i], s, mem));
+    if (h) for (const s of h.stages.slice(0, h.stages.indexOf(sst))) hist.push(mapStage(r.calls[h.i], s, mem));
+  }
+  if (mem !== "none") hist.push(OFFLINE);
+  const cur = mapStage(c, sst, mem),
+    visB = new Set(hist.flatMap((x) => x.b)),
+    visE = new Set(hist.flatMap((x) => x.e)),
+    step = r && stage?.current ? stage.frame * r.stride : 0,
+    recovered = !!r?.failures.some((f) => f.step != null && f.step <= step);
+  $("#schMap").querySelectorAll(".bx").forEach((n) => {
+    const k = n.dataset.n;
+    n.classList.toggle("cur", cur.b.includes(k));
+    n.classList.toggle("vis", visB.has(k));
+    n.classList.toggle("off", mem === "none" && (k === "search" || k === "index"));
+  });
+  $("#schMap").querySelectorAll(".ed").forEach((n) => {
+    n.classList.toggle("on", cur.e.includes(n.dataset.e));
+    n.classList.toggle("vis", visE.has(n.dataset.e));
+  });
+  $('#schMap [data-n="exec"]').classList.toggle("ok", sst === "done" || (sst === "exec" && recovered));
+  setMapTitle("orch", qwen ? "Qwen 오케스트레이터" : "LLM 오케스트레이터");
+  setMapTitle("search", { rag: "기억 검색", md: "memory.md\n읽기", none: "기억 없음" }[mem]);
+  setMapTitle("index", { rag: "AutoRAG 색인", md: "memory.md", none: "색인 없음" }[mem]);
+  const qb = $('#schMap [data-b="qwen"]'),
+    rb = $('#schMap [data-b="rag"]');
+  qb.toggleAttribute("hidden", !qwen);
+  rb.toggleAttribute("hidden", mem !== "rag");
+  qb.classList.toggle("on", visB.has("orch") || cur.b.includes("orch"));
+  rb.classList.toggle("on", visB.has("search") || cur.b.includes("search"));
 }
 function marks(r) {
   const n = Math.max(1, (r.qpos.length - 1) * r.stride);
@@ -430,8 +641,6 @@ function populateRecords() {
 function renderEpisode(r) {
   const path = `data/rollouts/${r.id}.json`;
   if (recordIndex.has(path)) $("#recordSelect").value = path;
-  $("#episodeInfo").innerHTML =
-    `<div class="episode-tag">TASK ${r.task_id} · INIT ${r.init} · ${esc(r.cond)}</div><div class="episode-task">${esc(r.task)}</div><span class="result ${r.success ? "ok" : "bad"}">기록 결과 · ${r.success ? "성공" : "실패"} · ${r.steps} steps${r.success_step != null ? ` · success_step ${r.success_step}` : ""}</span><div class="episode-source">${esc(r.id)} · ${r.qpos.length} frames · ${r.fps} fps<br />${esc(r.set.startsWith("q4") ? "qwen4-max" : "gpt-6-luna")} · ${esc(r.perception === "gdino" ? "Grounding DINO" : "시뮬레이터 정답 좌표")}</div>`;
 }
 function renderEvents(r) {
   if (!r) return;
@@ -482,9 +691,7 @@ function renderEvents(r) {
           return;
         setPlaying(false);
         setPhase("play");
-        stage.seek(
-          Math.round(state.eventItems[+el.dataset.event].step / r.stride),
-        );
+        seekTo(Math.round(state.eventItems[+el.dataset.event].step / r.stride));
         if (stage.frame === r.qpos.length - 1) setPhase("finished");
         syncPlayer();
       }),
@@ -513,10 +720,9 @@ async function play(path, autoplay = false) {
   controls();
   $("#overlay").innerHTML = "";
   $("#marks").innerHTML = "";
-  $("#episodeInfo").innerHTML =
-    '<p class="muted">작업 기록을 불러오는 중입니다…</p>';
   $("#events").innerHTML = '<p class="muted">기록을 불러오는 중입니다…</p>';
   renderCall();
+  renderTerminal();
   if (stage) status("Loading recorded episode…");
   try {
     const r = await getJSON(path);
@@ -527,6 +733,8 @@ async function play(path, autoplay = false) {
       renderEvents(r);
       state.curCall = 0;
       renderCall();
+      state.nextCall = r.calls.length;
+      renderTerminal();
       return;
     }
     // One scene mutation at a time; superseded requests never update the visible metadata.
@@ -545,7 +753,7 @@ async function play(path, autoplay = false) {
     renderEpisode(r);
     renderEvents(r);
     stage.rest();
-    stage.seek(0);
+    seekTo(0);
     state.cycle = 1;
     setPhase(state.effects ? "idle" : "play");
     if (state.effects) stage.feed(0);
@@ -765,6 +973,8 @@ function go(step) {
     step = "recover";
   navigation++;
   state.step = step;
+  document.body.dataset.mode = step;
+  if (step !== "generalize" && state.swap) setSwap("");
   setPlaying(false);
   document.querySelectorAll("#steps button").forEach((b) => {
     b.classList.toggle("on", b.dataset.step === step);
@@ -788,9 +998,7 @@ function go(step) {
   }
   $("#inspector").dataset.mode = step;
   $("#experimentDetails").open = ["library", "learning"].includes(step);
-  if (["library", "learning"].includes(step))
-    $("#advancedSettings").open = true;
-  $("#inspector").scrollTop = 0;
+  $("#controls").scrollTop = 0;
   if (location.hash !== `#${step}`) history.pushState(null, "", `#${step}`);
 }
 document
@@ -811,15 +1019,10 @@ async function start() {
     $("#retry").onclick = start;
   }
 }
-memoryBrowser = createMemoryBrowser({
+const memoryBrowser = createMemoryBrowser({
   button: $("#memoryOpen"),
-  loadCards: () => getJSON("data/memory-library.json"),
+  loadCards: () => getJSON("data/final-memory.json"),
   onOpen: () => setPlaying(false),
 });
-tracePanel = createTracePanel($("#traceHost"), {
-  onSeek: seekTrace,
-  onMemory: ({ cardId } = {}) => memoryBrowser.open(cardId ? { cardId } : {}),
-});
-syncTrace();
 start();
-window.__demo = { stage, state, setPhase, setPlaying };
+window.__demo = { stage, state, setPhase, setPlaying, memoryBrowser };

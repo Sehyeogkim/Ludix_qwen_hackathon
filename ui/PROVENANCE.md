@@ -86,3 +86,25 @@ Written on 2026-12-10 during the event (13:30–14:10 KST), by the hackathon wor
   Attribution is kept beside the file. No GIF, screenshot or audio is included in the deployed assets.
 - Slack audio F0CQS5MED2B was requested as context, but connector reads provided metadata only. A related
   website-plan.md note (F0CR9AF4FJ5) was read as context; implementation scope follows Jeff's explicit requests.
+
+## Recording layout — 상민 (UIPM session with Claude), 2026-12-10
+- Written today on branch `ui/sangmin`; no pre-event code copied. Recorded data (`public/data`) unchanged.
+- Header holds the experiment tabs and the record selector; a thin transport bar sits under the robot view.
+- Right column for recording: system map on top, terminal-style log of the recorded calls below. The terminal replays
+  `calls[]` from each rollout (labelled "녹화 기록 재생", not live calls). The experiment/evidence panels stay on the
+  library and learning tabs; on the replay tabs they are hidden, not removed. Drag handles resize both splits.
+- System map: boxes, wires, colours and the Qwen API / AutoRAG Agent badges follow 김도헌's deck map
+  (`contact.jpg`, `HANDOFF-web.md`, #autorag_hackathon 16:05 KST); step numbers, captions and grey subtitles dropped
+  as he asked. Drawn anew as SVG. Boxes light in the order of each recorded call (playback holds 0.9 s per stage);
+  C runs show memory.md instead of AutoRAG, gpt-6-luna runs show "LLM 오케스트레이터" without the Qwen badge.
+- 새 물체 tab: optional visual swap of the water bottle for a Tripo model (`public/objects/*.glb`, copied unchanged
+  from `assets/objects/` at commit 199a69a, checksums in DATA_SHA256.txt). Appearance only: the motion, task text
+  and scoring are the water-bottle recording, and the view says so. No robot run on these objects exists.
+
+## Merge of ui/sangmin + mailbox on final data (2026-12-10)
+
+- Main screen: 상민's recording layout (b94871b). Jeff's SQL mailbox (0575d04) opens from the top-right 사서함 button.
+- Mailbox data: `public/data/final-memory.json`, exported by `scripts/export_final_memory.py` from
+  `final_result/memory/memory_md/memory.md` and `final_result/memory/autorag_lib_1000/memory.sqlite`
+  (6,935 cards; card text shortened; card_utility, situation_methods, lessons tables; sqlite table row counts).
+- The agent trace panel (`src/trace-panel.js`) stays in the repo but is not mounted; the main screen uses 상민's API call terminal.
