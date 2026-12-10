@@ -2,7 +2,6 @@
 // Written 2026-12-10 for the hackathon. Playback only: no physics step, recorded qpos is shown as-is.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import {
   WORK_TOP,
   FEED_DIST,
@@ -11,37 +10,6 @@ import {
   setBelt,
   setPusher,
 } from "./workcell.js";
-
-// Tripo objects made 2026-12-10 (repo assets/objects, heights from its README). Used only by the visual swap below:
-// no recorded robot run uses them.
-const NEW_OBJECTS = [
-  ["cola_can", 0.083],
-  ["autorag_bag", 0.143],
-  ["burger_bag", 0.143],
-];
-let newObjectsP = null;
-// Visual-only swap of the task object (the water bottle) for a chosen Tripo model; motion and scoring stay the bottle's.
-const SWAP_TARGET = /^water_bottle_/;
-function loadNewObjects() {
-  const loader = new GLTFLoader();
-  return (newObjectsP ||= Promise.all(
-    NEW_OBJECTS.map(([name, h]) =>
-      loader.loadAsync(`objects/${name}.glb`).then((g) => {
-        const m = g.scene;
-        m.rotation.x = Math.PI / 2; // glTF is Y-up; this scene is Z-up
-        let b = new THREE.Box3().setFromObject(m);
-        m.scale.setScalar(h / (b.max.z - b.min.z));
-        b = new THREE.Box3().setFromObject(m);
-        const c = b.getCenter(new THREE.Vector3());
-        m.position.set(-c.x, -c.y, -b.min.z);
-        const holder = new THREE.Group();
-        holder.name = name;
-        holder.add(m);
-        return holder;
-      }),
-    ),
-  ));
-}
 
 // Near-side viewing direction from the earlier factory UI, re-framed for this workcell.
 export const DEFAULT_VIEW = {
@@ -290,7 +258,6 @@ export class Stage {
       this.current.rollout = rollout;
       this.prepareRollout();
       this.seek(0);
-      this.buildSwap();
       return;
     }
     this.onStatus("Loading scene…");
@@ -500,7 +467,6 @@ export class Stage {
     };
     this.prepareRollout();
     this.seek(0);
-    this.buildSwap();
     this.onStatus("");
   }
 
@@ -533,8 +499,6 @@ export class Stage {
     for (const material of materials) material.dispose();
     for (const geometry of geometries) geometry.dispose();
     this.objects = [];
-    this.swaps = [];
-    this.swapGroup?.clear();
     this.cell = null;
     this.roots = new Map();
     this.leftovers = 0;
@@ -586,15 +550,6 @@ export class Stage {
       o.matrix.copy(m);
       o.matrixWorldNeedsUpdate = true;
     }
-    for (const w of this.swaps || []) {
-      w.proxy.matrix
-        .copy(bodyMatrix(c.data, w.r, this.world.position.z))
-        .multiply(w.rel);
-      w.proxy.matrix.elements[12] += w.fx.off.x;
-      w.proxy.matrix.elements[13] += w.fx.off.y;
-      w.proxy.matrix.elements[14] += w.fx.off.z;
-      w.proxy.matrixWorldNeedsUpdate = true;
-    }
     if (c.basketInverse && this.cell?.userData.targetBin) {
       const bin = this.cell.userData.targetBin;
       bin.matrix
@@ -602,46 +557,6 @@ export class Stage {
         .multiply(c.basketInverse);
       bin.matrixWorldNeedsUpdate = true;
     }
-  }
-
-  async setSwap(model) {
-    this.swapModel = model;
-    if (model) this.swapModels ||= await loadNewObjects();
-    this.buildSwap();
-  }
-
-  // Tripo model sits on the object's frame-0 footprint, then follows that body's recorded pose
-  buildSwap() {
-    if (!this.swapGroup) this.scene.add((this.swapGroup = new THREE.Group()));
-    this.swapGroup.clear();
-    this.swaps = [];
-    const c = this.current;
-    if (!c) return;
-    if (this.swapModel && this.swapModels) {
-      const models = new Map(this.swapModels.map((m) => [m.name, m])),
-        lift = this.world.position.z;
-      c.data.qpos.set(c.rollout.qpos[0]);
-      c.mujoco.mj_forward(c.model, c.data);
-      for (const [r, fx] of this.roots) {
-        if (!SWAP_TARGET.test(fx.name)) continue;
-        // frame-0 footprint of this rollout (fx.box0 is from the rollout the scene was built for)
-        const box = new THREE.Box3();
-        for (let g = 0; g < c.model.ngeom; g++)
-          if (c.rootOf[c.model.geom_bodyid[g]] === r) box.union(geomBox(c.model, c.data, g));
-        box.translate(new THREE.Vector3(0, 0, lift));
-        const ctr = box.getCenter(new THREE.Vector3()),
-          proxy = models.get(this.swapModel).clone();
-        proxy.matrixAutoUpdate = false;
-        const rel = bodyMatrix(c.data, r, lift)
-          .invert()
-          .multiply(new THREE.Matrix4().makeTranslation(ctr.x, ctr.y, box.min.z));
-        this.swaps.push({ r, fx, proxy, rel });
-        this.swapGroup.add(proxy);
-      }
-    }
-    const hidden = new Set(this.swaps.map((w) => w.r));
-    for (const o of this.objects) o.visible = !hidden.has(o.userData.root);
-    this.seek(this.frame);
   }
 
   // which objects end up outside the basket (the pusher sweeps those into B), from the last recorded frame

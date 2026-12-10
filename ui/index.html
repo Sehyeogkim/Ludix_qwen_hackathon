@@ -97,15 +97,7 @@
           <label class="toggle" title="배치 공급·B 배출 연출 표시"
             ><input id="effects" type="checkbox" checked /> 연출</label
           >
-          <label class="swap-pick" title="로봇이 옮기는 물체의 겉모양만 바꿉니다. 로봇 동작은 생수병 기록입니다."
-            >물체
-            <select id="swapSel" aria-label="옮길 물체 선택">
-              <option value="">생수병 (원래)</option>
-              <option value="cola_can">콜라 캔</option>
-              <option value="autorag_bag">AutoRAG 쇼핑백</option>
-              <option value="burger_bag">버거 봉투</option>
-            </select></label
-          >
+
         </div>
       </div>
       <aside
@@ -115,6 +107,7 @@
         aria-label="공장 조작 패널"
       >
         <div id="splitV" class="split split-v" role="separator" aria-orientation="vertical" aria-label="로봇 화면과 오른쪽 칸 너비 조절 (더블클릭: 처음 크기)" tabindex="0"></div>
+        <section id="generalizeOverview" class="block" aria-label="새 물체 작업 상태" hidden></section>
         <section id="schema" class="schema" data-stage="idle">
           <svg id="schMap" class="sch-map" viewBox="2 6 496 424" role="img" aria-label="시스템 지도: 지금 단계가 밝게 표시됩니다"></svg>
         </section>

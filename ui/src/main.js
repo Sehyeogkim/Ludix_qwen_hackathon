@@ -19,6 +19,8 @@ const state = {
   job: 10,
   cond: "D",
   bottle: "bottle_D__D_j003_i19",
+  demo: { status: "pending" },
+  demoView: "actual",
   lib: null,
   phase: "idle",
   phaseT: 0,
@@ -35,7 +37,7 @@ try {
   stage.loadBackdrop();
 } catch {
   $("#stage").innerHTML =
-    '<img class="stage-fallback" src="objects/scene_all_front_v2.jpg" alt="Robot workcell preview" />';
+    '<img class="stage-fallback" src="objects/alone_cola_can_zoom_v2.jpg" alt="콜라 캔 배치 참고 이미지" />';
   status(
     "3D replay needs WebGL. Experiment results and memory cards are available below.",
   );
@@ -294,18 +296,6 @@ for (const s of Object.values(sizers)) {
     set(s.current() + d * s.sign * 20, true);
   };
 }
-async function setSwap(model) {
-  state.swap = model;
-  $("#swapSel").value = model;
-  state.overlayKey = null;
-  try {
-    await stage?.setSwap(model);
-  } catch {
-    status("Tripo models could not load.");
-  }
-  syncPlayer();
-}
-$("#swapSel").onchange = (e) => setSwap(e.target.value);
 $("#fullscreen").onclick = async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -360,11 +350,11 @@ function syncPlayer() {
     .filter((f) => f.step != null && f.step <= step)
     .at(-1);
   const done = r.goal?.[Math.min(r.goal.length - 1, stage.frame)];
-  const key = `${r.id}:${cur}:${fail?.step}:${done?.join()}:${step >= r.success_step}:${state.phase}:${state.swap}`;
+  const key = `${r.id}:${cur}:${fail?.step}:${done?.join()}:${step >= r.success_step}:${state.phase}:${state.step}:${state.demoView}`;
   if (key === state.overlayKey) return;
   state.overlayKey = key;
   $("#overlay").innerHTML =
-    `<span class="chip">${esc(r.cond)} / ${esc(r.perception === "gdino" ? "Grounding DINO" : "Simulator coordinates")}</span><span class="chip">INIT ${r.init} · ${esc(r.set.startsWith("q4") ? "Qwen4-max" : "gpt-6-luna")}</span><span class="chip task">${esc(r.task)}</span>${
+    `${state.step === "generalize" && state.demoView === "historical" ? '<span class="chip warn">이전 생수병 실험 기록</span>' : ""}<span class="chip">${esc(r.cond)} / ${esc(recordedPerception(r))}</span><span class="chip">INIT ${r.init} · ${esc(recordedModel(r))}</span><span class="chip task">${esc(r.task)}</span>${
       done
         ? `<span class="chip">Scoring: ${done
             .map(
@@ -378,7 +368,7 @@ function syncPlayer() {
             )
             .join(" · ")}</span>`
         : ""
-    }${state.swap ? `<span class="chip swap">물체: ${esc($("#swapSel").selectedOptions[0].text)} · 겉모양만 교체, 동작은 생수병 기록</span>` : ""}${fail ? `<span class="chip warn">Failure / ${esc(fail.type)} @${fail.step}</span>` : ""}${r.success_step != null && step >= r.success_step ? '<span class="chip ok">✓ Task success</span>' : ["finished", "done"].includes(state.phase) && !r.success ? '<span class="chip bad">× Task incomplete</span>' : ""}`;
+    }${fail ? `<span class="chip warn">Failure / ${esc(fail.type)} @${fail.step}</span>` : ""}${r.success_step != null && step >= r.success_step ? '<span class="chip ok">✓ Task success</span>' : ["finished", "done"].includes(state.phase) && !r.success ? '<span class="chip bad">× Task incomplete</span>' : ""}`;
 }
 // Terminal = the recorded calls[] of this rollout, revealed up to the current step. Nothing is called live.
 const SKILLS = new Set(["grasp", "place_in", "open_gripper", "close_gripper", "move_to", "move_above", "locate", "locate_px", "detect", "vla", "check_grasp", "check_goal"]);
@@ -399,7 +389,8 @@ function termEntries(r) {
     .map((f) => ({ step: f.step, rank: 0, kind: "fail", html: row(f.step, "실패", "fail", `<span class="t-bad">${esc(f.type)}</span>`) }));
   r.calls.forEach((c, i) => {
     const s = c.step || 0,
-      qwen = /^qwen/.test(c.model || ""),
+      model = c.model || recordedModel(r),
+      qwen = /^qwen/.test(model),
       push = (st, html) => out.push({ step: s, rank: 1, kind: "call", i, st, html });
     if (c.query) {
       const by = {};
@@ -408,13 +399,17 @@ function termEntries(r) {
       const mix = Object.entries(by).map(([k, n]) => `${esc(k)} ${n}`).join(" · ");
       const why = { start: "시작", subtask_start: "다음 작업", anomaly: "실패 상황" }[c.when] || c.when;
       push("rag", row(s, "AutoRAG", "rag", `${esc(why)} 경험 검색 → 카드 ${(c.cards || []).length}장${c.when === "anomaly" && mix ? ` <span class="t-dim">${mix}</span>` : ""}`));
-      if (c.advice)
-        push("adv", row(s, qwen ? "Qwen" : "LLM", qwen ? "qwen" : "llm", `${qwen ? "qwen3.8-flash" : "advisor"} · 경험 요약 조언`));
+      if (c.advice && r.cond !== "B") {
+        const advisor = c.advisor_model || r.advisor_model ||
+          (r.set.startsWith("q4") && r.cond === "D" ? "qwen3.8-flash" : "모델 미기록"),
+          advisorQwen = /^qwen/.test(advisor);
+        push("adv", row(s, advisorQwen ? "Qwen" : "LLM", advisorQwen ? "qwen" : "llm", `${esc(advisor)} · 경험 요약 조언`));
+      }
     }
     const chain = skillChain(c.code);
     push(
       "plan",
-      row(s, qwen ? "Qwen" : "LLM", qwen ? "qwen" : "llm", `${esc(c.model || "LLM")} · ${esc(kind[c.when] || c.when)}${c.latency_s != null ? ` <span class="t-dim">${c.latency_s.toFixed(1)}s</span>` : ""}`) +
+      row(s, qwen ? "Qwen" : "LLM", qwen ? "qwen" : "llm", `${esc(model)} · ${esc(kind[c.when] || c.when)}${c.latency_s != null ? ` <span class="t-dim">${c.latency_s.toFixed(1)}s</span>` : ""}`) +
         (chain.length ? `\n        <span class="t-dim">└</span> <span class="t-code">${chain.map(esc).join(" → ")}</span>` : ""),
     );
   });
@@ -444,7 +439,9 @@ function renderTerminal() {
   if (!r) {
     state.termKey = null;
     renderSchema(null, "idle");
-    log.innerHTML = '<p class="t-dim">기록을 불러오는 중…</p>';
+    log.innerHTML = state.step === "generalize" && state.demoView === "actual"
+      ? '<p class="t-dim">TASK 105 · 실제 실행 기록 대기</p>'
+      : '<p class="t-dim">기록을 불러오는 중…</p>';
     return;
   }
   if (state.termFor !== r) {
@@ -549,7 +546,7 @@ function renderSchema(r, sst) {
   const box = $("#schema"),
     h = state.hold,
     c = r?.calls[h ? h.i : Math.max(0, state.nextCall - 1)],
-    qwen = /^qwen/.test(c?.model || "qwen"),
+    qwen = /^qwen/.test(c?.model || recordedModel(r)),
     mem = !r || r.calls.some((x) => x.query) ? "rag" : r.cond === "B" ? "none" : "md";
   box.dataset.stage = sst;
   // everything already played: finished calls, then the finished stages of the call being held
@@ -610,7 +607,7 @@ function populateRecords() {
     if (!entries.length) continue;
     const label = key.startsWith("q4")
       ? `Qwen · ${key.endsWith("C") ? "C / memory.md" : "D / AutoRAG"}`
-      : `생수병 · ${key.slice(-1)}`;
+      : `이전 생수병 실험 · ${key.slice(-1)}`;
     groups.push(
       `<optgroup label="${esc(label)}">${entries
         .map((ep) => {
@@ -633,13 +630,15 @@ function populateRecords() {
         .split("/")
         .at(-1)
         .replace(/\.json$/, "");
-      go("generalize");
+      go("generalize", { historical: true });
     }
   };
 }
 function renderEpisode(r) {
   const path = `data/rollouts/${r.id}.json`;
   if (recordIndex.has(path)) $("#recordSelect").value = path;
+  else $("#recordSelect").selectedIndex = -1;
+  if (state.step === "generalize") generalizePanel();
 }
 function renderEvents(r) {
   if (!r) return;
@@ -841,44 +840,104 @@ function playCurrent(auto = false) {
   ].episodes.find((e) => e.job === state.job);
   if (e?.rollout) play(e.rollout, auto);
 }
+// New-object runs are loaded only from the actual task-105 export manifest.
+function recordedModel(r) {
+  return r?.model || r?.orchestrator_model || r?.calls?.find((c) => c.model)?.model ||
+    (r?.set?.startsWith("q4") ? "qwen4-max" : r?.set?.startsWith("bottle") ? "gpt-6-luna" : "모델 미기록");
+}
+function recordedPerception(r) {
+  const mode = r?.perception;
+  if (mode === "gdino" || mode === "dino") return "Grounding DINO";
+  if (["gt", "ground_truth", "sim", "simulator", "sim_gt"].includes(mode) || r?.set?.startsWith("bottle"))
+    return "시뮬레이터 정답 좌표";
+  return mode || "지각 조건 미기록";
+}
+async function clearRecordedReplay() {
+  const token = ++request;
+  setPlaying(false);
+  state.rollout = null;
+  state.loading = false;
+  state.hold = null;
+  state.nextCall = 0;
+  state.curCall = null;
+  state.termFor = null;
+  state.termKey = null;
+  state.overlayKey = null;
+  $("#overlay").innerHTML = '<span class="chip">TASK 105 · 콜라 캔과 AutoRAG 가방을 모두 바구니에 담기</span>';
+  $("#marks").innerHTML = "";
+  $("#events").innerHTML = '<p class="muted">실행 기록 대기</p>';
+  $("#time").textContent = "00:00 / 00:00";
+  $("#scrub").value = 0;
+  $("#scrub").max = 0;
+  $("#recordSelect").selectedIndex = -1;
+  setPhase("idle");
+  $("#phase").textContent = "TASK 105 · 실행 기록 대기";
+  renderTerminal();
+  await loadQueue.catch(() => {});
+  if (token === request) stage?.clear();
+}
+async function loadTwoObjectDemo() {
+  const nav = navigation,
+    demoRequest = state.demoRequest = (state.demoRequest || 0) + 1,
+    active = () => nav === navigation && demoRequest === state.demoRequest && state.demoView === "actual";
+  state.demoView = "actual";
+  state.demo = { status: "pending" };
+  status("TASK 105 · 실제 실행 기록을 확인하고 있습니다…");
+  generalizePanel();
+  await clearRecordedReplay();
+  if (!active()) return;
+  try {
+    cache.delete("data/two-object-demo.json");
+    const manifest = await getJSON("data/two-object-demo.json");
+    if (!active()) return;
+    if (manifest.status !== "recorded" || !/^data\/rollouts\/[\w.-]+\.json$/.test(manifest.rollout || "")) {
+      state.demo = { ...manifest, status: "pending" };
+      generalizePanel();
+      status("TASK 105 · 실행 기록 대기");
+      return;
+    }
+    cache.delete(manifest.rollout);
+    const r = await getJSON(manifest.rollout);
+    if (!active()) return;
+    if (Number(r.task_id) !== 105 || !Array.isArray(r.qpos) || !r.qpos.length)
+      throw new Error("task 105 실행 기록을 확인할 수 없습니다.");
+    state.demo = { ...manifest, status: "recorded", record: r };
+    generalizePanel();
+    await play(manifest.rollout);
+  } catch {
+    if (!active()) return;
+    state.demo = { status: "pending" };
+    await clearRecordedReplay();
+    if (!active()) return;
+    generalizePanel();
+    status("TASK 105 · 실행 기록 대기");
+  }
+}
 function generalizePanel() {
-  const S = state.results.sets,
-    items = [
-      ["bottle_D__D_j003_i19", "D / AutoRAG", "✓ Success · episode 04"],
-      [
-        "bottle_C__C_j003_i19",
-        "C / Static memory",
-        "× Incomplete · episode 04",
-      ],
-      ["bottle_D__D_j005_i25", "D / AutoRAG", "✓ Success · episode 06"],
-      ["bottle_B__B_j001_i12", "B / No memory", "✓ Success · episode 02"],
-    ];
-  $("#panel").innerHTML =
-    `<div class="panel-kicker">별도 일반화 실험</div><h2>새 물체 · 생수병 실험</h2><p class="lead">A taller, less stable water bottle. A memory library built from <b>can episodes</b>. Explore this separate transfer experiment.</p>${bar("B / No memory", S.bottle_B.success, 50)}${bar("C / Static memory", S.bottle_C.success, 50, "c")}${bar("D / AutoRAG", S.bottle_D.success, 50, "d")}<p class="note">gpt-6-luna · simulator coordinates · 50 episodes / condition<br />Fisher two-sided: D vs C p = 0.023 · D vs B p = 0.24. These results do not establish transfer to real robots.</p><div class="sub">Explore recorded attempts</div><div class="seg wrap">${items.map(([id, l, sub]) => `<button data-ro="${id}" class="${state.bottle === id ? "on" : ""}" aria-pressed="${state.bottle === id}">${l}<small>${sub}</small></button>`).join("")}</div><div class="sub">오케스트레이터 판단</div><div id="callbox" class="callbox"></div>${conditions("bottle")}<div class="sub">On the workbench <span>PLACEMENT ONLY</span></div><div class="gallery">${[
-      ["scene_all_front_v2.jpg", "Three new objects in the workcell"],
-      ["alone_cola_can_zoom_v2.jpg", "Cola can"],
-      ["alone_autorag_bag_zoom_v2.jpg", "AutoRAG bag"],
-      ["alone_burger_bag_zoom_v2.jpg", "Burger bag"],
-    ]
-      .map(
-        ([src, alt]) =>
-          `<figure><img src="objects/${src}" alt="${alt}" loading="lazy" width="640" height="480" /><figcaption>${alt}</figcaption></figure>`,
-      )
-      .join(
-        "",
-      )}</div><p class="foot">Tripo objects made today from photos. Placement and rest checks only; no robot task results on these three objects yet.</p>`;
-  $("#panel")
-    .querySelectorAll("[data-ro]")
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          state.bottle = b.dataset.ro;
-          generalizePanel();
-          play(`data/rollouts/${state.bottle}.json`);
-        }),
-    );
+  const r = state.demo.record,
+    historical = state.demoView === "historical",
+    ready = state.demo.status === "recorded" && r,
+    title = '<div class="panel-kicker">일반화 · TASK 105</div><h2>콜라 캔과 AutoRAG 가방을 모두 바구니에 담기</h2>',
+    summary = historical
+      ? '<p class="note"><b>이전 생수병 실험 기록</b> · gpt-6-luna · 시뮬레이터 정답 좌표</p>'
+      : ready
+        ? `<p class="note"><b>실제 실행 기록 · ${r.success === true ? "성공" : r.success === false ? "미완료" : "결과 미기록"}</b><br />${esc(recordedModel(r))} · ${esc(recordedPerception(r))}<br />${esc(r.steps ?? "–")} steps · ${esc(r.cond || "조건 미기록")} · 1회 실행</p>`
+        : '<p class="note"><b>실행 기록 대기</b> · 실제 로봇 시뮬레이션 기록을 연결합니다.</p>',
+    actions = `<div class="seg wrap"><button id="demoReload">${historical ? "새 물체 작업 보기" : "실행 기록 새로고침"}</button><button id="demoHistory">이전 생수병 실험 기록</button></div>`;
+  $("#generalizeOverview").innerHTML = title + summary + actions;
+  $("#generalizeOverview").hidden = false;
+  $("#demoReload").onclick = () => loadTwoObjectDemo();
+  $("#demoHistory").onclick = () => {
+    state.demoRequest = (state.demoRequest || 0) + 1;
+    state.demoView = "historical";
+    generalizePanel();
+    play(`data/rollouts/${state.bottle}.json`);
+  };
+  const S = state.results.sets;
+  $("#panel").innerHTML = `${title}${summary}<details><summary>이전 생수병 실험 결과</summary>${bar("B / No memory", S.bottle_B.success, 50)}${bar("C / Static memory", S.bottle_C.success, 50, "c")}${bar("D / AutoRAG", S.bottle_D.success, 50, "d")}<p class="note">gpt-6-luna · 시뮬레이터 정답 좌표 · 조건별 50회</p>${conditions("bottle")}</details><div id="callbox" class="callbox"></div>`;
   renderCall();
 }
+
 async function libraryPanel() {
   const token = navigation;
   $("#panel").innerHTML =
@@ -966,14 +1025,14 @@ async function learningPanel() {
     `<div class="panel-kicker">추가 실험 대기</div><h2>지속 학습 기록</h2><p class="lead">The proposed loop writes each new failure and recovery back into memory, so the next episode can retrieve it. <b>No VLA retraining.</b></p><div class="pipeline"><span>Attempt</span><span>→</span><b>Remember</b><span>→</span><span>Retrieve</span></div><div class="sub">Learning phase / growing memory</div>${chart}<div class="sub">Evaluation / frozen memory</div>${L?.frozen ? bar(L.frozen.label || "Frozen memory", L.frozen.success, L.frozen.n, "d") : '<p class="muted">No frozen evaluation has been exported.</p>'}${L?.notes ? `<p class="note">${esc(L.notes)}</p>` : ""}<p class="foot">Learning and evaluation are separate phases. Improvement is measured only after freezing memory and comparing against the same evaluation conditions.</p>`;
 }
 let navigation = 0;
-function go(step) {
+function go(step, { historical = false } = {}) {
   if (!state.results) return;
   if (!["library", "recover", "generalize", "learning"].includes(step))
     step = "recover";
   navigation++;
   state.step = step;
   document.body.dataset.mode = step;
-  if (step !== "generalize" && state.swap) setSwap("");
+  $("#generalizeOverview").hidden = step !== "generalize";
   setPlaying(false);
   document.querySelectorAll("#steps button").forEach((b) => {
     b.classList.toggle("on", b.dataset.step === step);
@@ -984,8 +1043,11 @@ function go(step) {
     playCurrent();
   }
   if (step === "generalize") {
-    generalizePanel();
-    play(`data/rollouts/${state.bottle}.json`);
+    state.demoView = historical ? "historical" : "actual";
+    if (historical) {
+      generalizePanel();
+      play(`data/rollouts/${state.bottle}.json`);
+    } else loadTwoObjectDemo();
   }
   if (step === "library") {
     libraryPanel();

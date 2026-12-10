@@ -69,6 +69,18 @@ Written on 2026-12-10 during the event (13:30–14:10 KST), by the hackathon wor
   (`contact.jpg`, `HANDOFF-web.md`, #autorag_hackathon 16:05 KST); step numbers, captions and grey subtitles dropped
   as he asked. Drawn anew as SVG. Boxes light in the order of each recorded call (playback holds 0.9 s per stage);
   C runs show memory.md instead of AutoRAG, gpt-6-luna runs show "LLM 오케스트레이터" without the Qwen badge.
-- 새 물체 tab: optional visual swap of the water bottle for a Tripo model (`public/objects/*.glb`, copied unchanged
-  from `assets/objects/` at commit 199a69a, checksums in DATA_SHA256.txt). Appearance only: the motion, task text
-  and scoring are the water-bottle recording, and the view says so. No robot run on these objects exists.
+- A visual object-swap selector was added in the original recording-layout branch. It has been removed in
+  the actual-task continuation below, including its GLTF loader, proxy objects and pose-following transforms.
+
+## Actual task-105 recording integration — Codex, 2026-12-10
+- Authored the actual-run manifest loader anew today, keeping Sangmin's system map, terminal, split handles,
+  recorded-call ordering and existing experiment modes. No earlier prototype source was copied.
+- Removed the visual-swap selector and the GLTF replacement implementation. New-object mode clears previous
+  rollout state and scene before awaiting `public/data/two-object-demo.json`; it never defaults to a bottle run.
+- Only a manifest with `status: recorded` and a local rollout file with task_id 105 and qpos can be loaded.
+  The UI displays the exported model, perception and single-run success/incomplete result. Missing files,
+  pending manifests and mismatched task records leave playback disabled with an explicit pending state.
+- Water-bottle records remain accessible only through an explicit historical-record button or record selection,
+  clearly labeled as the previous gpt-6-luna / simulator-coordinate experiment. New-task playback uses recorded
+  simulator bodies directly, with no visual substitution.
+- No new data asset was imported in this code change. The data exporter records source/checksums separately.
