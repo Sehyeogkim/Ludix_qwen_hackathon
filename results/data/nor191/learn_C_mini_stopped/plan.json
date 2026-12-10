@@ -1,0 +1,205 @@
+{
+ "exp": "N191_learn",
+ "seed": 191,
+ "memory_inits_pool": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  14,
+  15,
+  16,
+  17,
+  18,
+  20,
+  21,
+  23,
+  24,
+  26,
+  27,
+  30,
+  31,
+  32,
+  33,
+  34,
+  37,
+  38,
+  39,
+  41,
+  42,
+  43,
+  45,
+  48
+ ],
+ "note": "NOR-191 learning plan: 20 MEMORY inits (no eval inits), same for C and D",
+ "n": 20,
+ "jobs": [
+  {
+   "task_id": 0,
+   "init": 45,
+   "seed": 97380137,
+   "rep": 0,
+   "job": 0,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 43,
+   "seed": 10846281,
+   "rep": 0,
+   "job": 1,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 48,
+   "seed": 84129454,
+   "rep": 0,
+   "job": 2,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 10,
+   "seed": 30297777,
+   "rep": 0,
+   "job": 3,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 32,
+   "seed": 39568175,
+   "rep": 0,
+   "job": 4,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 15,
+   "seed": 3199130,
+   "rep": 0,
+   "job": 5,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 41,
+   "seed": 68771988,
+   "rep": 0,
+   "job": 6,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 26,
+   "seed": 74965063,
+   "rep": 0,
+   "job": 7,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 30,
+   "seed": 48516133,
+   "rep": 0,
+   "job": 8,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 18,
+   "seed": 1701348,
+   "rep": 0,
+   "job": 9,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 1,
+   "seed": 39760959,
+   "rep": 0,
+   "job": 10,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 24,
+   "seed": 36668114,
+   "rep": 0,
+   "job": 11,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 4,
+   "seed": 49261402,
+   "rep": 0,
+   "job": 12,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 38,
+   "seed": 31219273,
+   "rep": 0,
+   "job": 13,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 39,
+   "seed": 3550090,
+   "rep": 0,
+   "job": 14,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 33,
+   "seed": 48347468,
+   "rep": 0,
+   "job": 15,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 14,
+   "seed": 97427726,
+   "rep": 0,
+   "job": 16,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 16,
+   "seed": 90266571,
+   "rep": 0,
+   "job": 17,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 23,
+   "seed": 91234746,
+   "rep": 0,
+   "job": 18,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 27,
+   "seed": 83697142,
+   "rep": 0,
+   "job": 19,
+   "explore": false
+  }
+ ]
+}

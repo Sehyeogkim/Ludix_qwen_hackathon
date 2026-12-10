@@ -1,0 +1,7 @@
+{
+ "cond": "B",
+ "lib": "",
+ "task_text": "put the milk in the basket",
+ "goal": "in milk_1 basket_1_contain_region",
+ "plan": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E4_plan/plan.json"
+}

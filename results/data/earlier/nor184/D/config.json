@@ -1,0 +1,9 @@
+{
+ "cond": "D",
+ "lib": "../autorag_lib/libs/t0/lib_1000",
+ "task_text": "",
+ "goal": "",
+ "plan": "runs/nor184/plan20.json",
+ "vla_watch": false,
+ "perception": "gt"
+}

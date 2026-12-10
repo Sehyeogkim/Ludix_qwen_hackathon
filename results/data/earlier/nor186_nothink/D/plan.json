@@ -1,0 +1,104 @@
+{
+ "exp": "N186_nothink",
+ "seed": 180,
+ "eval_inits": [
+  3,
+  12,
+  13,
+  19,
+  22,
+  25,
+  28,
+  29,
+  35,
+  36,
+  40,
+  44,
+  46,
+  47,
+  49
+ ],
+ "n": 10,
+ "jobs": [
+  {
+   "task_id": 0,
+   "init": 3,
+   "seed": 19359539,
+   "rep": 0,
+   "job": 0,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 12,
+   "seed": 83010223,
+   "rep": 0,
+   "job": 1,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 13,
+   "seed": 67938478,
+   "rep": 0,
+   "job": 2,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 19,
+   "seed": 4936924,
+   "rep": 0,
+   "job": 3,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 22,
+   "seed": 87358892,
+   "rep": 0,
+   "job": 4,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 25,
+   "seed": 14903573,
+   "rep": 0,
+   "job": 5,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 28,
+   "seed": 63622764,
+   "rep": 0,
+   "job": 6,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 29,
+   "seed": 36200799,
+   "rep": 0,
+   "job": 7,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 35,
+   "seed": 8042839,
+   "rep": 0,
+   "job": 8,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 36,
+   "seed": 35556641,
+   "rep": 0,
+   "job": 9,
+   "explore": false
+  }
+ ]
+}

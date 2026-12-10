@@ -1,0 +1,1 @@
+nothink q4max dropped 2026-12-10 (Jeff via PM_real): output-format failures; main comparison moved to runs/nor190_q4max_think

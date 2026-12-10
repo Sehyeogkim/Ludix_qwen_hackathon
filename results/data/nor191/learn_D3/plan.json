@@ -1,0 +1,109 @@
+{
+ "exp": "N191_learn",
+ "seed": 191,
+ "memory_inits_pool": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  14,
+  15,
+  16,
+  17,
+  18,
+  20,
+  21,
+  23,
+  24,
+  26,
+  27,
+  30,
+  31,
+  32,
+  33,
+  34,
+  37,
+  38,
+  39,
+  41,
+  42,
+  43,
+  45,
+  48
+ ],
+ "note": "learner 3: jobs 42-49 (split from learner 2 at 14:41:04)",
+ "n": 8,
+ "jobs": [
+  {
+   "task_id": 0,
+   "init": 8,
+   "seed": 75953311,
+   "rep": 0,
+   "job": 42,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 42,
+   "seed": 42219361,
+   "rep": 0,
+   "job": 43,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 10,
+   "seed": 38081401,
+   "rep": 0,
+   "job": 44,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 14,
+   "seed": 23808616,
+   "rep": 0,
+   "job": 45,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 7,
+   "seed": 12989492,
+   "rep": 0,
+   "job": 46,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 21,
+   "seed": 18970411,
+   "rep": 0,
+   "job": 47,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 39,
+   "seed": 27951129,
+   "rep": 0,
+   "job": 48,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 38,
+   "seed": 10397947,
+   "rep": 0,
+   "job": 49,
+   "explore": false
+  }
+ ]
+}

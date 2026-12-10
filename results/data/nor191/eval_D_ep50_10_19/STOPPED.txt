@@ -1,0 +1,1 @@
+Stopped 15:18:27 by Jeff (eval = plan_eval jobs 0-9 only). Finished jobs here (6: jobs 10-15; job 15 finished seconds after the first stop signal) are extra, 'beyond 10', not in the headline.

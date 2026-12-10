@@ -1,0 +1,133 @@
+{
+  "budget_usd": 200,
+  "profiles": {
+    "orchestrator": {
+      "model": "gpt-6-luna",
+      "base_url": "https://api.openai.com/v1",
+      "key_env": "OPENAI_API_KEY",
+      "env_file": "~/project/private_channel/.env",
+      "price_in_per_m": 0.1,
+      "price_out_per_m": 0.5,
+      "safety": 1.5,
+      "extra": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "low"
+      }
+    },
+    "agent_qwen": {
+      "model": "qwen/qwen3.7-plus",
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_env": "OPENROUTER_API_KEY",
+      "env_file": "~/.config/ludis/openrouter.env",
+      "price_in_per_m": 0.2208,
+      "price_out_per_m": 0.8808,
+      "safety": 1.0,
+      "extra": {
+        "max_tokens": 1500,
+        "usage": {
+          "include": true
+        }
+      }
+    },
+    "agent_luna": {
+      "model": "gpt-6-luna",
+      "base_url": "https://api.openai.com/v1",
+      "key_env": "OPENAI_API_KEY",
+      "env_file": "~/project/private_channel/.env",
+      "price_in_per_m": 0.1,
+      "price_out_per_m": 0.5,
+      "safety": 1.5,
+      "extra": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "low"
+      }
+    },
+    "orchestrator_qwen": {
+      "model": "qwen3.8-flash",
+      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "key_env": "QWEN_API_KEY",
+      "env_file": "~/.config/qwen_hackathon/qwen.env",
+      "price_in_per_m": 0.15,
+      "price_out_per_m": 0.47,
+      "safety": 1.0,
+      "price_src": "alibabacloud.com/help/en/model-studio/model-pricing, Singapore/International, 0<Token<=1M, checked 2026-12-10",
+      "extra": {
+        "max_tokens": 4000,
+        "thinking_budget": 1500
+      }
+    },
+    "orchestrator_qwen4max": {
+      "model": "qwen4-max",
+      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "key_env": "QWEN_API_KEY",
+      "env_file": "~/.config/qwen_hackathon/qwen.env",
+      "price_in_per_m": 1.5,
+      "price_out_per_m": 4.5,
+      "safety": 1.0,
+      "price_src": "alibabacloud.com/help/en/model-studio/model-pricing, Singapore/International, 0<Token<=1M, checked 2026-12-10",
+      "extra": {
+        "max_tokens": 4000,
+        "thinking_budget": 1500
+      }
+    },
+    "orchestrator_qwen_nothink": {
+      "model": "qwen3.8-flash",
+      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "key_env": "QWEN_API_KEY",
+      "env_file": "~/.config/qwen_hackathon/qwen.env",
+      "price_in_per_m": 0.15,
+      "price_out_per_m": 0.47,
+      "safety": 1.0,
+      "price_src": "alibabacloud.com/help/en/model-studio/model-pricing, Singapore/International, 0<Token<=1M, checked 2026-12-10",
+      "extra": {
+        "max_tokens": 1500,
+        "enable_thinking": false
+      }
+    },
+    "orchestrator_qwen_think400": {
+      "model": "qwen3.8-flash",
+      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "key_env": "QWEN_API_KEY",
+      "env_file": "~/.config/qwen_hackathon/qwen.env",
+      "price_in_per_m": 0.15,
+      "price_out_per_m": 0.47,
+      "safety": 1.0,
+      "price_src": "alibabacloud.com/help/en/model-studio/model-pricing, Singapore/International, 0<Token<=1M, checked 2026-12-10",
+      "extra": {
+        "max_tokens": 2000,
+        "thinking_budget": 400
+      }
+    },
+    "orchestrator_qwen4max_nothink": {
+      "model": "qwen4-max",
+      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "key_env": "QWEN_API_KEY",
+      "env_file": "~/.config/qwen_hackathon/qwen.env",
+      "price_in_per_m": 1.5,
+      "price_out_per_m": 4.5,
+      "safety": 1.0,
+      "price_src": "alibabacloud.com/help/en/model-studio/model-pricing, qwen4-max International (Singapore), 0<Token<=1M: $1.5 in / $4.5 out, checked 2026-12-10",
+      "extra": {
+        "max_tokens": 1500,
+        "enable_thinking": false
+      }
+    },
+    "orchestrator_qwen4max_think": {
+      "model": "qwen4-max",
+      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "key_env": "QWEN_API_KEY",
+      "env_file": "~/.config/qwen_hackathon/qwen.env",
+      "price_in_per_m": 1.5,
+      "price_out_per_m": 4.5,
+      "safety": 1.0,
+      "price_src": "alibabacloud.com/help/en/model-studio/model-pricing, qwen4-max International (Singapore), 0<Token<=1M: $1.5 in / $4.5 out, checked 2026-12-10",
+      "extra": {
+        "max_tokens": 6000,
+        "enable_thinking": true,
+        "thinking_budget": 1500
+      }
+    }
+  },
+  "_note": "내일: orchestrator/agent_qwen 의 base_url·model·key_env 만 대회 Qwen 값으로 바꿔요. 키 값은 여기 적지 않아요.",
+  "_note_agent": "2026-12-09 Jeff 님: AutoRAG Agent는 오늘 agent_luna(gpt-6-luna)로, 내일 agent_qwen으로 바꿔요. 상한 $20."
+}

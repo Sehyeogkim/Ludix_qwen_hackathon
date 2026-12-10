@@ -1,0 +1,564 @@
+{
+ "exp": "E3",
+ "seed": 180,
+ "eval_inits": [
+  3,
+  12,
+  13,
+  19,
+  22,
+  25,
+  28,
+  29,
+  35,
+  36,
+  40,
+  44,
+  46,
+  47,
+  49
+ ],
+ "n": 20,
+ "jobs": [
+  {
+   "task_id": 0,
+   "init": 47,
+   "seed": 57567526,
+   "src_rid": "B_j028_i47",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j028_i47",
+    "step": 305,
+    "event": {
+     "failure_type": "drop",
+     "phase": "transport",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0491,
+      0.0113,
+      -0.0717
+     ],
+     "gripper": "closed_empty",
+     "k": 273,
+     "why": "fell 7 cm while gripper closed",
+     "at_step": 305,
+     "api": "vla"
+    }
+   },
+   "job": 0,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 19,
+   "seed": 780436,
+   "src_rid": "B_j048_i19",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j048_i19",
+    "step": 339,
+    "event": {
+     "failure_type": "knock_over",
+     "phase": "place",
+     "target": "alphabet_soup_1",
+     "rel": [
+      0.0029,
+      0.0742,
+      -0.1787
+     ],
+     "gripper": "open",
+     "k": 333,
+     "why": "tilted > 50 deg",
+     "at_step": 339,
+     "api": "place_in"
+    }
+   },
+   "job": 1,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 44,
+   "seed": 3082050,
+   "src_rid": "B_j041_i44",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j041_i44",
+    "step": 259,
+    "event": {
+     "failure_type": "knock_over",
+     "phase": "place",
+     "target": "alphabet_soup_1",
+     "rel": [
+      0.1181,
+      0.153,
+      -0.0496
+     ],
+     "gripper": "closed",
+     "k": 235,
+     "why": "tilted > 50 deg",
+     "at_step": 259,
+     "api": "grasp"
+    }
+   },
+   "job": 2,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 19,
+   "seed": 18244343,
+   "src_rid": "B_j018_i19",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j018_i19",
+    "step": 199,
+    "event": {
+     "failure_type": "knock_over",
+     "phase": "place",
+     "target": "alphabet_soup_1",
+     "rel": [
+      -0.0072,
+      0.0667,
+      -0.1739
+     ],
+     "gripper": "open",
+     "k": 190,
+     "why": "tilted > 50 deg",
+     "at_step": 199,
+     "api": "place_in"
+    }
+   },
+   "job": 3,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 49,
+   "seed": 4321445,
+   "src_rid": "B_j014_i49",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j014_i49",
+    "step": 305,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0344,
+      -0.0064,
+      -0.0051
+     ],
+     "gripper": "closed_empty",
+     "k": 260,
+     "why": "closed at k, eef rose 20 cm, no object rose",
+     "at_step": 305,
+     "api": "vla"
+    }
+   },
+   "job": 4,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 19,
+   "seed": 4936924,
+   "src_rid": "B_j003_i19",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j003_i19",
+    "step": 275,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0752,
+      -0.0181,
+      0.0175
+     ],
+     "gripper": "closed_empty",
+     "k": 238,
+     "why": "closed at k, eef rose 20 cm, no object rose",
+     "at_step": 275,
+     "api": "vla"
+    }
+   },
+   "job": 5,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 40,
+   "seed": 57533553,
+   "src_rid": "B_j040_i40",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j040_i40",
+    "step": 304,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0638,
+      -0.0117,
+      0.0159
+     ],
+     "gripper": "closed_empty",
+     "k": 262,
+     "why": "closed at k, eef rose 21 cm, no object rose",
+     "at_step": 304,
+     "api": "vla"
+    }
+   },
+   "job": 6,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 22,
+   "seed": 4047057,
+   "src_rid": "B_j019_i22",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j019_i22",
+    "step": 308,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0284,
+      -0.009,
+      -0.0332
+     ],
+     "gripper": "closed_empty",
+     "k": 267,
+     "why": "closed at k, eef rose 20 cm, no object rose",
+     "at_step": 308,
+     "api": "vla"
+    }
+   },
+   "job": 7,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 44,
+   "seed": 10751285,
+   "src_rid": "B_j026_i44",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j026_i44",
+    "step": 100,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "alphabet_soup_1",
+     "rel": [
+      -0.0665,
+      0.0304,
+      0.0292
+     ],
+     "gripper": "closed_empty",
+     "k": 72,
+     "why": "closed at k, eef rose 18 cm, no object rose",
+     "at_step": 100,
+     "api": "vla"
+    }
+   },
+   "job": 8,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 35,
+   "seed": 4082991,
+   "src_rid": "B_j023_i35",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j023_i35",
+    "step": 306,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0384,
+      -0.011,
+      -0.0009
+     ],
+     "gripper": "closed_empty",
+     "k": 261,
+     "why": "closed at k, eef rose 20 cm, no object rose",
+     "at_step": 306,
+     "api": "vla"
+    }
+   },
+   "job": 9,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 22,
+   "seed": 18069912,
+   "src_rid": "B_j034_i22",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j034_i22",
+    "step": 302,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0434,
+      -0.0131,
+      -0.0357
+     ],
+     "gripper": "closed_empty",
+     "k": 263,
+     "why": "closed at k, eef rose 20 cm, no object rose",
+     "at_step": 302,
+     "api": "vla"
+    }
+   },
+   "job": 10,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 19,
+   "seed": 16090812,
+   "src_rid": "B_j033_i19",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j033_i19",
+    "step": 244,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0565,
+      -0.0189,
+      0.0022
+     ],
+     "gripper": "closed_empty",
+     "k": 204,
+     "why": "closed at k, eef rose 19 cm, no object rose",
+     "at_step": 244,
+     "api": "vla"
+    }
+   },
+   "job": 11,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 12,
+   "seed": 35546979,
+   "src_rid": "B_j016_i12",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j016_i12",
+    "step": 310,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0444,
+      -0.0187,
+      -0.002
+     ],
+     "gripper": "closed_empty",
+     "k": 268,
+     "why": "closed at k, eef rose 21 cm, no object rose",
+     "at_step": 310,
+     "api": "vla"
+    }
+   },
+   "job": 12,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 46,
+   "seed": 46683689,
+   "src_rid": "B_j042_i46",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j042_i46",
+    "step": 318,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0362,
+      -0.0147,
+      -0.0389
+     ],
+     "gripper": "closed_empty",
+     "k": 282,
+     "why": "closed at k, eef rose 21 cm, no object rose",
+     "at_step": 318,
+     "api": "vla"
+    }
+   },
+   "job": 13,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 28,
+   "seed": 87900151,
+   "src_rid": "B_j021_i28",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j021_i28",
+    "step": 309,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0561,
+      -0.0448,
+      -0.0314
+     ],
+     "gripper": "closed_empty",
+     "k": 270,
+     "why": "closed at k, eef rose 22 cm, no object rose",
+     "at_step": 309,
+     "api": "vla"
+    }
+   },
+   "job": 14,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 25,
+   "seed": 54566487,
+   "src_rid": "B_j035_i25",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j035_i25",
+    "step": 304,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0728,
+      -0.0383,
+      -0.0532
+     ],
+     "gripper": "closed_empty",
+     "k": 269,
+     "why": "closed at k, eef rose 20 cm, no object rose",
+     "at_step": 304,
+     "api": "vla"
+    }
+   },
+   "job": 15,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 28,
+   "seed": 87492095,
+   "src_rid": "B_j036_i28",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j036_i28",
+    "step": 312,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.054,
+      -0.0436,
+      0.0024
+     ],
+     "gripper": "closed_empty",
+     "k": 270,
+     "why": "closed at k, eef rose 19 cm, no object rose",
+     "at_step": 312,
+     "api": "vla"
+    }
+   },
+   "job": 16,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 44,
+   "seed": 80660612,
+   "src_rid": "B_j011_i44",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j011_i44",
+    "step": 322,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0884,
+      -0.0337,
+      -0.0602
+     ],
+     "gripper": "closed_empty",
+     "k": 288,
+     "why": "closed at k, eef rose 19 cm, no object rose",
+     "at_step": 322,
+     "api": "vla"
+    }
+   },
+   "job": 17,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 12,
+   "seed": 16375412,
+   "src_rid": "B_j031_i12",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j031_i12",
+    "step": 310,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0477,
+      -0.0126,
+      0.0004
+     ],
+     "gripper": "closed_empty",
+     "k": 269,
+     "why": "closed at k, eef rose 21 cm, no object rose",
+     "at_step": 310,
+     "api": "vla"
+    }
+   },
+   "job": 18,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 49,
+   "seed": 92940031,
+   "src_rid": "B_j044_i49",
+   "restore": {
+    "src": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor180/E1_B/raw/B_j044_i49",
+    "step": 305,
+    "event": {
+     "failure_type": "grasp_miss",
+     "phase": "grasp",
+     "target": "tomato_sauce_1",
+     "rel": [
+      -0.0318,
+      -0.003,
+      -0.0052
+     ],
+     "gripper": "closed_empty",
+     "k": 260,
+     "why": "closed at k, eef rose 21 cm, no object rose",
+     "at_step": 305,
+     "api": "vla"
+    }
+   },
+   "job": 19,
+   "explore": false
+  }
+ ]
+}

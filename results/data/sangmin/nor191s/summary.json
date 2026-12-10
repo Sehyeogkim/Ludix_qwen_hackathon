@@ -1,0 +1,64 @@
+{
+ "generated_at": "2026-12-10T15:42:54+09:00",
+ "plan": "prototype/runs/nor191/plan_eval.json",
+ "limit": 10,
+ "orchestrator": "orchestrator_qwen4max_think",
+ "perception": "gdino percall",
+ "caveat": "memory50.md는 평가 배치(EVAL_INITS) 경험 포함, 사용자 결정 A",
+ "note": "사용자 지시로 20판→10판 축소(15:18)",
+ "partial": false,
+ "conditions": {
+  "B": {
+   "label": "no memory",
+   "dir": "eval_B",
+   "n": 10,
+   "of": 10,
+   "partial": false,
+   "success": 4,
+   "rate": 0.4,
+   "recovered": 5,
+   "recovery_attempts": 29,
+   "cost_usd": 0.5652,
+   "mean_wall_s": 241.5,
+   "errors": 0,
+   "rids": [
+    "B_j000_i03",
+    "B_j001_i12",
+    "B_j002_i13",
+    "B_j003_i19",
+    "B_j004_i22",
+    "B_j005_i25",
+    "B_j006_i28",
+    "B_j007_i29",
+    "B_j008_i35",
+    "B_j009_i36"
+   ]
+  },
+  "C_mem50": {
+   "label": "memory50.md (frozen)",
+   "dir": "eval_C_mem50",
+   "n": 10,
+   "of": 10,
+   "partial": false,
+   "success": 9,
+   "rate": 0.9,
+   "recovered": 6,
+   "recovery_attempts": 20,
+   "cost_usd": 0.6017,
+   "mean_wall_s": 255.8,
+   "errors": 0,
+   "rids": [
+    "C_j000_i03",
+    "C_j001_i12",
+    "C_j002_i13",
+    "C_j003_i19",
+    "C_j004_i22",
+    "C_j005_i25",
+    "C_j006_i28",
+    "C_j007_i29",
+    "C_j008_i35",
+    "C_j009_i36"
+   ]
+  }
+ }
+}

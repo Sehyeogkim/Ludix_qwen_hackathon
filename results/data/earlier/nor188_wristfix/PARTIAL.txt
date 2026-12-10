@@ -1,0 +1,1 @@
+PARTIAL: stopped 12:18:07 2026-12-10 by Jeff (via PM_real) to free a slot for nor189_q4max. Finished episodes = rows in D/index.jsonl (       2). raw dirs without an index row were cut mid-episode and are not counted.

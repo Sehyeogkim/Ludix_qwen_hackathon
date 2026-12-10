@@ -1,0 +1,20 @@
+('front', 'ALL', 'dy') 916 median 0.8 cm
+('front', 'ALL', 'xy') 916 median 1.4 cm
+('front', 'ALL', 'xy_raw') 916 median 2.8 cm
+('front', 'alphabet soup', 'dy') 290 median 1.2 cm
+('front', 'alphabet soup', 'xy') 290 median 1.9 cm
+('front', 'alphabet soup', 'xy_raw') 290 median 2.5 cm
+('front', 'basket', 'dy') 309 median 0.3 cm
+('front', 'basket', 'xy') 309 median 0.4 cm
+('front', 'basket', 'xy_raw') 309 median 7.1 cm
+('front', 'tomato sauce', 'dy') 317 median 0.2 cm
+('front', 'tomato sauce', 'xy') 317 median 1.1 cm
+('front', 'tomato sauce', 'xy_raw') 317 median 2.6 cm
+('wrist', 'ALL', 'dy') 70 median 7.9 cm
+('wrist', 'ALL', 'xy') 70 median 8.8 cm
+('wrist', 'alphabet soup', 'dy') 44 median 1.4 cm
+('wrist', 'alphabet soup', 'xy') 44 median 2.3 cm
+('wrist', 'basket', 'dy') 19 median 8.0 cm
+('wrist', 'basket', 'xy') 19 median 8.8 cm
+('wrist', 'tomato sauce', 'dy') 7 median 38.9 cm
+('wrist', 'tomato sauce', 'xy') 7 median 39.0 cm

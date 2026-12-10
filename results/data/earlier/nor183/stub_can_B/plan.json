@@ -1,0 +1,14 @@
+{
+ "exp": "N183_can",
+ "n": 1,
+ "jobs": [
+  {
+   "task_id": 0,
+   "init": 3,
+   "seed": 19359539,
+   "rep": 0,
+   "job": 0,
+   "explore": false
+  }
+ ]
+}

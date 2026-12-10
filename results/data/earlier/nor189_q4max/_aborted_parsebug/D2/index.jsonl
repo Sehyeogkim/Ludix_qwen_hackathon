@@ -1,0 +1,1 @@
+{"rid": "D_j000_i03", "job": 0, "init": 3, "seed": 19359539, "cond": "D", "success": false, "steps": 55, "n_calls": 2, "n_anomaly_calls": 0, "recovered_attempts": 0, "anomaly_attempts": 0, "cost_usd": 0.0125, "wall_s": 36.0, "bytes": 426619, "error": "ValueError('invalid JSON twice: code missing')"}

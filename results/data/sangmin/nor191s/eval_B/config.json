@@ -1,0 +1,18 @@
+{
+ "cond": "B",
+ "lib": "",
+ "task_text": "",
+ "goal": "",
+ "plan": "prototype/runs/nor191/plan_eval.json",
+ "vla_watch": true,
+ "perception": "gdino",
+ "perc_mode": "percall",
+ "orch": "orchestrator_qwen4max_think",
+ "advisor": "agent_luna",
+ "wrist_fix": false,
+ "k": 100,
+ "bundle": "v1",
+ "learn": false,
+ "pool": "",
+ "memory_md": ""
+}

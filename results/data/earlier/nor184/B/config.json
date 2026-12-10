@@ -1,0 +1,9 @@
+{
+ "cond": "B",
+ "lib": "",
+ "task_text": "",
+ "goal": "",
+ "plan": "runs/nor184/plan20.json",
+ "vla_watch": false,
+ "perception": "gt"
+}

@@ -1,0 +1,1 @@
+15:18 stopped (eval was cut to jobs 0-9); later Jeff extended eval_D ep50 to jobs 0-19, so this folder is resumed for jobs 16-19 (10-15 done here earlier, same frozen ep50 lib). STOPPED.txt is from the first stop.

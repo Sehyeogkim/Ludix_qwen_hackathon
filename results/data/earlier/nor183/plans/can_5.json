@@ -1,0 +1,46 @@
+{
+ "exp": "N183_can",
+ "n": 5,
+ "jobs": [
+  {
+   "task_id": 0,
+   "init": 3,
+   "seed": 19359539,
+   "rep": 0,
+   "job": 0,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 12,
+   "seed": 83010223,
+   "rep": 0,
+   "job": 1,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 13,
+   "seed": 67938478,
+   "rep": 0,
+   "job": 2,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 19,
+   "seed": 4936924,
+   "rep": 0,
+   "job": 3,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 22,
+   "seed": 87358892,
+   "rep": 0,
+   "job": 4,
+   "explore": false
+  }
+ ]
+}

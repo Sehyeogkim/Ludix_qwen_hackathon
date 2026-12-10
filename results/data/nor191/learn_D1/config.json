@@ -1,0 +1,17 @@
+{
+ "cond": "D",
+ "lib": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor191/learn_D/lib",
+ "task_text": "",
+ "goal": "",
+ "plan": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor191/plan_learn.json",
+ "vla_watch": true,
+ "perception": "gdino",
+ "perc_mode": "percall",
+ "orch": "orchestrator_qwen4max_think",
+ "advisor": "agent_qwen_flash",
+ "wrist_fix": false,
+ "k": 300,
+ "bundle": "v1",
+ "learn": true,
+ "pool": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor191/learn_D_pool"
+}

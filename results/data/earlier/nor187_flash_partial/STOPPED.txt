@@ -1,0 +1,4 @@
+NOR-187 (orchestrator qwen3.8-flash thinking off, advisor agent_qwen_flash, gdino percall) stopped 2026-12-10 by Jeff via PM_real: flash too weak; main comparison moved to qwen4-max (runs/nor189_q4max).
+C: 10 finished, 2 success, $0.0525
+D: 24 finished, 2 success, $0.1713
+raw dirs without an index row were cut mid-episode and are not counted. Module versions: module_snapshots/.

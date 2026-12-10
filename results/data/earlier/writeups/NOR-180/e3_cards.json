@@ -1,0 +1,3171 @@
+[
+ {
+  "job": 0,
+  "failure": {
+   "failure_type": "drop",
+   "phase": "transport",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0491,
+    0.0113,
+    -0.0717
+   ],
+   "gripper": "closed_empty",
+   "k": 273,
+   "why": "fell 7 cm while gripper closed",
+   "at_step": 305,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 305,
+    "query": "tomato sauce slipped out of the closed gripper while carrying and fell; tomato sauce 8cm behind, 19cm right, 13cm below of gripper when it fell; phase transport",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0154_i20_r02",
+      "layer": "recovery",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.9666,
+      "text": "Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nFailure: tomato sauce can slipped out of the closed gripper while carrying and fell 4cm; tomato sauce can 2cm behind, 7cm below of gripper when it fell; phase transport, t=18.9s; recovered later (object dropped"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i41_t00_j0374_i41_r01",
+      "layer": "recovery",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.9456,
+      "text": "Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nFailure: tomato sauce can slipped out of the closed gripper while carrying and fell 4cm; tomato sauce can 4cm behind, 2cm left, 3cm below of gripper when it fell; phase transport, t=15.3s; recovered later (obje"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i43_t00_j0587_i43_e04",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i43_t00_j0587_i43_e04\ntomato sauce can slipped out of the closed gripper while carrying and fell 4cm; tomato sauce can 5cm behind, 1cm left, 3cm below of gripper when it fell; phase transport, t=13.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: hig"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0709_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0709_i24_e01\ntomato sauce can slipped out of the closed gripper while carrying and fell 19cm; tomato sauce can 5cm behind, 2cm left, 4cm below of gripper when it fell; phase transport, t=15.4s; recovered later\nFinal outcome: success. Readable as mid-task failure: hi"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0096_i15_e05",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0096_i15_e05\ntomato sauce can slipped out of the closed gripper while carrying and fell 5cm; tomato sauce can 2cm right, 7cm below of gripper when it fell; phase transport, t=20.2s\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|drop|tomato_sauce_1|behind_mid",
+     "text": "Lesson for task 00, drop on tomato_sauce_1, object behind of gripper (mid): code_skills recovered 3/8, finished task 3/8; vla recovered 0/15, finished task 0/15. Advice: prefer code_skills (utility 0.30), avoid vla (utility 0.00)."
+    },
+    "advisor": "Use the recovery pattern of re-approaching the dropped can and re-grasping it with `code_skills`; similar transport drops were recovered successfully this way (orchCVimg_t00_i43_t00_j0587_i43_e04, orchCVimg_t00_i24_t00_j0709_i24_e01). The can is below and behind the gripper, so account for that displacement and its 19 cm rightward offset when moving to it. Avoid hovering in place without recovering the can, which failed in a similar case (orchCVimg_t00_i15_t00_j0096_i15_e05).",
+    "used_memory": [
+     "orchCVimg_t00_i43_t00_j0587_i43_e04",
+     "orchCVimg_t00_i24_t00_j0709_i24_e01"
+    ],
+    "seen": "The basket contains the alphabet soup; the tomato sauce can is upright on the table just left/front of the basket, and the gripper is empty.",
+    "reason": "The tomato sauce can has dropped and is now on the table near the basket; the alphabet soup is already inside. Re-approach and grasp the can, then place it in the basket, keeping the transport short with the remaining steps.",
+    "code": "grasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", 0.08)"
+   },
+   {
+    "call": 2,
+    "step": 354,
+    "query": "tomato sauce was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0294_i15_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0294_i15_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 4cm ahead, 1cm above); phase approach, t=13.5s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0364_i15_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0364_i15_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 2cm left); phase approach, t=12.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i01_t00_j0360_i01_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i01_t00_j0360_i01_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 7cm behind); phase approach, t=12.2s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecovery: code_sk"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0657_i18_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0657_i18_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 8cm behind); phase approach, t=13.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecovery: code_sk"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0182_i27_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0182_i27_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 5cm left); phase approach, t=13.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, collision on tomato_sauce_1, object below of gripper (far): code_skills recovered 12/21, finished task 9/21; vla recovered 5/10, finished task 2/10. Advice: prefer code_skills (utility 0.51), avoid vla (utility 0.40)."
+    },
+    "advisor": "Use a **code_skills retreat-and-reapproach** recovery: back the arm away, then realign to the can before continuing the place phase. This worked in successful recoveries, including backing up 11 cm and returning in [orchCVimg_t00_i15_t00_j0364_i15_e03]; code_skills also recovered similar bumps in [orchCVimg_t00_i01_t00_j0360_i01_e03] and [orchCVimg_t00_i18_t00_j0657_i18_e03]. Avoid repeatedly closing on the can without rechecking its position, or pushing it farther off target.",
+    "used_memory": [
+     "orchCVimg_t00_i15_t00_j0364_i15_e03",
+     "orchCVimg_t00_i01_t00_j0360_i01_e03"
+    ],
+    "seen": "The tomato sauce can is upright just left of the basket, while the gripper is crowded over the basket rim; the first approach was blocked by basket contact.",
+    "reason": "The tomato sauce can is upright beside and partly behind the basket; the failed grasp contacted the basket. Retreat from the obstructed approach, then retry the grasp and place the can inside.",
+    "code": "move_to([-0.064, -0.038, 0.60], max_steps=50)\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", 0.10)"
+   },
+   {
+    "call": 3,
+    "step": 365,
+    "query": "tomato sauce was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0294_i15_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0294_i15_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 4cm ahead, 1cm above); phase approach, t=13.5s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0364_i15_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0364_i15_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 2cm left); phase approach, t=12.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i01_t00_j0360_i01_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i01_t00_j0360_i01_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 7cm behind); phase approach, t=12.2s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecovery: code_sk"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0657_i18_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0657_i18_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 8cm behind); phase approach, t=13.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecovery: code_sk"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0182_i27_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0182_i27_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 5cm left); phase approach, t=13.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, collision on tomato_sauce_1, object below of gripper (far): code_skills recovered 12/21, finished task 9/21; vla recovered 5/10, finished task 2/10. Advice: prefer code_skills (utility 0.51), avoid vla (utility 0.40)."
+    },
+    "advisor": "Use a code-skills recovery: open the gripper, back away, then re-approach and reposition the can (memories orchCVimg_t00_i15_t00_j0364_i15_e03 and orchCVimg_t00_i01_t00_j0360_i01_e03). These approach-phase recoveries succeeded after backing away or repositioning the can. Avoid repeatedly closing the gripper without first creating space; those retries missed (orchCVimg_t00_i15_t00_j0294_i15_e03; orchCVimg_t00_i18_t00_j0657_i18_e03).",
+    "used_memory": [
+     "orchCVimg_t00_i15_t00_j0364_i15_e03",
+     "orchCVimg_t00_i01_t00_j0360_i01_e03"
+    ],
+    "seen": "The tomato sauce can remains upright just in front of the basket; the gripper is empty and positioned above the crowded area.",
+    "reason": "The tomato sauce can is still upright beside the basket, and the arm bumped it while approaching. Back away to create clearance, then use the trained single-object policy to place it in the basket.",
+    "code": "open_gripper()\nmove_to([-0.065, -0.15, 0.66], max_steps=35)\nvla(\"pick up the tomato sauce and place it in the basket\", 115)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "Task 00 drop recovery: code_skills was more successful than VLA; memory notes successful tomato sauce placement with a lower basket placement height."
+    ],
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce carton is still upright on the table, and the gripper is empty after the drop; retry grasping it and place it lower inside the basket.",
+    "code": "grasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", height=0.06)"
+   }
+  ]
+ },
+ {
+  "job": 1,
+  "failure": {
+   "failure_type": "knock_over",
+   "phase": "place",
+   "target": "alphabet_soup_1",
+   "rel": [
+    0.0029,
+    0.0742,
+    -0.1787
+   ],
+   "gripper": "open",
+   "k": 333,
+   "why": "tilted > 50 deg",
+   "at_step": 339,
+   "api": "place_in"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 339,
+    "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i34_t00_j0357_i34_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i34_t00_j0357_i34_e05\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0367_i00_e06",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0367_i00_e06\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm behind, 10cm right, 2cm above); phase approach, t=16.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0417_i45_e02",
+      "layer": "event",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0417_i45_e02\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 11cm right, 3cm above); phase approach, t=13.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecov"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0424_i20_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3788,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm behind, 13cm right, 3cm above); phase approach, t=16.3s (collision or push, alphabet soup; task: put both"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, collision on alphabet_soup_1, object below of gripper (far): code_skills recovered 159/162, finished task 70/162; vla recovered 22/25, finished task 6/25. Advice: prefer code_skills (utility 0.76), avoid vla (utility 0.63)."
+    },
+    "advisor": "Use a cautious VLA recovery to reassess the can’s new pose before retrying; VLA recovery is reported in [orchCVimg_t00_i34_t00_j0357_i34_e05] and [orchCVimg_t00_i27_t00_j0607_i27_e04], though neither record confirms a successful finish. Those examples involved knocking the can over during approach, so applying that pattern during place is an informed adaptation, not a directly tested result. Avoid hovering in place and simply closing again—the cited retries missed—and avoid switching to unrelated code actions such as grasping tomato sauce [orchCVimg_t00_i20_t00_j0424_i20_r01].",
+    "used_memory": [
+     "orchCVimg_t00_i34_t00_j0357_i34_e05",
+     "orchCVimg_t00_i27_t00_j0607_i27_e04"
+    ],
+    "seen": "The gripper is empty; a can is visible near the basket, and the alphabet soup appears displaced after the arm passed close to it.",
+    "reason": "The gripper is open and empty. The arm appears to have knocked the alphabet soup can over during the prior approach; use the trained tomato-sauce placement policy to recover the current subtask without repeating a risky direct approach.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", max_steps=150)"
+   },
+   {
+    "call": 2,
+    "step": 389,
+    "query": "tomato sauce was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0294_i15_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0294_i15_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 4cm ahead, 1cm above); phase approach, t=13.5s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0364_i15_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0364_i15_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 2cm left); phase approach, t=12.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i01_t00_j0360_i01_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i01_t00_j0360_i01_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 7cm behind); phase approach, t=12.2s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecovery: code_sk"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0657_i18_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0657_i18_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 8cm behind); phase approach, t=13.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecovery: code_sk"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0182_i27_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0182_i27_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 5cm left); phase approach, t=13.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, collision on tomato_sauce_1, object below of gripper (far): code_skills recovered 12/21, finished task 9/21; vla recovered 5/10, finished task 2/10. Advice: prefer code_skills (utility 0.51), avoid vla (utility 0.40)."
+    },
+    "advisor": "Use the **code_skills recovery pattern**: open the gripper, back away, then re-approach and reposition the can; this succeeded in several similar knock-over cases (orchCVimg_t00_i15_t00_j0364_i15_e03, orchCVimg_t00_i01_t00_j0360_i01_e03, orchCVimg_t00_i18_t00_j0657_i18_e03). Avoid closing again and retrying immediately without first backing away, since repeated close-and-miss attempts appear in the recovery records (orchCVimg_t00_i15_t00_j0294_i15_e03).",
+    "used_memory": [
+     "orchCVimg_t00_i15_t00_j0364_i15_e03",
+     "orchCVimg_t00_i01_t00_j0360_i01_e03"
+    ],
+    "seen": "The tomato sauce can is tipped on its side on the table near the basket; alphabet soup is already inside, and the gripper is empty.",
+    "reason": "The tomato sauce can is lying on its side in front of the basket; the previous approach knocked it over. Back away and open the gripper before letting the trained policy re-approach and place it.",
+    "code": "open_gripper()\nmove_to([0.107, -0.094, 0.64], max_steps=40)\nvla(\"pick up the tomato sauce and place it in the basket\", max_steps=85)"
+   },
+   {
+    "call": 3,
+    "step": 484,
+    "query": "gripper closed fully on nothing at the milk but it did not lift; milk 4cm behind, 6cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i41_t00_j0610_i41_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i41_t00_j0610_i41_e00\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 4cm behind, 4cm right, 28cm below of gripper; fingers touched it; phase grasp, t=3.6s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recove"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i41_t00_j0696_i41_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i41_t00_j0696_i41_e00\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 6cm behind, 4cm right, 27cm below of gripper; fingers touched it; phase grasp, t=3.5s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recove"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i16_t00_j0277_i16_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i16_t00_j0277_i16_e00\ngripper closed in mid-air 22cm away from the milk carton; nothing was grasped; milk carton 4cm ahead, 10cm right, 19cm below of gripper; phase grasp, t=3.0s; recovered later\nFinal outcome: failure. Readable as mid-task failure: low. Recovered after fail"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0644_i26_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0644_i26_e00\ngripper closed in mid-air 23cm away from the milk carton; nothing was grasped; milk carton 4cm ahead, 6cm right, 22cm below of gripper; phase grasp, t=3.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: low. Recovered after failu"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i37_t00_j0026_i37_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i37_t00_j0026_i37_e02\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 1cm behind, 9cm right, 25cm below of gripper; fingers touched it; phase grasp, t=3.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recove"
+     }
+    ],
+    "lesson": null,
+    "advisor": "Use the `code_skills` recovery pattern for this missed grasp; the closest successful precedents are [orchCVimg_t00_i41_t00_j0610_i41_e00] and [orchCVimg_t00_i41_t00_j0696_i41_e00]. Both recovered from a fully closed, empty gripper at the milk carton during grasp, unlike the observed recovery examples that ended in failure [orchCVimg_t00_i16_t00_j0277_i16_e00; orchCVimg_t00_i26_t00_j0644_i26_e00]. Avoid repeating the same grasp without correcting alignment to the milk, which is 4 cm behind and 6 cm below the gripper.",
+    "used_memory": [
+     "orchCVimg_t00_i41_t00_j0610_i41_e00",
+     "orchCVimg_t00_i41_t00_j0696_i41_e00"
+    ],
+    "seen": "The alphabet soup is in the basket; the tomato sauce is tipped on its side near the basket, and the gripper is empty.",
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce is lying on its side in front of the basket, and the gripper is empty; only 36 steps remain, so try the trained single-object placement policy rather than repeating the misaligned attempt.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", 36)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "Lesson for task 00, collision on alphabet_soup_1: prefer code_skills",
+     "worked x62: grasp(\"alphabet_soup_1\") place_in(\"basket_1\")"
+    ],
+    "reason": "The alphabet soup appears tipped or displaced beside the basket after the knock-over; the tomato sauce is still not confirmed inside. Recover the soup first, placing it gently into the basket, then place the sauce.",
+    "code": "grasp(\"alphabet_soup_1\")\nplace_in(\"basket_1\", height=0.06)\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", height=0.06)"
+   }
+  ]
+ },
+ {
+  "job": 2,
+  "failure": {
+   "failure_type": "knock_over",
+   "phase": "place",
+   "target": "alphabet_soup_1",
+   "rel": [
+    0.1181,
+    0.153,
+    -0.0496
+   ],
+   "gripper": "closed",
+   "k": 235,
+   "why": "tilted > 50 deg",
+   "at_step": 259,
+   "api": "grasp"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 259,
+    "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i34_t00_j0357_i34_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i34_t00_j0357_i34_e05\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0367_i00_e06",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0367_i00_e06\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm behind, 10cm right, 2cm above); phase approach, t=16.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0417_i45_e02",
+      "layer": "event",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0417_i45_e02\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 11cm right, 3cm above); phase approach, t=13.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecov"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0424_i20_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3788,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm behind, 13cm right, 3cm above); phase approach, t=16.3s (collision or push, alphabet soup; task: put both"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, collision on alphabet_soup_1, object below of gripper (far): code_skills recovered 159/162, finished task 70/162; vla recovered 22/25, finished task 6/25. Advice: prefer code_skills (utility 0.76), avoid vla (utility 0.63)."
+    },
+    "advisor": "Use the VLA recovery pattern: pause/hover, then reattempt the grasp carefully; the same knocked-over can was recovered with VLA in memory `orchCVimg_t00_i34_t00_j0357_i34_e05` and `orchCVimg_t00_i27_t00_j0607_i27_e04`. Since this happened during placement, first re-localize the can and adjust the approach before closing again. Avoid blindly repeating the grasp or using the unrelated code-skills sequence that failed in `orchCVimg_t00_i20_t00_j0424_i20_r01`.",
+    "used_memory": [
+     "orchCVimg_t00_i34_t00_j0357_i34_e05"
+    ],
+    "seen": "The gripper is holding the tomato sauce above the table near the basket; the alphabet soup appears upright in the basket.",
+    "reason": "The tomato sauce is still securely held, and the alphabet soup is already in the basket. The previous placement approach knocked the soup over, so lift well clear of the table and basket before moving over the basket, then release the sauce.",
+    "code": "move_to([-0.0946, 0.0537, 0.78], max_steps=60)\nmove_above(\"basket_1\", height=0.18, from_top=True, max_steps=80)\nopen_gripper()\nprint(checks())"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "worked x63: place_in(\"basket\", height=0.10)"
+    ],
+    "reason": "The tomato sauce is still securely held, and the alphabet soup is already in the basket. The previous placement disturbed the soup, so move above the basket and release without descending into it.",
+    "code": "move_to([0.006, 0.2612, 0.72], max_steps=60)\nopen_gripper()"
+   }
+  ]
+ },
+ {
+  "job": 3,
+  "failure": {
+   "failure_type": "knock_over",
+   "phase": "place",
+   "target": "alphabet_soup_1",
+   "rel": [
+    -0.0072,
+    0.0667,
+    -0.1739
+   ],
+   "gripper": "open",
+   "k": 190,
+   "why": "tilted > 50 deg",
+   "at_step": 199,
+   "api": "place_in"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 199,
+    "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i34_t00_j0357_i34_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i34_t00_j0357_i34_e05\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0367_i00_e06",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0367_i00_e06\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm behind, 10cm right, 2cm above); phase approach, t=16.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0417_i45_e02",
+      "layer": "event",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0417_i45_e02\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 11cm right, 3cm above); phase approach, t=13.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecov"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0424_i20_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3788,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm behind, 13cm right, 3cm above); phase approach, t=16.3s (collision or push, alphabet soup; task: put both"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, collision on alphabet_soup_1, object below of gripper (far): code_skills recovered 159/162, finished task 70/162; vla recovered 22/25, finished task 6/25. Advice: prefer code_skills (utility 0.76), avoid vla (utility 0.63)."
+    },
+    "advisor": "Use a VLA recovery: pause and reassess the can’s new position, then re-approach and grasp cautiously. Similar knock-over cases recovered with VLA after the missed grasp (memory IDs `orchCVimg_t00_i34_t00_j0357_i34_e05` and `orchCVimg_t00_i27_t00_j0607_i27_e04`), though those attempts still ended in failure. Avoid repeating the same hover-and-close motion or blindly reusing a fixed recovery path; the prior VLA attempts missed again, and the code-skills example targeted a different object.",
+    "used_memory": [
+     "orchCVimg_t00_i34_t00_j0357_i34_e05",
+     "orchCVimg_t00_i27_t00_j0607_i27_e04"
+    ],
+    "seen": "The basket is on the right; a can is visible near it, and the arm is clear of the objects now. The tomato sauce is not confirmed inside the basket.",
+    "reason": "The arm knocked the alphabet soup during the previous approach. The tomato sauce appears positioned over the basket, but its containment check is still false; use the trained policy to place it, then handle the soup in its own subtask.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", 150)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "worked x62: grasp(\"alphabet_soup_1\") place_in(\"basket_1\")"
+    ],
+    "reason": "The alphabet soup appears tipped at or just outside the basket edge after the failed placement; the gripper is open and holding nothing. Recover it with a fresh grasp, then place it into the basket.",
+    "code": "grasp(\"alphabet_soup_1\")\nplace_in(\"basket_1\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "job": 4,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0344,
+    -0.0064,
+    -0.0051
+   ],
+   "gripper": "closed_empty",
+   "k": 260,
+   "why": "closed at k, eef rose 20 cm, no object rose",
+   "at_step": 305,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 305,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 6cm behind, 21cm right, 18cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0294_i15_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0294_i15_e04\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 4cm behind, 18cm right, 17cm below of gripper; fingers touched it; phase grasp, t=14.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0031_i18_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0031_i18_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 23cm below of gripper; fingers touched it; phase grasp, t=13.6s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0847_i24_e04",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0847_i24_e04\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 13cm behind, 20cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.4s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0105_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0105_i27_e04\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 6cm behind, 2cm right, 8cm below of gripper; no finger contact; phase grasp, t=14.6s; recovered later\nFinal outcome: failure. Readable as mid-task failure: med"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i11_t00_j0664_i11_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i11_t00_j0664_i11_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 21cm right, 18cm below of gripper; fingers touched it; phase grasp, t=12.8s; recovered later\nFinal outcome: failure. Readable as mid-task failure: "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills missed-grasp recovery**: reapproach and retry the grasp. The closest match, [orchCVimg_t00_i11_t00_j0664_i11_e01], had nearly the same offset and finger contact but its VLA recovery ended in failure, while code_skills recovered successfully in [orchCVimg_t00_i18_t00_j0031_i18_e03] and [orchCVimg_t00_i24_t00_j0847_i24_e04]. Avoid simply repeating the same close or bumping the object without correcting the approach.",
+    "used_memory": [
+     "orchCVimg_t00_i18_t00_j0031_i18_e03",
+     "orchCVimg_t00_i24_t00_j0847_i24_e04"
+    ],
+    "seen": "The basket contains the alphabet soup; the tomato sauce box is still on the table near the front center, and the gripper is empty.",
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce box remains on the table, and the gripper is empty after missing it; retry with the trained instruction for both items so the policy can re-approach the remaining box and place it in the basket.",
+    "code": "vla(\"put both the alphabet soup and the tomato sauce in the basket\", max_steps=200)"
+   },
+   {
+    "call": 2,
+    "step": 405,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 1cm behind, 3cm right, 7cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0713_i15_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0713_i15_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 17cm right, 16cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i43_t00_j0516_i43_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i43_t00_j0516_i43_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 15cm right, 21cm below of gripper; fingers touched it; phase grasp, t=12.9s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0310_i20_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0310_i20_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 16cm right, 19cm below of gripper; fingers touched it; phase grasp, t=10.6s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i48_t00_j0815_i48_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i48_t00_j0815_i48_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 22cm right, 21cm below of gripper; fingers touched it; phase grasp, t=12.9s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i02_t00_j0728_i02_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i02_t00_j0728_i02_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 17cm right, 25cm below of gripper; fingers touched it; phase grasp, t=13.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills recovery pattern**: correct the gripper’s alignment toward the tomato sauce, then retry the grasp. Similar missed grasps recovered with code_skills in [orchCVimg_t00_i15_t00_j0713_i15_e03] and [orchCVimg_t00_i43_t00_j0516_i43_e03]. Avoid simply closing again without correcting the offset.",
+    "used_memory": [
+     "orchCVimg_t00_i15_t00_j0713_i15_e03",
+     "orchCVimg_t00_i43_t00_j0516_i43_e03"
+    ],
+    "seen": "The basket contains the soup; the tomato sauce can is still upright on the table near the center, and the gripper is empty.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce can remains upright on the table, and the gripper is empty; retry with a direct alignment to the can before grasping and placing it.",
+    "code": "open_gripper()\nmove_to([-0.087, 0.069, 0.60], max_steps=35)\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", 0.10)"
+   },
+   {
+    "call": 3,
+    "step": 514,
+    "query": "basket was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i14_t00_j0589_i14_e05",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i14_t00_j0589_i14_e05\nbasket was knocked over by the arm or another object without being grasped (moved 1cm ahead, 3cm left, 6cm below) (not a task object); phase approach, t=19.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after f"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i08_t00_j0954_i08_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i08_t00_j0954_i08_e03\nbasket was knocked over by the arm or another object without being grasped (moved 2cm behind, 9cm right) (not a task object); phase approach, t=12.2s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: y"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i04_t00_j0568_i04_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 0,
+      "utility": 0.3,
+      "text": "memory_id: orchCVimg_t00_i04_t00_j0568_i04_e05\nbasket was knocked over by the arm or another object without being grasped (moved 1cm behind, 2cm right, 6cm below) (not a task object); phase place, t=20.9s\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: no.\nRecove"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0940_i20_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 0,
+      "utility": 0.3,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0940_i20_e05\nbasket was knocked over by the arm or another object without being grasped (moved 4cm right, 1cm below) (not a task object); phase transport, t=19.4s\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: no.\nRecovery: vla "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i38_t00_j0627_i38_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3,
+      "text": "memory_id: orchCVimg_t00_i38_t00_j0627_i38_e02\nbasket was knocked over by the arm or another object without being grasped (moved 13cm ahead, 12cm below) (not a task object); phase approach, t=21.2s\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: no.\nRecovery: cod"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|basket_1|left_far",
+     "text": "Lesson for task 00, collision on basket_1, object left of gripper (far): none recovered 4/4, finished task 4/4; code_skills recovered 14/116, finished task 14/116; vla recovered 3/45, finished task 0/45. Advice: prefer code_skills (utility 0.18), avoid vla (utility 0.10)."
+    },
+    "advisor": "Use a **code_skills** recovery: reposition the knocked-over basket carefully, then resume placing. A similar bump was recovered with code_skills in [orchCVimg_t00_i14_t00_j0589_i14_e05], while the place-phase VLA recovery was not recovered in [orchCVimg_t00_i04_t00_j0568_i04_e05]. Avoid repeated VLA retries or treating the basket as a grasped task object.",
+    "used_memory": [],
+    "seen": "The basket is at the right with a can inside; the small tomato sauce carton remains on the table in front of it, and the gripper is open.",
+    "reason": "The basket contains the alphabet soup, but the tomato sauce carton is still outside it and the gripper is open. Only 6 steps remain, so try the task policy for the remaining budget.",
+    "code": "vla(\"put both the alphabet soup and the tomato sauce in the basket\", 6)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss recovery: grasp(\"tomato_sauce_1\") then place_in(\"basket_1\")"
+    ],
+    "reason": "The alphabet soup is already in the basket. The tomato sauce box remains on the table, and the gripper is empty; retry its grasp and place it in the basket.",
+    "code": "grasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "job": 5,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0752,
+    -0.0181,
+    0.0175
+   ],
+   "gripper": "closed_empty",
+   "k": 238,
+   "why": "closed at k, eef rose 20 cm, no object rose",
+   "at_step": 275,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 275,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 13cm behind, 17cm right, 20cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0713_i15_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0713_i15_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 17cm right, 16cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0847_i24_e04",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0847_i24_e04\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 13cm behind, 20cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.4s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i42_t00_j0315_i42_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i42_t00_j0315_i42_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 10cm behind, 17cm right, 17cm below of gripper; fingers touched it; phase grasp, t=13.6s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0611_i20_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0611_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 15cm right, 22cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0940_i20_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0940_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use **code_skills** to recover from the missed grasp; the closest match, 13 cm behind and 20 cm right, recovered with code_skills (orchCVimg_t00_i24_t00_j0847_i24_e04), as did similar misses (orchCVimg_t00_i15_t00_j0713_i15_e03). Avoid simply repeating the unchanged grasp attempt.",
+    "used_memory": [
+     "orchCVimg_t00_i24_t00_j0847_i24_e04",
+     "orchCVimg_t00_i15_t00_j0713_i15_e03"
+    ],
+    "seen": "Alphabet soup is in the basket; the tomato sauce box remains on the table near the front-center, and the gripper is empty.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce box is still on the table; the previous grasp missed, so approach its center directly rather than repeating the unchanged grasp macro.",
+    "code": "open_gripper()\nmove_above(\"tomato_sauce_1\", height=0.10)\nmove_to([-0.1878, 0.051, 0.485], max_steps=80)\nclose_gripper()\nif check_grasp(\"tomato_sauce_1\"):\n    move_above(\"basket_1\", height=0.12, from_top=True)\n    open_gripper()"
+   },
+   {
+    "call": 2,
+    "step": 371,
+    "query": "robot stopped moving with gripper open near the alphabet soup; alphabet soup 1cm left, 24cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0171_i39_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0171_i39_e01\nrobot stopped moving for 2.6s with gripper open near the alphabet soup can; alphabet soup can 3cm below of gripper; phase approach, t=7.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.\nRecovery"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0021_i39_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0021_i39_e01\nrobot stopped moving for 2.6s with gripper open near the alphabet soup can; alphabet soup can 3cm below of gripper; phase approach, t=7.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.\nRecovery"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0911_i45_r02",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3226,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: robot stopped moving for 6.5s with gripper open, away from any object; nearest alphabet soup can is 1cm right, 20cm below of gripper; phase approach, t=16.5s (stalled, alphabet soup; task: put both the "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0242_i45_r02",
+      "layer": "recovery",
+      "pattern": "vla",
+      "recovered": 0,
+      "utility": 0.0491,
+      "text": "Final outcome: failure. Readable as mid-task failure: medium. Recovered after failure: no.\nFailure: robot stopped moving for 4.0s with gripper open, away from any object; nearest alphabet soup can is 21cm below of gripper; phase approach, t=16.1s (stalled, alphabet soup; task: put both the alphabet "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i33_t00_j0936_i33_r02",
+      "layer": "recovery",
+      "pattern": "vla",
+      "recovered": 0,
+      "utility": 0.0491,
+      "text": "Final outcome: failure. Readable as mid-task failure: medium. Recovered after failure: no.\nFailure: robot stopped moving for 3.8s with gripper open, away from any object; nearest alphabet soup can is 3cm behind, 5cm left, 21cm below of gripper; phase approach, t=22.2s (stalled, alphabet soup; task: "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L4:stall",
+     "text": "Lesson for stall (any object): code_skills recovered 4/5, finished task 4/5; vla recovered 0/8, finished task 0/8. Advice: prefer code_skills (utility 0.65), avoid vla (utility 0.10)."
+    },
+    "advisor": "Use the brief, small recovery motion: move the gripper ahead, left, and upward, then reassess before attempting a grasp. The closest matching successful recoveries moved 3 cm ahead, 4 cm left, and 4 cm above after 0.2 seconds ([orchCVimg_t00_i39_t00_j0171_i39_e01], [orchCVimg_t00_i39_t00_j0021_i39_e01]); those examples were in approach phase, so this is a cautious extrapolation to the stall. Avoid repeating long approach sequences or trying to grasp immediately—the recorded attempts did not recover ([orchCVimg_t00_i45_t00_j0911_i45_r02], [orchCVimg_t00_i45_t00_j0242_i45_r02]).",
+    "used_memory": [],
+    "seen": "The basket contains cans, while the tomato sauce is visibly on the tabletop beside it; the gripper is open and empty.",
+    "reason": "The tomato sauce is still outside the basket after the previous release; the alphabet soup is already inside. Re-grasp the sauce and release it lower over the basket interior.",
+    "code": "grasp(\"tomato_sauce_1\")\nmove_above(\"basket_1\", height=0.05, from_top=True)\nmove_to([0.0156, 0.2787, 0.52])\nopen_gripper()"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss on tomato_sauce_1: code_skills were more successful than VLA, but the tomato-sauce grasp miss rate was substantial; current scene favors visual correction"
+    ],
+    "reason": "The tomato sauce grasp missed; the frames show the basket already contains the alphabet soup and the tomato sauce still on the table. Use the trained visual policy for this remaining item.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", max_steps=230)"
+   }
+  ]
+ },
+ {
+  "job": 6,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0638,
+    -0.0117,
+    0.0159
+   ],
+   "gripper": "closed_empty",
+   "k": 262,
+   "why": "closed at k, eef rose 21 cm, no object rose",
+   "at_step": 304,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 304,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 12cm behind, 20cm right, 20cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0611_i20_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0611_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 15cm right, 22cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0897_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0897_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 20cm right, 20cm below of gripper; fingers touched it; phase grasp, t=12.5s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0145_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0145_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 20cm right, 20cm below of gripper; fingers touched it; phase grasp, t=12.8s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0425_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0425_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 20cm right, 19cm below of gripper; fingers touched it; phase grasp, t=12.6s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0940_i20_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0940_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **VLA missed-grasp recovery**, repositioning to the tomato sauce and closing again. Similar VLA recoveries succeeded with the object about 8–9 cm behind, 20 cm right, and 19–20 cm below the gripper ([orchCVimg_t00_i26_t00_j0897_i26_e01], [orchCVimg_t00_i26_t00_j0145_i26_e01], [orchCVimg_t00_i26_t00_j0425_i26_e01]). Avoid bumping it as the first recovery step; the closest memory with that approach took two failures ([orchCVimg_t00_i20_t00_j0611_i20_e02]).",
+    "used_memory": [
+     "orchCVimg_t00_i26_t00_j0897_i26_e01",
+     "orchCVimg_t00_i26_t00_j0145_i26_e01",
+     "orchCVimg_t00_i26_t00_j0425_i26_e01"
+    ],
+    "seen": "The basket contains the alphabet soup; the tomato sauce can is still on the table beside the basket, and the gripper is empty.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce remains on the table, and the previous grasp missed; use the trained tomato-sauce-to-basket policy to recover.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", max_steps=180)"
+   },
+   {
+    "call": 2,
+    "step": 404,
+    "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i34_t00_j0357_i34_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i34_t00_j0357_i34_e05\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0367_i00_e06",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0367_i00_e06\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm behind, 10cm right, 2cm above); phase approach, t=16.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0417_i45_e02",
+      "layer": "event",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0417_i45_e02\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 11cm right, 3cm above); phase approach, t=13.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecov"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0424_i20_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3788,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm behind, 13cm right, 3cm above); phase approach, t=16.3s (collision or push, alphabet soup; task: put both"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, collision on alphabet_soup_1, object below of gripper (far): code_skills recovered 159/162, finished task 70/162; vla recovered 22/25, finished task 6/25. Advice: prefer code_skills (utility 0.76), avoid vla (utility 0.63)."
+    },
+    "advisor": "Use a cautious VLA recovery: re-localize the upright can, then make a fresh, controlled grasp attempt. The closest memories show recovery attempts after the can was bumped, though they still ended in failure ([orchCVimg_t00_i34_t00_j0357_i34_e05], [orchCVimg_t00_i27_t00_j0607_i27_e04]). Avoid repeating a blind close or using the unrelated code sequence, which also failed ([orchCVimg_t00_i20_t00_j0424_i20_r01]).",
+    "used_memory": [
+     "orchCVimg_t00_i34_t00_j0357_i34_e05"
+    ],
+    "seen": "The alphabet soup is in the basket; the tomato sauce can is upright on the table near the basket, with the arm positioned over the basket.",
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce can remains upright on the table, and the arm/basket are close to it; retreat upward before attempting the remaining placement.",
+    "code": "move_to([-0.12, 0.07, 0.75], max_steps=30)\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", height=0.10)"
+   },
+   {
+    "call": 3,
+    "step": 421,
+    "query": "gripper closed fully on nothing at the butter but it did not lift; butter 9cm ahead, 2cm right of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0337_i18_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0337_i18_e04\ngripper closed fully on nothing at the butter box but it did not lift; butter box 2cm ahead, 10cm right, 21cm below of gripper; fingers touched it; phase grasp, t=16.9s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i31_t00_j0551_i31_e02",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i31_t00_j0551_i31_e02\ngripper closed in mid-air 19cm away from the butter box; nothing was grasped; butter box 3cm ahead, 5cm right, 18cm below of gripper; phase grasp, t=14.5s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failur"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i14_t00_j0024_i14_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i14_t00_j0024_i14_e01\ngripper closed in mid-air 13cm away from the butter box; nothing was grasped; butter box 8cm ahead, 5cm right, 8cm below of gripper; phase grasp, t=13.2s; recovered later\nFinal outcome: success. Readable as mid-task failure: medium. Recovered after fail"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0736_i18_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0736_i18_e04\ngripper closed fully on nothing at the butter box but it did not lift; butter box 2cm ahead, 8cm right, 21cm below of gripper; fingers touched it; phase grasp, t=16.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovere"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0274_i20_e02",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0274_i20_e02\ngripper closed in mid-air 29cm away from the butter box; nothing was grasped; butter box 6cm behind, 13cm right, 25cm below of gripper; phase grasp, t=14.2s; recovered later\nFinal outcome: failure. Readable as mid-task failure: low. Recovered after fail"
+     }
+    ],
+    "lesson": null,
+    "advisor": "Use the **VLA recovery pattern**: reposition to the butter and retry the grasp. Memory **orchCVimg_t00_i18_t00_j0337_i18_e04** is the closest match—a fully closed gripper on nothing during grasp—and reports a successful VLA recovery; **orchCVimg_t00_i18_t00_j0736_i18_e04** records the same pattern but a failure, so success is not guaranteed. Avoid simply closing again without repositioning, or treating the failed lift as a successful grasp.",
+    "used_memory": [
+     "orchCVimg_t00_i18_t00_j0337_i18_e04"
+    ],
+    "seen": "The basket contains the alphabet soup, while the small tomato sauce carton is still on the table in front of it; the gripper is empty.",
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce carton remains on the table; the gripper is empty, so retry with the trained single-object placement instruction.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", max_steps=90)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss: code_skills worked x57: grasp(\"alphabet_soup_1\") place_in(\"basket_1\")",
+     "grasp_miss tomato_sauce_1: code_skills recovered 70/161"
+    ],
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce is still on the table; the failed grasp ended with the gripper offset from it, so approach its detected position directly and grasp lower.",
+    "code": "open_gripper()\nmove_to([-0.1194, 0.0657, 0.57], max_steps=40)\nmove_to([-0.1194, 0.0657, 0.47], max_steps=40)\nclose_gripper()\nif check_grasp(\"tomato_sauce_1\"):\n    move_to([-0.0084, 0.2652, 0.70], max_steps=50)\n    open_gripper()\n    move_to([-0.0084, 0.2652, 0.68], max_steps=30)"
+   }
+  ]
+ },
+ {
+  "job": 7,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0284,
+    -0.009,
+    -0.0332
+   ],
+   "gripper": "closed_empty",
+   "k": 267,
+   "why": "closed at k, eef rose 20 cm, no object rose",
+   "at_step": 308,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 308,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 10cm behind, 18cm right, 24cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0782_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0782_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 11cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0151_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0151_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 10cm behind, 14cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0945_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0945_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 21cm right, 20cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i42_t00_j0315_i42_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i42_t00_j0315_i42_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 10cm behind, 17cm right, 17cm below of gripper; fingers touched it; phase grasp, t=13.6s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0836_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0836_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 10cm behind, 11cm right, 21cm below of gripper; fingers touched it; phase grasp, t=12.5s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the code_skills recovery pattern: reopen/reposition for the missed grasp, then close again. Similar tomato-sauce misses at grasp with the object behind, right, and below were recovered with code_skills (memories orchCVimg_t00_i24_t00_j0782_i24_e01 and orchCVimg_t00_i24_t00_j0151_i24_e01). Avoid treating the closed gripper as a successful grasp or attempting to lift again without correcting the alignment.",
+    "used_memory": [
+     "orchCVimg_t00_i24_t00_j0782_i24_e01",
+     "orchCVimg_t00_i24_t00_j0151_i24_e01"
+    ],
+    "seen": "The alphabet soup is already in the basket; the tomato sauce packet remains on the table in front of it, and the gripper is empty.",
+    "reason": "The tomato sauce packet is still on the table in front of the basket, and the gripper is empty above the basket. Reopen and retry the calibrated grasp, then place the packet in the basket.",
+    "code": "open_gripper()\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", 0.10)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss recovery: grasp(\"tomato_sauce_1\") then place_in(\"basket_1\")"
+    ],
+    "reason": "The tomato sauce carton is still on the table and the gripper is empty; the alphabet soup is already inside the basket. Retry the tomato sauce grasp, then place it in the basket.",
+    "code": "grasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", height=0.06)"
+   }
+  ]
+ },
+ {
+  "job": 8,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "alphabet_soup_1",
+   "rel": [
+    -0.0665,
+    0.0304,
+    0.0292
+   ],
+   "gripper": "closed_empty",
+   "k": 72,
+   "why": "closed at k, eef rose 18 cm, no object rose",
+   "at_step": 100,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 100,
+    "query": "gripper closed fully on nothing at the alphabet soup but it did not lift; alphabet soup 10cm behind, 5cm right, 16cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0706_i00_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0706_i00_e00\ngripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 10cm behind, 14cm right, 24cm below of gripper; fingers touched it; phase grasp, t=3.1s; recovered later\nFinal outcome: success. Readable as mid-task failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i09_t00_j0109_i09_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i09_t00_j0109_i09_e00\ngripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 9cm behind, 10cm right, 21cm below of gripper; fingers touched it; phase grasp, t=2.8s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0581_i20_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0581_i20_e00\ngripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 9cm behind, 24cm right, 24cm below of gripper; fingers touched it; phase grasp, t=2.6s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i37_t00_j0958_i37_e00",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i37_t00_j0958_i37_e00\ngripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 9cm behind, 22cm right, 25cm below of gripper; fingers touched it; phase grasp, t=2.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0574_i18_e03",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 0,
+      "utility": 0.3,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0574_i18_e03\ngripper closed in mid-air 22cm away from the alphabet soup can; nothing was grasped; alphabet soup can 6cm left, 21cm below of gripper; phase grasp, t=13.6s\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: no.\nRecovery"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on alphabet_soup_1, object below of gripper (far): code_skills recovered 288/336, finished task 125/336; vla recovered 6/37, finished task 3/37. Advice: prefer code_skills (utility 0.68), avoid vla (utility 0.16)."
+    },
+    "advisor": "Use the **code_skills** recovery pattern: it recovered successfully in the three closest missed-grasp examples ([orchCVimg_t00_i00_t00_j0706_i00_e00], [orchCVimg_t00_i09_t00_j0109_i09_e00], [orchCVimg_t00_i20_t00_j0581_i20_e00]). Those examples match a closed-but-empty grasp during the grasp phase, with the can behind and below the gripper. Avoid **VLA** recovery, which failed in the comparable example [orchCVimg_t00_i37_t00_j0958_i37_e00].",
+    "used_memory": [
+     "orchCVimg_t00_i00_t00_j0706_i00_e00",
+     "orchCVimg_t00_i09_t00_j0109_i09_e00",
+     "orchCVimg_t00_i20_t00_j0581_i20_e00"
+    ],
+    "seen": "The gripper is empty above the milk; the alphabet soup can remains on the table near the basket.",
+    "reason": "The alphabet soup can is still on the table and the gripper is empty; the images show the arm over the milk rather than holding the soup. Recover with a direct code grasp of the soup, then place it in the basket.",
+    "code": "open_gripper()\nmove_above(\"alphabet_soup_1\", height=0.08)\ngrasp(\"alphabet_soup_1\")\nplace_in(\"basket_1\", height=0.10)"
+   },
+   {
+    "call": 3,
+    "step": 306,
+    "query": "robot stopped moving with gripper open near the tomato sauce; tomato sauce 1cm right, 3cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0745_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9027,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0247_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9025,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, toma"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0270_i21_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0270_i21_e01\nrobot stopped moving for 2.1s with gripper open, away from any object; nearest tomato sauce can is 10cm behind, 4cm right, 7cm below of gripper; phase approach, t=12.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovere"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0400_i21_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0400_i21_e01\nrobot stopped moving for 2.0s with gripper open, away from any object; nearest tomato sauce can is 10cm behind, 3cm right, 7cm below of gripper; phase approach, t=12.4s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovere"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0659_i45_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0659_i45_e01\nrobot stopped moving for 2.0s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 9cm below of gripper; phase approach, t=17.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|stall|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, stall on tomato_sauce_1, object below of gripper (far): code_skills recovered 4/4, finished task 4/4; vla recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.87), avoid vla (utility 0.02)."
+    },
+    "advisor": "Use the direct recovery pattern: `grasp(\"tomato sauce\")`, then `place_in(\"basket\")`. This worked after a similar open-gripper stall near the sauce can ([orchCVimg_t00_i45_t00_j0745_i45_r01]); the other stall recoveries also ended successfully ([orchCVimg_t00_i45_t00_j0247_i45_r01]). Avoid an unnecessary large reposition or reopening the gripper—the gripper is already open and close to the can.",
+    "used_memory": [
+     "orchCVimg_t00_i45_t00_j0745_i45_r01"
+    ],
+    "seen": "The basket contains the alphabet soup; the tomato sauce is visible outside the basket, and the gripper is empty.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce is outside the basket on the table, and the gripper is open and empty; recover by grasping the sauce and placing it in the basket.",
+    "code": "grasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\")"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss on alphabet_soup_1: code_skills recovered 293/341"
+    ],
+    "reason": "The grasp missed: the gripper is empty and the alphabet soup can remains on the table. Retry with a direct approach to the can’s perceived coordinates, then place it in the basket.",
+    "code": "open_gripper()\nmove_to([-0.0887, -0.1529, 0.60], max_steps=60)\nmove_to([-0.0887, -0.1529, 0.49], max_steps=60)\nclose_gripper()\nif check_grasp(\"alphabet_soup_1\"):\n    place_in(\"basket_1\", height=0.10)\n"
+   }
+  ]
+ },
+ {
+  "job": 9,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0384,
+    -0.011,
+    -0.0009
+   ],
+   "gripper": "closed_empty",
+   "k": 261,
+   "why": "closed at k, eef rose 20 cm, no object rose",
+   "at_step": 306,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 306,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 7cm behind, 19cm right, 17cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0713_i15_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0713_i15_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 17cm right, 16cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0310_i20_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0310_i20_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 16cm right, 19cm below of gripper; fingers touched it; phase grasp, t=10.6s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i02_t00_j0728_i02_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i02_t00_j0728_i02_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 17cm right, 25cm below of gripper; fingers touched it; phase grasp, t=13.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i42_t00_j0315_i42_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.7044,
+      "text": "Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nFailure: gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 10cm behind, 17cm right, 17cm below of gripper; fingers touched it; phase grasp, t=13.6s; recovered later ("
+     },
+     {
+      "memory_id": "orchCVimg_t00_i42_t00_j0241_i42_e00",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i42_t00_j0241_i42_e00\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 17cm right, 25cm below of gripper; fingers touched it; phase grasp, t=10.6s; recovered later\nFinal outcome: failure. Readable as mid-task failure:"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills** recovery pattern: run `grasp(\"tomato_sauce_1\")` followed by `place_in(\"basket_1\")`. Similar missed grasps with the can about 7 cm behind and 16–17 cm right recovered with code_skills (orchCVimg_t00_i15_t00_j0713_i15_e03; orchCVimg_t00_i20_t00_j0310_i20_e03). Avoid simply repeating the same close attempt without recovery.",
+    "used_memory": [
+     "orchCVimg_t00_i15_t00_j0713_i15_e03",
+     "orchCVimg_t00_i20_t00_j0310_i20_e03"
+    ],
+    "seen": "The basket contains the alphabet soup; the tomato sauce can remains on the table just to the left of the basket, and the gripper is empty.",
+    "reason": "The tomato sauce can is still on the table beside the basket, and the gripper is empty. The prior grasp missed by a few centimetres, so I’ll align directly over the can before descending and closing.",
+    "code": "open_gripper()\nmove_to([-0.0863, 0.0607, 0.60])\nmove_to([-0.0863, 0.0607, 0.535])\nmove_to([-0.0863, 0.0607, 0.49])\nclose_gripper()\nmove_to([-0.0863, 0.0607, 0.62])\nif check_grasp(\"tomato_sauce_1\"):\n    place_in(\"basket_1\", 0.10)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp(\"tomato sauce\") place_in(\"basket\", height=0.10)"
+    ],
+    "reason": "The alphabet soup is already in the basket. The tomato sauce remains on the table, and the failed grasp closed about 4 cm away from its recorded center; retry the grasp using the natural object name, then place it in the basket.",
+    "code": "grasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "job": 10,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0434,
+    -0.0131,
+    -0.0357
+   ],
+   "gripper": "closed_empty",
+   "k": 263,
+   "why": "closed at k, eef rose 20 cm, no object rose",
+   "at_step": 302,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 302,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 11cm behind, 19cm right, 24cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0782_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0782_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 11cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0151_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0151_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 10cm behind, 14cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0945_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0945_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 21cm right, 20cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0940_i20_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0940_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i11_t00_j0007_i11_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6066,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nFailure: gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 21cm right, 19cm below of gripper; fingers touched it; phase grasp, t=13.6s; recovered later (g"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills** recovery pattern: similar missed tomato-sauce grasps recovered with it and finished successfully (memory IDs `orchCVimg_t00_i24_t00_j0782_i24_e01`, `orchCVimg_t00_i24_t00_j0151_i24_e01`, and `orchCVimg_t00_i24_t00_j0945_i24_e01`). The target is at a similar offset, and the remembered working code was `grasp('tomato sauce')` followed by `place_in('basket', height=0.10)` (`orchCVimg_t00_i11_t00_j0007_i11_r01`). Avoid repeating the same failed grasp without recovery.",
+    "used_memory": [
+     "orchCVimg_t00_i11_t00_j0007_i11_r01",
+     "orchCVimg_t00_i24_t00_j0782_i24_e01"
+    ],
+    "seen": "The basket contains the alphabet soup; the tomato sauce carton remains outside it on the tabletop, and the gripper is empty.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce carton is still on the table beside the basket; retry the remembered natural-language target grasp, then place it in the basket.",
+    "code": "grasp('tomato sauce')\nplace_in('basket', height=0.10)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "Grasp-miss recovery for tomato sauce: code skills worked more often than VLA, but the previous calibrated grasp just missed; using the trained single-object sentence to adapt to the visible carton."
+    ],
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce carton is still on the table just outside the basket; the previous grasp missed, so use the trained single-object policy to place it.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", max_steps=180)"
+   }
+  ]
+ },
+ {
+  "job": 11,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0565,
+    -0.0189,
+    0.0022
+   ],
+   "gripper": "closed_empty",
+   "k": 204,
+   "why": "closed at k, eef rose 19 cm, no object rose",
+   "at_step": 244,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 244,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 8cm behind, 19cm right, 19cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0456_i20_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0456_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 15cm right, 19cm below of gripper; fingers touched it; phase grasp, t=10.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0145_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0145_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 20cm right, 20cm below of gripper; fingers touched it; phase grasp, t=12.8s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i32_t00_j0211_i32_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i32_t00_j0211_i32_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 19cm right, 18cm below of gripper; fingers touched it; phase grasp, t=13.0s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0425_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0425_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 20cm right, 19cm below of gripper; fingers touched it; phase grasp, t=12.6s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i48_t00_j0405_i48_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i48_t00_j0405_i48_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 10cm right, 25cm below of gripper; fingers touched it; phase grasp, t=12.9s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills recovery**: reposition/bump the can, then retry the grasp. The closest match recovered with code_skills at 8 cm behind and about 19 cm right/below ([orchCVimg_t00_i32_t00_j0211_i32_e03]); a similar failure also recovered that way ([orchCVimg_t00_i20_t00_j0456_i20_e02]). Avoid repeating the same close without correcting the alignment.",
+    "used_memory": [
+     "orchCVimg_t00_i32_t00_j0211_i32_e03"
+    ],
+    "seen": "The basket contains the alphabet soup; the tomato sauce can remains upright on the table, and the gripper is empty.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce can is still upright on the table; the previous grasp closed beside it, so use the trained full-task policy to recover and place the remaining can.",
+    "code": "vla(\"put both the alphabet soup and the tomato sauce in the basket\", 240)"
+   },
+   {
+    "call": 2,
+    "step": 344,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 7cm behind, 5cm right, 6cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0713_i15_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0713_i15_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 17cm right, 16cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i14_t00_j0462_i14_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i14_t00_j0462_i14_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 4cm right, 9cm below of gripper; no finger contact; phase grasp, t=12.4s; recovered later\nFinal outcome: success. Readable as mid-task failure: hig"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i43_t00_j0516_i43_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i43_t00_j0516_i43_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 15cm right, 21cm below of gripper; fingers touched it; phase grasp, t=12.9s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i48_t00_j0815_i48_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i48_t00_j0815_i48_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 22cm right, 21cm below of gripper; fingers touched it; phase grasp, t=12.9s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0105_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0105_i27_e04\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 6cm behind, 2cm right, 8cm below of gripper; no finger contact; phase grasp, t=14.6s; recovered later\nFinal outcome: failure. Readable as mid-task failure: med"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills recovery pattern** after the missed grasp. It matches the closest examples: [orchCVimg_t00_i14_t00_j0462_i14_e02] had no finger contact and a similar offset (7 cm behind, 4 cm right, 9 cm below), and [orchCVimg_t00_i15_t00_j0713_i15_e03] recovered successfully with code_skills. Avoid the VLA recovery pattern, which ended in failure in [orchCVimg_t00_i27_t00_j0105_i27_e04].",
+    "used_memory": [
+     "orchCVimg_t00_i14_t00_j0462_i14_e02",
+     "orchCVimg_t00_i15_t00_j0713_i15_e03"
+    ],
+    "seen": "The basket contains the soup can; the tomato sauce carton is still on the table and the gripper is empty.",
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce carton remains on the table in front of the arm; the gripper is empty, so retry with the direct grasp-and-place recovery.",
+    "code": "grasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", 0.10)"
+   },
+   {
+    "call": 3,
+    "step": 449,
+    "query": "tomato sauce was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0294_i15_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0294_i15_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 4cm ahead, 1cm above); phase approach, t=13.5s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0364_i15_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0364_i15_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 2cm left); phase approach, t=12.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i01_t00_j0360_i01_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i01_t00_j0360_i01_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 7cm behind); phase approach, t=12.2s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecovery: code_sk"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0657_i18_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0657_i18_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 8cm behind); phase approach, t=13.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecovery: code_sk"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0182_i27_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0182_i27_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 5cm left); phase approach, t=13.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, collision on tomato_sauce_1, object below of gripper (far): code_skills recovered 12/21, finished task 9/21; vla recovered 5/10, finished task 2/10. Advice: prefer code_skills (utility 0.51), avoid vla (utility 0.40)."
+    },
+    "advisor": "Use the **code_skills recovery pattern**: open the gripper, back away, then re-approach and re-localize the can. It succeeded in several comparable knock-over failures ([orchCVimg_t00_i15_t00_j0364_i15_e03], [orchCVimg_t00_i01_t00_j0360_i01_e03], [orchCVimg_t00_i18_t00_j0657_i18_e03]). Avoid repeatedly closing on the displaced can without repositioning, which led to misses.",
+    "used_memory": [
+     "orchCVimg_t00_i15_t00_j0364_i15_e03",
+     "orchCVimg_t00_i01_t00_j0360_i01_e03",
+     "orchCVimg_t00_i18_t00_j0657_i18_e03"
+    ],
+    "seen": "The alphabet soup is already in the basket; the tomato sauce can appears tilted under the gripper, which is open.",
+    "reason": "The tomato sauce can is tilted beneath the gripper, and the previous place attempt was blocked while contacting it. Back away, then use the trained policy to recover and place it in the basket within the remaining steps.",
+    "code": "open_gripper()\nmove_to([-0.30, 0.05, 0.62], max_steps=20)\nvla(\"pick up the tomato sauce and place it in the basket\", max_steps=50)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss: tomato_sauce_1 — remembered recovery used grasp(\"tomato sauce\") then place_in(\"basket\", height=0.10)"
+    ],
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce packet remains on the table; the previous grasp missed, so retry the remembered natural-name grasp skill.",
+    "code": "grasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "job": 12,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0444,
+    -0.0187,
+    -0.002
+   ],
+   "gripper": "closed_empty",
+   "k": 268,
+   "why": "closed at k, eef rose 21 cm, no object rose",
+   "at_step": 310,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 310,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 11cm behind, 23cm right, 21cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0031_i18_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0031_i18_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 23cm below of gripper; fingers touched it; phase grasp, t=13.6s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0940_i20_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0940_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0836_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0836_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 10cm behind, 11cm right, 21cm below of gripper; fingers touched it; phase grasp, t=12.5s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0782_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0782_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 11cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0945_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0945_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 21cm right, 20cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills recovery** after the missed grasp, repositioning toward the tomato sauce before retrying. Similar failures recovered with code_skills in [orchCVimg_t00_i18_t00_j0031_i18_e03] and [orchCVimg_t00_i24_t00_j0782_i24_e01]; a nearby 21cm-below case also recovered with VLA in [orchCVimg_t00_i20_t00_j0940_i20_e02]. Avoid simply closing the gripper again without correcting its position.",
+    "used_memory": [
+     "orchCVimg_t00_i18_t00_j0031_i18_e03",
+     "orchCVimg_t00_i24_t00_j0782_i24_e01"
+    ],
+    "seen": "The basket contains the alphabet soup; the tomato sauce can is upright on the table, and the gripper is empty.",
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce can is upright on the table, and the gripper is empty and above the basket; reposition to the can for a fresh grasp, then place it in the basket.",
+    "code": "grasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", height=0.10)"
+   },
+   {
+    "call": 2,
+    "step": 370,
+    "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i34_t00_j0357_i34_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i34_t00_j0357_i34_e05\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0367_i00_e06",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0367_i00_e06\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm behind, 10cm right, 2cm above); phase approach, t=16.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0417_i45_e02",
+      "layer": "event",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0417_i45_e02\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 11cm right, 3cm above); phase approach, t=13.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecov"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0424_i20_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3788,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm behind, 13cm right, 3cm above); phase approach, t=16.3s (collision or push, alphabet soup; task: put both"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, collision on alphabet_soup_1, object below of gripper (far): code_skills recovered 159/162, finished task 70/162; vla recovered 22/25, finished task 6/25. Advice: prefer code_skills (utility 0.76), avoid vla (utility 0.63)."
+    },
+    "advisor": "Use the VLA recovery pattern: pause/hover, then re-localize the can and make a careful grasp attempt; memories show VLA recovery was attempted after similar knock-overs [orchCVimg_t00_i34_t00_j0357_i34_e05; orchCVimg_t00_i27_t00_j0607_i27_e04]. These examples did not ultimately finish successfully, so treat recovery as uncertain. Avoid blindly repeating the grasp or running unrelated code skills, which also failed to recover in the cited memories [orchCVimg_t00_i00_t00_j0367_i00_e06; orchCVimg_t00_i20_t00_j0424_i20_r01].",
+    "used_memory": [],
+    "seen": "The gripper is holding the tomato sauce above the table; the alphabet soup is visible inside the basket.",
+    "reason": "The tomato sauce is securely held, and the alphabet soup is already inside the basket. Place the held can in the basket without approaching the soup again.",
+    "code": "place_in(\"basket\", height=0.10)"
+   },
+   {
+    "call": 3,
+    "step": 403,
+    "query": "robot stopped moving with gripper open near the alphabet soup; alphabet soup 6cm left, 18cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0171_i39_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0171_i39_e01\nrobot stopped moving for 2.6s with gripper open near the alphabet soup can; alphabet soup can 3cm below of gripper; phase approach, t=7.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.\nRecovery"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0021_i39_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0021_i39_e01\nrobot stopped moving for 2.6s with gripper open near the alphabet soup can; alphabet soup can 3cm below of gripper; phase approach, t=7.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.\nRecovery"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0911_i45_r02",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3226,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: robot stopped moving for 6.5s with gripper open, away from any object; nearest alphabet soup can is 1cm right, 20cm below of gripper; phase approach, t=16.5s (stalled, alphabet soup; task: put both the "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i33_t00_j0936_i33_r02",
+      "layer": "recovery",
+      "pattern": "vla",
+      "recovered": 0,
+      "utility": 0.0491,
+      "text": "Final outcome: failure. Readable as mid-task failure: medium. Recovered after failure: no.\nFailure: robot stopped moving for 3.8s with gripper open, away from any object; nearest alphabet soup can is 3cm behind, 5cm left, 21cm below of gripper; phase approach, t=22.2s (stalled, alphabet soup; task: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0242_i45_r02",
+      "layer": "recovery",
+      "pattern": "vla",
+      "recovered": 0,
+      "utility": 0.0491,
+      "text": "Final outcome: failure. Readable as mid-task failure: medium. Recovered after failure: no.\nFailure: robot stopped moving for 4.0s with gripper open, away from any object; nearest alphabet soup can is 21cm below of gripper; phase approach, t=16.1s (stalled, alphabet soup; task: put both the alphabet "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L4:stall",
+     "text": "Lesson for stall (any object): code_skills recovered 4/5, finished task 4/5; vla recovered 0/8, finished task 0/8. Advice: prefer code_skills (utility 0.65), avoid vla (utility 0.10)."
+    },
+    "advisor": "Use the short observed recovery pattern: wait briefly, then move the gripper ahead, left, and up (about 3 cm, 4 cm, and 4 cm), without grasping yet. It recovered successfully from a similar near-object approach stall ([orchCVimg_t00_i39_t00_j0171_i39_e01], [orchCVimg_t00_i39_t00_j0021_i39_e01]); your soup is 6 cm left and 18 cm below, so re-approach after repositioning. Avoid blindly replaying a long pick-and-place sequence or attempting a grasp while stalled; the cited long-code attempts did not recover ([orchCVimg_t00_i45_t00_j0911_i45_r02], [orchCVimg_t00_i33_t00_j0936_i33_r02]).",
+    "used_memory": [],
+    "seen": "The basket contains the soup; the small tomato-sauce carton is still on the table, and the gripper is empty.",
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce remains outside it, and the gripper is open and empty; retry grasping the tomato sauce and placing it in the basket.",
+    "code": "grasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.10)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss recovery: code_skills performed better than VLA for tomato_sauce_1"
+    ],
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce remains upright on the table; the prior grasp missed with the gripper offset from it, so align directly to its located position before closing.",
+    "code": "move_above(\"tomato_sauce_1\", height=0.08)\np = locate(\"tomato_sauce_1\")[\"pos\"]\nmove_to([p[0], p[1], p[2] + 0.01])\nclose_gripper()\nif check_grasp(\"tomato_sauce_1\"):\n    place_in(\"basket_1\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "job": 13,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0362,
+    -0.0147,
+    -0.0389
+   ],
+   "gripper": "closed_empty",
+   "k": 282,
+   "why": "closed at k, eef rose 21 cm, no object rose",
+   "at_step": 318,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 318,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 8cm behind, 17cm right, 25cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i48_t00_j0405_i48_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i48_t00_j0405_i48_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 10cm right, 25cm below of gripper; fingers touched it; phase grasp, t=12.9s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0145_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0145_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 20cm right, 20cm below of gripper; fingers touched it; phase grasp, t=12.8s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i02_t00_j0728_i02_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i02_t00_j0728_i02_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 17cm right, 25cm below of gripper; fingers touched it; phase grasp, t=13.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0164_i45_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0164_i45_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 17cm right, 20cm below of gripper; fingers touched it; phase grasp, t=9.8s; recovered later\nFinal outcome: success. Readable as mid-task failure: h"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i01_t00_j0168_i01_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6628,
+      "text": "Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nFailure: gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 13cm right, 17cm below of gripper; fingers touched it; phase grasp, t=13.1s; recovered later (g"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use **VLA recovery and retry the grasp**, as similar missed-grasp cases recovered with VLA in [orchCVimg_t00_i02_t00_j0728_i02_e02] and [orchCVimg_t00_i45_t00_j0164_i45_e01]. The tomato sauce is 8 cm behind and 17 cm right, matching the latter’s offsets, though it is 25 cm below rather than 20 cm. Avoid repeating the same grasp without correcting for the object’s position; don’t use the unrelated basket-placement code from [orchCVimg_t00_i01_t00_j0168_i01_r01].",
+    "used_memory": [
+     "orchCVimg_t00_i02_t00_j0728_i02_e02",
+     "orchCVimg_t00_i45_t00_j0164_i45_e01"
+    ],
+    "seen": "The soup can is in the basket; the tomato sauce can remains on the table just left of it, with the gripper empty above the scene.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce can is still on the table beside the basket, and the gripper is empty after missing it; use the trained policy to retry and place it.",
+    "code": "vla(\"put both the alphabet soup and the tomato sauce in the basket\", max_steps=190)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss recovery: grasp(\"tomato_sauce_1\") then place_in(\"basket_1\")"
+    ],
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce remains outside it, and the gripper is empty after the missed grasp; retry the grasp and place it in the basket.",
+    "code": "open_gripper()\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", height=0.06)"
+   }
+  ]
+ },
+ {
+  "job": 14,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0561,
+    -0.0448,
+    -0.0314
+   ],
+   "gripper": "closed_empty",
+   "k": 270,
+   "why": "closed at k, eef rose 22 cm, no object rose",
+   "at_step": 309,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 309,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 13cm behind, 20cm right, 25cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0847_i24_e04",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0847_i24_e04\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 13cm behind, 20cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.4s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0611_i20_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0611_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 15cm right, 22cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0940_i20_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0940_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i02_t00_j0728_i02_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i02_t00_j0728_i02_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 17cm right, 25cm below of gripper; fingers touched it; phase grasp, t=13.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i32_t00_j0073_i32_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3,
+      "text": "memory_id: orchCVimg_t00_i32_t00_j0073_i32_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 13cm right, 20cm below of gripper; fingers touched it; phase grasp, t=13.1s\nFinal outcome: success. Readable as mid-task failure: high. Recovered a"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use `code_skills` to recover by bumping the can, as the closest matching failures recovered with that pattern ([orchCVimg_t00_i24_t00_j0847_i24_e04], [orchCVimg_t00_i20_t00_j0611_i20_e02]). The can is at a similar offset, and both cited runs ended in success after recovery. Avoid simply repeating the missed grasp without repositioning; a similar run had four failures in a row and no recovery ([orchCVimg_t00_i32_t00_j0073_i32_e03]).",
+    "used_memory": [
+     "orchCVimg_t00_i24_t00_j0847_i24_e04"
+    ],
+    "seen": "The soup can is in the basket; the tomato sauce is lying on its side beside the basket, and the gripper is empty and raised.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce is still outside it, lying on its side; the previous grasp missed, so I’ll reposition directly over the located item before grasping and placing it.",
+    "code": "tomato = locate(\"tomato_sauce_1\")\nprint(tomato)\nx, y, z = tomato[\"pos\"]\nmove_to([x, y, tomato[\"top_z\"] + 0.10])\nmove_to([x, y, tomato[\"top_z\"] - 0.015])\nclose_gripper()\nif check_grasp(\"tomato_sauce_1\"):\n    move_above(\"basket_1\", height=0.12, from_top=True)\n    open_gripper()\n"
+   },
+   {
+    "call": 2,
+    "step": 366,
+    "query": "robot stopped moving with gripper closed_empty near the tomato sauce; tomato sauce 5cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0745_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9027,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0247_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9025,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, toma"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0270_i21_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0270_i21_e01\nrobot stopped moving for 2.1s with gripper open, away from any object; nearest tomato sauce can is 10cm behind, 4cm right, 7cm below of gripper; phase approach, t=12.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovere"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0924_i21_e02",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0924_i21_e02\nrobot stopped moving for 2.0s with gripper open, away from any object; nearest tomato sauce can is 10cm behind, 5cm right, 7cm below of gripper; phase approach, t=12.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovere"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0659_i45_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0659_i45_e01\nrobot stopped moving for 2.0s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 9cm below of gripper; phase approach, t=17.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|stall|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, stall on tomato_sauce_1, object below of gripper (far): code_skills recovered 4/4, finished task 4/4; vla recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.87), avoid vla (utility 0.02)."
+    },
+    "advisor": "Use a reopen-and-reposition recovery: open the gripper, move toward the tomato sauce, then retry `grasp(\"tomato sauce\")`. The stall recovery examples support repositioning and opening the gripper [orchCVimg_t00_i45_t00_j0247_i45_r01], and a recovered tomato-sauce task succeeded by grasping and then placing [orchCVimg_t00_i45_t00_j0745_i45_r01]. Avoid treating the closed-but-empty gripper as a successful grasp or proceeding to place the object.",
+    "used_memory": [
+     "orchCVimg_t00_i45_t00_j0745_i45_r01",
+     "orchCVimg_t00_i45_t00_j0247_i45_r01"
+    ],
+    "seen": "The alphabet soup is already in the basket. The tomato sauce can remains upright on the table under the empty gripper.",
+    "reason": "The tomato sauce can is still upright on the table beneath the empty, closed gripper; the previous grasp missed. Reopen and retry using the natural object name, then place it in the basket.",
+    "code": "open_gripper()\ngrasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.08)"
+   },
+   {
+    "call": 3,
+    "step": 424,
+    "query": "robot stopped moving with gripper closed near the tomato sauce; tomato sauce 2cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0745_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9027,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0247_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9025,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, toma"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0061_i21_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0061_i21_e01\nrobot stopped moving for 2.0s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 3cm right, 7cm below of gripper; phase approach, t=12.4s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0659_i45_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0659_i45_e01\nrobot stopped moving for 2.0s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 9cm below of gripper; phase approach, t=17.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0924_i21_e02",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0924_i21_e02\nrobot stopped moving for 2.0s with gripper open, away from any object; nearest tomato sauce can is 10cm behind, 5cm right, 7cm below of gripper; phase approach, t=12.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovere"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|stall|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, stall on tomato_sauce_1, object below of gripper (far): code_skills recovered 4/4, finished task 4/4; vla recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.87), avoid vla (utility 0.02)."
+    },
+    "advisor": "Use the recovered stall pattern: wait briefly and reassess, then attempt `grasp(\"tomato sauce\")` followed by `place_in(\"basket\")`; similar tomato-sauce stalls later recovered successfully ([orchCVimg_t00_i45_t00_j0745_i45_r01], [orchCVimg_t00_i21_t00_j0061_i21_e01]). The successful run used that grasp-and-place sequence ([orchCVimg_t00_i45_t00_j0745_i45_r01]). Avoid blindly repeating the approach motion, since the gripper is already closed and the sauce is only 2 cm below it.",
+    "used_memory": [
+     "orchCVimg_t00_i45_t00_j0745_i45_r01"
+    ],
+    "seen": "The gripper is holding the tomato sauce above the table, with the basket immediately to its right; the alphabet soup is already in the basket.",
+    "reason": "The tomato sauce is securely held, and the basket is visible to the right. Place the held sauce directly into the basket without attempting another grasp.",
+    "code": "place_in(\"basket_1\", height=0.10)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss tomato_sauce_1: code_skills recovered 70/161; memory example used grasp(\"tomato sauce\") then place_in(\"basket\", height=0.10)"
+    ],
+    "reason": "The alphabet soup is already in the basket. The tomato sauce remains on the table, and the gripper is empty; retry the grasp and place it in the basket.",
+    "code": "grasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", height=0.06)"
+   }
+  ]
+ },
+ {
+  "job": 15,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0728,
+    -0.0383,
+    -0.0532
+   ],
+   "gripper": "closed_empty",
+   "k": 269,
+   "why": "closed at k, eef rose 20 cm, no object rose",
+   "at_step": 304,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 304,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 11cm behind, 15cm right, 25cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0782_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0782_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 11cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0031_i18_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0031_i18_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 23cm below of gripper; fingers touched it; phase grasp, t=13.6s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0940_i20_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0940_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0836_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0836_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 10cm behind, 11cm right, 21cm below of gripper; fingers touched it; phase grasp, t=12.5s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0713_i15_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0713_i15_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 17cm right, 16cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use **code_skills** to recover from this missed grasp, as the closest matching runs recovered with that pattern (orchCVimg_t00_i18_t00_j0031_i18_e03; orchCVimg_t00_i24_t00_j0782_i24_e01).  \nThose runs closely match the tomato sauce position and failure at grasp, and both ended in success after recovery.  \nAvoid assuming the object was lifted; the gripper closed on nothing, so recover from the missed grasp.",
+    "used_memory": [
+     "orchCVimg_t00_i18_t00_j0031_i18_e03",
+     "orchCVimg_t00_i24_t00_j0782_i24_e01"
+    ],
+    "seen": "The alphabet soup is already inside the basket; the tomato sauce can is still on the table in front of it, and the gripper is empty.",
+    "reason": "The gripper is empty after missing the tomato sauce; the tomato sauce remains on the table beside the basket. Use the trained visual policy to retry placing it, with the alphabet soup already in the basket.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", 200)"
+   },
+   {
+    "call": 2,
+    "step": 404,
+    "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i34_t00_j0357_i34_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i34_t00_j0357_i34_e05\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0367_i00_e06",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0367_i00_e06\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm behind, 10cm right, 2cm above); phase approach, t=16.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0417_i45_e02",
+      "layer": "event",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0417_i45_e02\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 11cm right, 3cm above); phase approach, t=13.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecov"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0424_i20_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3788,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm behind, 13cm right, 3cm above); phase approach, t=16.3s (collision or push, alphabet soup; task: put both"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, collision on alphabet_soup_1, object below of gripper (far): code_skills recovered 159/162, finished task 70/162; vla recovered 22/25, finished task 6/25. Advice: prefer code_skills (utility 0.76), avoid vla (utility 0.63)."
+    },
+    "advisor": "Use the VLA recovery pattern: pause after the knock, reorient to the can, then retry the grasp; memory IDs `orchCVimg_t00_i34_t00_j0357_i34_e05` and `orchCVimg_t00_i27_t00_j0607_i27_e04` report recovery attempts after a knock. These attempts hovered and closed again but still missed, so don’t simply repeat the same close-in-place action or run unrelated task code (`orchCVimg_t00_i20_t00_j0424_i20_r01`).",
+    "used_memory": [
+     "orchCVimg_t00_i34_t00_j0357_i34_e05",
+     "orchCVimg_t00_i27_t00_j0607_i27_e04"
+    ],
+    "seen": "The basket contains the alphabet soup, while the tomato sauce carton is still on the table beneath the arm; the gripper is empty.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce carton remains on the table in front of the arm; avoid another broad VLA approach that could disturb the soup, and grasp/place the sauce directly.",
+    "code": "if not checks()[\"in tomato_sauce_1 basket_1_contain_region\"]:\n    grasp(\"tomato_sauce_1\")\n    place_in(\"basket_1\", 0.10)"
+   },
+   {
+    "call": 3,
+    "step": 444,
+    "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i34_t00_j0357_i34_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i34_t00_j0357_i34_e05\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0367_i00_e06",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0367_i00_e06\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm behind, 10cm right, 2cm above); phase approach, t=16.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0417_i45_e02",
+      "layer": "event",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0417_i45_e02\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 11cm right, 3cm above); phase approach, t=13.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecov"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0424_i20_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3788,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm behind, 13cm right, 3cm above); phase approach, t=16.3s (collision or push, alphabet soup; task: put both"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, collision on alphabet_soup_1, object below of gripper (far): code_skills recovered 159/162, finished task 70/162; vla recovered 22/25, finished task 6/25. Advice: prefer code_skills (utility 0.76), avoid vla (utility 0.63)."
+    },
+    "advisor": "Use a gentle VLA recovery: pause after the bump, re-localize the can, then retry the grasp carefully. The memories show recovery attempts after similar knocks, including VLA recovery in [orchCVimg_t00_i34_t00_j0357_i34_e05] and [orchCVimg_t00_i27_t00_j0607_i27_e04]. Avoid repeating blind grasp closures or unrelated code actions; hovering and closing again still missed, and the code-skills attempt did not recover [orchCVimg_t00_i20_t00_j0424_i20_r01].",
+    "used_memory": [
+     "orchCVimg_t00_i34_t00_j0357_i34_e05",
+     "orchCVimg_t00_i27_t00_j0607_i27_e04"
+    ],
+    "seen": "The basket is tilted beside the gripper; the alphabet soup can is upright near the basket, and the tomato sauce carton is on the table in front of it.",
+    "reason": "The basket and gripper are crowded over the cans, and the previous tomato-sauce grasp was blocked by contact with the alphabet soup and basket. Use the trained tomato-sauce policy to attempt the remaining placement within the limited steps.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", max_steps=76)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss memory: grasp(\"tomato sauce\") followed by place_in(\"basket\", height=0.10)"
+    ],
+    "reason": "The tomato sauce remains on the table and the gripper is empty; the prior grasp missed. Retry the tomato-sauce grasp by its natural name, then place it in the basket.",
+    "code": "grasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "job": 16,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.054,
+    -0.0436,
+    0.0024
+   ],
+   "gripper": "closed_empty",
+   "k": 270,
+   "why": "closed at k, eef rose 19 cm, no object rose",
+   "at_step": 312,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 312,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 11cm behind, 23cm right, 18cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0031_i18_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0031_i18_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 23cm below of gripper; fingers touched it; phase grasp, t=13.6s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0782_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0782_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 11cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0294_i15_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0294_i15_e04\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 4cm behind, 18cm right, 17cm below of gripper; fingers touched it; phase grasp, t=14.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0940_i20_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0940_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i11_t00_j0664_i11_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i11_t00_j0664_i11_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 21cm right, 18cm below of gripper; fingers touched it; phase grasp, t=12.8s; recovered later\nFinal outcome: failure. Readable as mid-task failure: "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills recovery pattern** to correct the grasp: the closest matching runs recovered successfully with code_skills for similar missed grasps and offsets ([orchCVimg_t00_i18_t00_j0031_i18_e03], [orchCVimg_t00_i24_t00_j0782_i24_e01]). Avoid repeating the same grasp without adjustment; the memories show failures after repeated misses as well as successful recovery through other patterns ([orchCVimg_t00_i11_t00_j0664_i11_e01], [orchCVimg_t00_i20_t00_j0940_i20_e02]).",
+    "used_memory": [
+     "orchCVimg_t00_i18_t00_j0031_i18_e03",
+     "orchCVimg_t00_i24_t00_j0782_i24_e01"
+    ],
+    "seen": "The alphabet soup is in the basket; the tomato sauce can remains upright on the table, with the gripper empty above the basket.",
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce can is still on the table, so recover from the missed grasp with a direct, centered approach rather than repeating the grasp macro.",
+    "code": "open_gripper()\nt = locate(\"tomato_sauce_1\")\nmove_to([t[\"pos\"][0], t[\"pos\"][1], t[\"top_z\"] + 0.10])\nmove_to([t[\"pos\"][0], t[\"pos\"][1], t[\"top_z\"] - 0.025])\nclose_gripper()\nif not check_grasp(\"tomato_sauce_1\"):\n    open_gripper()\n    move_to([t[\"pos\"][0] + 0.015, t[\"pos\"][1], t[\"top_z\"] + 0.08])\n    move_to([t[\"pos\"][0] + 0.015, t[\"pos\"][1], t[\"top_z\"] - 0.015])\n    close_gripper()\nplace_in(\"basket_1\", 0.10)"
+   },
+   {
+    "call": 2,
+    "step": 411,
+    "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i34_t00_j0357_i34_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i34_t00_j0357_i34_e05\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0367_i00_e06",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0367_i00_e06\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm behind, 10cm right, 2cm above); phase approach, t=16.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0417_i45_e02",
+      "layer": "event",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0417_i45_e02\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 11cm right, 3cm above); phase approach, t=13.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecov"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0424_i20_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3788,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm behind, 13cm right, 3cm above); phase approach, t=16.3s (collision or push, alphabet soup; task: put both"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, collision on alphabet_soup_1, object below of gripper (far): code_skills recovered 159/162, finished task 70/162; vla recovered 22/25, finished task 6/25. Advice: prefer code_skills (utility 0.76), avoid vla (utility 0.63)."
+    },
+    "advisor": "Use a cautious VLA recovery: pause, re-localize the displaced can, then re-approach and grasp; the similar approach-phase incidents were recovered after pausing/hovering and retrying (orchCVimg_t00_i34_t00_j0357_i34_e05; orchCVimg_t00_i27_t00_j0607_i27_e04). These recoveries were not ultimately task successes, so verify the grasp rather than assuming it worked. Avoid repeating the same grasp attempt without adjusting, and avoid unrelated code actions such as grasping tomato sauce (orchCVimg_t00_i20_t00_j0424_i20_r01).",
+    "used_memory": [],
+    "seen": "The basket is at the right; a can lies on the table in front of it, and the gripper is empty. Other groceries remain upright.",
+    "reason": "The gripper is open and empty; the can is lying outside the basket, so the prior placement did not satisfy the goal. Retry the tomato-sauce placement with the trained policy.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", 100)"
+   },
+   {
+    "call": 3,
+    "step": 461,
+    "query": "tomato sauce was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0294_i15_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0294_i15_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 4cm ahead, 1cm above); phase approach, t=13.5s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0364_i15_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0364_i15_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 2cm left); phase approach, t=12.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i01_t00_j0360_i01_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i01_t00_j0360_i01_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 7cm behind); phase approach, t=12.2s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecovery: code_sk"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0657_i18_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0657_i18_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 8cm behind); phase approach, t=13.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.\nRecovery: code_sk"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0182_i27_e03",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0182_i27_e03\ntomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 5cm left); phase approach, t=13.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, collision on tomato_sauce_1, object below of gripper (far): code_skills recovered 12/21, finished task 9/21; vla recovered 5/10, finished task 2/10. Advice: prefer code_skills (utility 0.51), avoid vla (utility 0.40)."
+    },
+    "advisor": "Use a code-skills recovery: back the arm away, re-approach, and reposition the can for placement. This pattern succeeded after similar knockovers in [orchCVimg_t00_i15_t00_j0364_i15_e03], [orchCVimg_t00_i01_t00_j0360_i01_e03], and [orchCVimg_t00_i18_t00_j0657_i18_e03]. Avoid repeatedly closing and missing, which appears in the recovery history of [orchCVimg_t00_i18_t00_j0657_i18_e03] and [orchCVimg_t00_i27_t00_j0182_i27_e03].",
+    "used_memory": [
+     "orchCVimg_t00_i15_t00_j0364_i15_e03",
+     "orchCVimg_t00_i01_t00_j0360_i01_e03",
+     "orchCVimg_t00_i18_t00_j0657_i18_e03"
+    ],
+    "seen": "The alphabet soup is in the basket, while the tomato sauce can is tipped on its side on the table just left of the basket; the gripper is empty.",
+    "reason": "The tomato sauce can is lying on its side beside the basket after the approach knocked it over; the alphabet soup is already in the basket. Back the arm away, then retry the trained single-object placement policy with the remaining steps.",
+    "code": "move_to([0.00, 0.36, 0.72], max_steps=15)\nvla(\"pick up the tomato sauce and place it in the basket\", max_steps=44)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss on tomato_sauce_1: code_skills recovered 70/161; however, the previous code-skills grasp just missed, so retrying with the trained single-object sentence."
+    ],
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce grasp missed; retry with the trained single-object placement policy while there is time remaining.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", max_steps=180)"
+   }
+  ]
+ },
+ {
+  "job": 17,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0884,
+    -0.0337,
+    -0.0602
+   ],
+   "gripper": "closed_empty",
+   "k": 288,
+   "why": "closed at k, eef rose 19 cm, no object rose",
+   "at_step": 322,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 322,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 12cm behind, 17cm right, 25cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0782_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0782_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 11cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0611_i20_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0611_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 15cm right, 22cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i02_t00_j0728_i02_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i02_t00_j0728_i02_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 17cm right, 25cm below of gripper; fingers touched it; phase grasp, t=13.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0425_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0425_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 20cm right, 19cm below of gripper; fingers touched it; phase grasp, t=12.6s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i42_t00_j0241_i42_e00",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i42_t00_j0241_i42_e00\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 17cm right, 25cm below of gripper; fingers touched it; phase grasp, t=10.6s; recovered later\nFinal outcome: failure. Readable as mid-task failure:"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills** recovery pattern: similar missed tomato-sauce grasps recovered successfully with it in [orchCVimg_t00_i24_t00_j0782_i24_e01] and [orchCVimg_t00_i20_t00_j0611_i20_e02]. These are close matches to the current grasp-phase miss, though the offsets differ slightly. Avoid simply repeating the grasp with the same alignment; a similar-offset VLA recovery ended in failure [orchCVimg_t00_i42_t00_j0241_i42_e00].",
+    "used_memory": [
+     "orchCVimg_t00_i24_t00_j0782_i24_e01",
+     "orchCVimg_t00_i20_t00_j0611_i20_e02"
+    ],
+    "seen": "The alphabet soup is already in the basket. The tomato sauce can remains upright on the table, and the gripper is empty above the basket.",
+    "reason": "The tomato sauce can is still upright on the table beside the basket, and the gripper is empty. The prior grasp closed noticeably offset from the can, so I’ll retry with direct alignment and then place it in the basket.",
+    "code": "open_gripper()\nmove_to([-0.0932, 0.0564, 0.60])\nmove_to([-0.0932, 0.0564, 0.50])\nclose_gripper()\nif check_grasp(\"tomato_sauce_1\"):\n    move_to([-0.0932, 0.0564, 0.72])\n    move_above(\"basket_1\", height=0.14, from_top=True)\n    open_gripper()\n    move_to([-0.0932, 0.0564, 0.68])"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss: worked x59 with grasp(\"tomato sauce\") then place_in(\"basket\", height=0.10)"
+    ],
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce carton remains on the table in front of it, and the gripper is empty; retry the grasp using the natural object name that has worked in memory, then place it in the basket.",
+    "code": "grasp(\"tomato sauce\")\nplace_in(\"basket_1\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "job": 18,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0477,
+    -0.0126,
+    0.0004
+   ],
+   "gripper": "closed_empty",
+   "k": 269,
+   "why": "closed at k, eef rose 21 cm, no object rose",
+   "at_step": 310,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 310,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 10cm behind, 20cm right, 21cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0836_i26_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0836_i26_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 10cm behind, 11cm right, 21cm below of gripper; fingers touched it; phase grasp, t=12.5s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0940_i20_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0940_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0310_i20_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0310_i20_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 16cm right, 19cm below of gripper; fingers touched it; phase grasp, t=10.6s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0456_i20_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0456_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 15cm right, 19cm below of gripper; fingers touched it; phase grasp, t=10.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i24_t00_j0945_i24_e01",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i24_t00_j0945_i24_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 21cm right, 20cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills recovery after a missed grasp**: the closest match is [orchCVimg_t00_i24_t00_j0945_i24_e01], with the can 9 cm behind, 21 cm right, and 20 cm below, and that recovery succeeded. [orchCVimg_t00_i20_t00_j0310_i20_e03] also records a successful code_skills recovery after bumping the can. Avoid simply repeating the same close-and-lift attempt without repositioning.",
+    "used_memory": [
+     "orchCVimg_t00_i24_t00_j0945_i24_e01: successful recovery after a missed tomato-sauce grasp"
+    ],
+    "seen": "The alphabet soup is in the basket; the tomato sauce can remains on the table, and the gripper is empty above the basket.",
+    "reason": "The previous grasp missed; the tomato sauce can is still on the table beside the basket, while the alphabet soup is already inside. Use the trained policy to reposition and place the sauce rather than repeating the same grasp.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", max_steps=190)"
+   },
+   {
+    "call": 2,
+    "step": 410,
+    "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i34_t00_j0357_i34_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i34_t00_j0357_i34_e05\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0367_i00_e06",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0367_i00_e06\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm behind, 10cm right, 2cm above); phase approach, t=16.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0417_i45_e02",
+      "layer": "event",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0417_i45_e02\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 11cm right, 3cm above); phase approach, t=13.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecov"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0424_i20_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3788,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm behind, 13cm right, 3cm above); phase approach, t=16.3s (collision or push, alphabet soup; task: put both"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, collision on alphabet_soup_1, object below of gripper (far): code_skills recovered 159/162, finished task 70/162; vla recovered 22/25, finished task 6/25. Advice: prefer code_skills (utility 0.76), avoid vla (utility 0.63)."
+    },
+    "advisor": "Use a cautious, vision-guided VLA recovery: pause, re-localize the can, then make a small correction before retrying the grasp. The memories show recovery attempts after similar knocks, but hovering and simply closing again still missed ([orchCVimg_t00_i34_t00_j0357_i34_e05], [orchCVimg_t00_i27_t00_j0607_i27_e04]); the examples are from approach, so apply this cautiously during place. Avoid repeating the same blind close or using the unrelated code sequence that failed ([orchCVimg_t00_i20_t00_j0424_i20_r01]).",
+    "used_memory": [
+     "orchCVimg_t00_i34_t00_j0357_i34_e05"
+    ],
+    "seen": "The alphabet soup is in the basket; the tomato sauce can remains upright on the table, while the basket appears tilted beside the arm.",
+    "reason": "The alphabet soup is already safely inside the basket. The tomato sauce can is still upright on the table, and the arm previously collided with the soup while approaching it. Avoid repeating the broad VLA motion; grasp the tomato sauce directly and place it in the basket.",
+    "code": "move_to([-0.0784, 0.0551, 0.70], max_steps=30)\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", height=0.10)"
+   },
+   {
+    "call": 3,
+    "step": 418,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 6cm behind of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0164_i45_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0164_i45_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 17cm right, 20cm below of gripper; fingers touched it; phase grasp, t=9.8s; recovered later\nFinal outcome: success. Readable as mid-task failure: h"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0105_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0105_i27_e04\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 6cm behind, 2cm right, 8cm below of gripper; no finger contact; phase grasp, t=14.6s; recovered later\nFinal outcome: failure. Readable as mid-task failure: med"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0650_i39_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0650_i39_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 6cm behind, 11cm right, 20cm below of gripper; fingers touched it; phase grasp, t=12.8s; recovered later\nFinal outcome: failure. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i43_t00_j0006_i43_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i43_t00_j0006_i43_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 6cm behind, 16cm right, 20cm below of gripper; fingers touched it; phase grasp, t=13.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i11_t00_j0664_i11_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i11_t00_j0664_i11_e01\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 21cm right, 18cm below of gripper; fingers touched it; phase grasp, t=12.8s; recovered later\nFinal outcome: failure. Readable as mid-task failure: "
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the VLA recovery pattern for this missed grasp. Memory orchCVimg_t00_i27_t00_j0105_i27_e04 matches the 6 cm-behind offset and recovered with VLA, while orchCVimg_t00_i45_t00_j0164_i45_e01 also recovered with VLA and finished successfully. Avoid simply closing again without repositioning toward the tomato sauce.",
+    "used_memory": [
+     "orchCVimg_t00_i27_t00_j0105_i27_e04",
+     "orchCVimg_t00_i45_t00_j0164_i45_e01"
+    ],
+    "seen": "The basket contains the alphabet soup; the tomato sauce is still on the table, and the gripper is empty and raised.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce remains on the table, and the previous grasp missed; use the VLA recovery policy rather than repeating the same grasp.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", max_steps=100)"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss: worked x2: grasp(\"alphabet soup\") place_in(\"basket\", height=0.10) grasp(\"tomato sauce\") place_in(\"basket\", height=0.10)"
+    ],
+    "reason": "The alphabet soup is already inside the basket. The tomato sauce remains on the table, and the gripper is empty; retry the tomato sauce grasp using its natural-language name, then place it in the basket.",
+    "code": "grasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "job": 19,
+  "failure": {
+   "failure_type": "grasp_miss",
+   "phase": "grasp",
+   "target": "tomato_sauce_1",
+   "rel": [
+    -0.0318,
+    -0.003,
+    -0.0052
+   ],
+   "gripper": "closed_empty",
+   "k": 260,
+   "why": "closed at k, eef rose 21 cm, no object rose",
+   "at_step": 305,
+   "api": "vla"
+  },
+  "D": [
+   {
+    "call": 1,
+    "step": 305,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 6cm behind, 19cm right, 18cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i15_t00_j0294_i15_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i15_t00_j0294_i15_e04\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 4cm behind, 18cm right, 17cm below of gripper; fingers touched it; phase grasp, t=14.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0031_i18_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i18_t00_j0031_i18_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 23cm below of gripper; fingers touched it; phase grasp, t=13.6s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0105_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0105_i27_e04\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 6cm behind, 2cm right, 8cm below of gripper; no finger contact; phase grasp, t=14.6s; recovered later\nFinal outcome: failure. Readable as mid-task failure: med"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0650_i39_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0650_i39_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 6cm behind, 11cm right, 20cm below of gripper; fingers touched it; phase grasp, t=12.8s; recovered later\nFinal outcome: failure. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i48_t00_j0715_i48_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i48_t00_j0715_i48_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 6cm behind, 3cm left, 8cm below of gripper; no finger contact; phase grasp, t=14.8s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **VLA recovery pattern: reposition/bump the can, then retry the grasp**. A similar miss with the can 4 cm behind, 18 cm right, and 17 cm below was ultimately recovered with VLA after bumping it ([orchCVimg_t00_i15_t00_j0294_i15_e04]). Avoid simply closing again without correcting the alignment; a comparable missed grasp recovered with code skills and a close retry still ended in failure ([orchCVimg_t00_i39_t00_j0650_i39_e03]).",
+    "used_memory": [
+     "orchCVimg_t00_i15_t00_j0294_i15_e04"
+    ],
+    "seen": "The basket contains the alphabet soup; the tomato sauce can remains on the table beside it, with the gripper empty.",
+    "reason": "The alphabet soup is already in the basket. The tomato sauce can is still upright on the table, and the gripper is empty; retry with the trained single-object policy rather than repeating the missed grasp.",
+    "code": "vla(\"pick up the tomato sauce and place it in the basket\", max_steps=190)"
+   },
+   {
+    "call": 2,
+    "step": 405,
+    "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i34_t00_j0357_i34_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i34_t00_j0357_i34_e05\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i00_t00_j0367_i00_e06",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i00_t00_j0367_i00_e06\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm behind, 10cm right, 2cm above); phase approach, t=16.1s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0417_i45_e02",
+      "layer": "event",
+      "pattern": "none",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i45_t00_j0417_i45_e02\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 11cm right, 3cm above); phase approach, t=13.9s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecov"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0424_i20_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3788,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm behind, 13cm right, 3cm above); phase approach, t=16.3s (collision or push, alphabet soup; task: put both"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|collision|alphabet_soup_1|below_far",
+     "text": "Lesson for task 00, collision on alphabet_soup_1, object below of gripper (far): code_skills recovered 159/162, finished task 70/162; vla recovered 22/25, finished task 6/25. Advice: prefer code_skills (utility 0.76), avoid vla (utility 0.63)."
+    },
+    "advisor": "Use a recovery that re-localizes the can and carefully re-approaches before attempting the grasp, rather than repeating the prior grasp motion; the memories show recovery attempts after the knock-over, but not a successful recovery pattern ([orchCVimg_t00_i34_t00_j0357_i34_e05], [orchCVimg_t00_i27_t00_j0607_i27_e04]).  \nThose attempts hovered in place and closed again but still missed, so a fresh alignment is preferable ([orchCVimg_t00_i34_t00_j0357_i34_e05], [orchCVimg_t00_i27_t00_j0607_i27_e04]).  \nAvoid blindly repeating the hover-and-close attempt or running an unrelated canned code sequence, which did not recover the failure ([orchCVimg_t00_i20_t00_j0424_i20_r01]).",
+    "used_memory": [
+     "orchCVimg_t00_i34_t00_j0357_i34_e05: re-localize and re-approach rather than repeating the failed attempt"
+    ],
+    "seen": "The basket is lying tipped on its side near the robot; the tomato sauce can is still upright on the table, and the alphabet soup is already counted as inside the basket.",
+    "reason": "The basket is tipped over after the previous approach, while the tomato sauce can remains upright on the table. Re-localize and grasp the can before placing it in the basket; avoid repeating the prior VLA approach that knocked over the alphabet soup.",
+    "code": "grasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\", 0.10)"
+   },
+   {
+    "call": 3,
+    "step": 457,
+    "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 5cm behind, 2cm left of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0940_i20_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0940_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 11cm behind, 16cm right, 21cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i07_t00_j0552_i07_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i07_t00_j0552_i07_e03\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 5cm behind, 7cm below of gripper; no finger contact; phase grasp, t=14.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: medium. Recove"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0611_i20_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i20_t00_j0611_i20_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 15cm right, 22cm below of gripper; fingers touched it; phase grasp, t=13.3s; recovered later\nFinal outcome: success. Readable as mid-task failure:"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i02_t00_j0728_i02_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i02_t00_j0728_i02_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 9cm behind, 17cm right, 25cm below of gripper; fingers touched it; phase grasp, t=13.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i41_t00_j0696_i41_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.3,
+      "text": "memory_id: orchCVimg_t00_i41_t00_j0696_i41_e02\ngripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 7cm behind, 21cm right, 14cm below of gripper; fingers touched it; phase grasp, t=13.6s\nFinal outcome: success. Readable as mid-task failure: high. Recovered a"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|grasp_miss|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, grasp_miss on tomato_sauce_1, object below of gripper (far): code_skills recovered 57/137, finished task 39/137; vla recovered 30/99, finished task 15/99; vla+code_skills recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.38), avoid vla+code_skills (utility 0.03)."
+    },
+    "advisor": "Use the **code_skills recovery pattern** after this missed grasp. The closest case had the sauce 5 cm behind the gripper and recovered with code_skills [orchCVimg_t00_i07_t00_j0552_i07_e03]; other missed-grasp cases also recovered with code_skills [orchCVimg_t00_i20_t00_j0611_i20_e02]. Avoid simply repeating the same misaligned grasp.",
+    "used_memory": [
+     "orchCVimg_t00_i07_t00_j0552_i07_e03"
+    ],
+    "seen": "The gripper is holding the tomato sauce above the table, beside the basket; the alphabet soup is still on the table.",
+    "reason": "The tomato sauce is currently held, so avoid another grasp attempt. Move it directly over the basket and release it; only 63 steps remain.",
+    "code": "move_above(\"basket_1\", height=0.06, from_top=True, max_steps=50)\nopen_gripper()"
+   }
+  ],
+  "C": [
+   {
+    "call": 1,
+    "used_memory": [
+     "grasp_miss on tomato_sauce_1: code_skills recovered 70/161; compensate for the observed off-target grasp"
+    ],
+    "reason": "The tomato sauce remains on the table, and the gripper is empty. The failed grasp appears to have closed about 3 cm off target, so compensate toward the carton before grasping and placing it.",
+    "code": "move_above(\"tomato_sauce_1\", height=0.08, offset=[-0.03, 0, 0])\nmove_to([locate(\"tomato_sauce_1\")[\"pos\"][0]-0.03, locate(\"tomato_sauce_1\")[\"pos\"][1], top_z(\"tomato_sauce_1\")+0.015], max_steps=60)\nclose_gripper()\nif check_grasp(\"tomato_sauce_1\"):\n    place_in(\"basket_1\", height=0.10)"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1 @@
+{"rid": "B_j000_i03", "job": 0, "init": 3, "seed": 77972702, "cond": "B", "success": false, "steps": 234, "n_calls": 5, "n_anomaly_calls": 2, "recovered_attempts": 0, "anomaly_attempts": 2, "cost_usd": 0.002934, "wall_s": 24.4, "bytes": 1352781, "error": null}

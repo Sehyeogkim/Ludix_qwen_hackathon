@@ -1,0 +1,905 @@
+[
+ {
+  "rid": "D_j000_i03",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j002_i13",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j003_i19",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j001_i12",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 100,
+    "query": "gripper closed fully on nothing at the orange juice but it did not lift; orange juice 2cm behind, 6cm right, 6cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i01_t00_j0409_i01_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i01_t00_j0409_i01_e02\ngripper closed fully on nothing at the orange juice carton but it did not lift; orange juice carton 6cm behind, 14cm right, 26cm below of gripper; fingers touched it; phase grasp, t=3.8s; recovered later\nFinal outcome: success. Readable as mid-task fail"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i23_t00_j0921_i23_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i23_t00_j0921_i23_e01\ngripper closed in mid-air 18cm away from the orange juice carton; nothing was grasped; orange juice carton 6cm behind, 3cm right, 17cm below of gripper; phase grasp, t=3.8s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Reco"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i43_t00_j0350_i43_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i43_t00_j0350_i43_e02\ngripper closed fully on nothing at the orange juice carton but it did not lift; orange juice carton 6cm behind, 12cm right, 21cm below of gripper; fingers touched it; phase grasp, t=3.9s; recovered later\nFinal outcome: success. Readable as mid-task fail"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i32_t00_j0073_i32_e02",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i32_t00_j0073_i32_e02\ngripper closed fully on nothing at the orange juice carton but it did not lift; orange juice carton 6cm behind, 23cm right, 29cm below of gripper; fingers touched it; phase grasp, t=3.3s; recovered later\nFinal outcome: success. Readable as mid-task fail"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i01_t00_j0744_i01_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i01_t00_j0744_i01_e02\ngripper closed fully on nothing at the orange juice carton but it did not lift; orange juice carton 6cm behind, 14cm right, 26cm below of gripper; fingers touched it; phase grasp, t=3.8s; recovered later\nFinal outcome: success. Readable as mid-task fail"
+     }
+    ],
+    "lesson": null,
+    "advisor": "Use a bump-and-retry recovery, then switch to VLA; similar failed grasps recovered after bumping with VLA ([orchCVimg_t00_i01_t00_j0409_i01_e02]). The closest matching case also had the carton 6 cm behind and recovered after bumping, though it used code_skills ([orchCVimg_t00_i43_t00_j0350_i43_e02]). Avoid repeating the same close attempt without repositioning, since the gripper closed on nothing and did not lift.",
+    "used_memory": [
+     "orchCVimg_t00_i01_t00_j0409_i01_e02"
+    ],
+    "seen": "The milk carton remains upright near the center-left of the table; the gripper is empty and the basket is to the right.",
+    "reason": "The previous VLA command was not a trained sentence and targeted the orange juice instead of the milk. The milk is still upright on the table, the gripper is empty, and there is room to retry with the exact trained milk instruction.",
+    "code": "vla(\"pick up the milk and place it in the basket\", max_steps=250)"
+   },
+   {
+    "call": 3,
+    "step": 200,
+    "query": "gripper closed fully on nothing at the milk but it did not lift; milk 1cm ahead, 3cm left, 7cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i07_t00_j0957_i07_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i07_t00_j0957_i07_e00\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 1cm ahead, 4cm left, 24cm below of gripper; fingers touched it; phase grasp, t=3.8s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovere"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i07_t00_j0063_i07_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i07_t00_j0063_i07_e00\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 2cm left, 24cm below of gripper; fingers touched it; phase grasp, t=3.7s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after fai"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i16_t00_j0277_i16_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i16_t00_j0277_i16_e00\ngripper closed in mid-air 22cm away from the milk carton; nothing was grasped; milk carton 4cm ahead, 10cm right, 19cm below of gripper; phase grasp, t=3.0s; recovered later\nFinal outcome: failure. Readable as mid-task failure: low. Recovered after fail"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i16_t00_j0576_i16_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i16_t00_j0576_i16_e00\ngripper closed in mid-air 21cm away from the milk carton; nothing was grasped; milk carton 4cm ahead, 9cm right, 18cm below of gripper; phase grasp, t=3.0s; recovered later\nFinal outcome: failure. Readable as mid-task failure: low. Recovered after failu"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i09_t00_j0470_i09_e03",
+      "layer": "event",
+      "pattern": "vla+code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i09_t00_j0470_i09_e03\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 7cm behind, 1cm right, 26cm below of gripper; fingers touched it; phase grasp, t=3.6s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recove"
+     }
+    ],
+    "lesson": null,
+    "advisor": "Use an observed, small corrective reposition followed by a fresh grasp: the milk is only 1 cm ahead and 3 cm left, but 7 cm below the gripper. Similar missed grasps recovered with code_skills, though later attempts still missed (orchCVimg_t00_i07_t00_j0957_i07_e00; orchCVimg_t00_i07_t00_j0063_i07_e00); observed recoveries with larger offsets failed (orchCVimg_t00_i16_t00_j0277_i16_e00; orchCVimg_t00_i16_t00_j0576_i16_e00). Avoid simply closing again without repositioning, and avoid a large blind move.",
+    "used_memory": [
+     "orchCVimg_t00_i07_t00_j0957_i07_e00"
+    ],
+    "seen": "The milk carton remains upright on the table beneath the empty gripper; the basket is to its right.",
+    "reason": "The milk carton is still upright and visible, and the gripper is empty. The prior policy missed it; reposition directly over the carton and grasp around its mid-height before lifting.",
+    "code": "open_gripper()\nm = locate(\"milk\")\nmove_to([m[\"pos\"][0], m[\"pos\"][1], m[\"top_z\"] + 0.10], max_steps=60)\nmove_to([m[\"pos\"][0], m[\"pos\"][1], m[\"pos\"][2]], max_steps=60)\nclose_gripper()\nmove_to([m[\"pos\"][0], m[\"pos\"][1], m[\"pos\"][2] + 0.16], max_steps=60)\nprint(check_grasp(\"milk\"))"
+   }
+  ]
+ },
+ {
+  "rid": "D_j005_i25",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 107,
+    "query": "robot stopped moving with gripper open near the milk; milk 1cm right, 3cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i23_t00_j0262_i23_e03",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i23_t00_j0262_i23_e03\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 9cm ahead, 5cm right, 7cm below of gripper; phase approach, t=12.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: ye"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0924_i21_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0924_i21_e00\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 4cm ahead, 4cm left, 5cm below of gripper; phase approach, t=2.0s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes."
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0745_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9027,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0247_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9025,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, toma"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0171_i39_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0171_i39_e01\nrobot stopped moving for 2.6s with gripper open near the alphabet soup can; alphabet soup can 3cm below of gripper; phase approach, t=7.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.\nRecovery"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|stall|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, stall on tomato_sauce_1, object below of gripper (far): code_skills recovered 4/4, finished task 4/4; vla recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.87), avoid vla (utility 0.02)."
+    },
+    "advisor": "Use the **observe-and-reassess recovery pattern**: similar stalls with the gripper open during approach recovered after observation, including milk-carton cases [orchCVimg_t00_i23_t00_j0262_i23_e03; orchCVimg_t00_i21_t00_j0924_i21_e00]. Since this stall is in a different phase and the milk is only 1 cm right and 3 cm below, reassess the relative position before attempting recovery. Avoid an immediate grasp or blindly replaying an approach move; the memories do not establish that as the recovery method.",
+    "used_memory": [
+     "orchCVimg_t00_i23_t00_j0262_i23_e03",
+     "orchCVimg_t00_i21_t00_j0924_i21_e00"
+    ],
+    "seen": "The milk carton is leaning across the basket opening rather than settled fully inside; the gripper is empty.",
+    "reason": "The milk carton is tilted and partly wedged at the basket rim, and it is no longer held. Reposition it into the basket with the trained milk-placement policy.",
+    "code": "vla('pick up the milk and place it in the basket', max_steps=180)"
+   }
+  ]
+ },
+ {
+  "rid": "D_j004_i22",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j008_i35",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j007_i29",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j006_i28",
+  "success": true,
+  "cards": [
+   {
+    "call": 3,
+    "step": 107,
+    "query": "robot stopped moving with gripper open near the milk; milk 3cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i23_t00_j0262_i23_e03",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i23_t00_j0262_i23_e03\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 9cm ahead, 5cm right, 7cm below of gripper; phase approach, t=12.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: ye"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0924_i21_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0924_i21_e00\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 4cm ahead, 4cm left, 5cm below of gripper; phase approach, t=2.0s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes."
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0745_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9027,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0247_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9025,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, toma"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0171_i39_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0171_i39_e01\nrobot stopped moving for 2.6s with gripper open near the alphabet soup can; alphabet soup can 3cm below of gripper; phase approach, t=7.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.\nRecovery"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|stall|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, stall on tomato_sauce_1, object below of gripper (far): code_skills recovered 4/4, finished task 4/4; vla recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.87), avoid vla (utility 0.02)."
+    },
+    "advisor": "Use a short wait-and-observe recovery, then make one grasp attempt if the gripper has repositioned. The milk-carton stalls recovered after 4.2 seconds and were followed by one grasp attempt ([orchCVimg_t00_i23_t00_j0262_i23_e03], [orchCVimg_t00_i21_t00_j0924_i21_e00]); the second case is especially close, with the milk 5 cm below the gripper. Avoid repeated grasp attempts while the robot is stalled.",
+    "used_memory": [
+     "orchCVimg_t00_i21_t00_j0924_i21_e00"
+    ],
+    "seen": "The milk carton is at the basket opening, but the check says it is not inside and the gripper is empty.",
+    "reason": "The gripper is open and the milk is not registered as inside the basket; the wrist view suggests it may be at or over the basket, so re-grasp it and release it lower inside the basket.",
+    "code": "grasp(\"milk_1\")\nmove_above(\"basket_1\", height=0.02, from_top=True)\nopen_gripper()"
+   }
+  ]
+ },
+ {
+  "rid": "D_j010_i40",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j009_i36",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 105,
+    "query": "robot stopped moving with gripper open near the milk; milk 1cm right, 3cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i23_t00_j0262_i23_e03",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i23_t00_j0262_i23_e03\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 9cm ahead, 5cm right, 7cm below of gripper; phase approach, t=12.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: ye"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0924_i21_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0924_i21_e00\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 4cm ahead, 4cm left, 5cm below of gripper; phase approach, t=2.0s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes."
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0745_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9027,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0247_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9025,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, toma"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0171_i39_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0171_i39_e01\nrobot stopped moving for 2.6s with gripper open near the alphabet soup can; alphabet soup can 3cm below of gripper; phase approach, t=7.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.\nRecovery"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|stall|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, stall on tomato_sauce_1, object below of gripper (far): code_skills recovered 4/4, finished task 4/4; vla recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.87), avoid vla (utility 0.02)."
+    },
+    "advisor": "Use the **wait-and-observe recovery pattern**, then reassess the milk’s position before attempting a grasp. Similar open-gripper milk stalls in approach recovered successfully after observation ([orchCVimg_t00_i23_t00_j0262_i23_e03], [orchCVimg_t00_i21_t00_j0924_i21_e00]). Avoid immediately issuing a grasp or a large corrective move while the robot is stalled.",
+    "used_memory": [
+     "orchCVimg_t00_i23_t00_j0262_i23_e03",
+     "orchCVimg_t00_i21_t00_j0924_i21_e00"
+    ],
+    "seen": "The milk carton is protruding at the basket’s back-right edge, not visibly contained; the gripper is open and empty.",
+    "reason": "The milk is at the basket but appears perched across its rim rather than inside; it is no longer held. Re-grasp it and release it lower over the basket interior.",
+    "code": "grasp('milk_1')\nmove_to([0.0077, 0.2575, 0.56], max_steps=80)\nopen_gripper()"
+   }
+  ]
+ },
+ {
+  "rid": "D_j012_i46",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 93,
+    "query": "butter was knocked over by the arm or another object without being grasped; phase place",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i20_t00_j0989_i20_r02",
+      "layer": "recovery",
+      "pattern": "vla",
+      "recovered": 0,
+      "utility": 0.195,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.\nFailure: butter box was pushed 2cm behind, 7cm right by the arm or another object without being grasped (not a task object); phase approach, t=19.6s (collision or push, butter; task: put both the alphabet soup a"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i17_t00_j0255_i17_e06",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 0,
+      "utility": 0.0,
+      "text": "memory_id: orchCVimg_t00_i17_t00_j0255_i17_e06\nbutter box was pushed 1cm ahead, 3cm right by the arm or another object without being grasped (not a task object); phase transport, t=19.6s\nFinal outcome: failure. Readable as mid-task failure: low. Recovered after failure: no.\nRecovery: none"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i38_t00_j0699_i38_e03",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 0,
+      "utility": 0.0,
+      "text": "memory_id: orchCVimg_t00_i38_t00_j0699_i38_e03\nbutter box was pushed 9cm right by the arm or another object without being grasped (not a task object); phase approach, t=14.4s\nFinal outcome: failure. Readable as mid-task failure: medium. Recovered after failure: no.\nRecovery: code_skills (not recover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i27_t00_j0607_i27_e04",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i27_t00_j0607_i27_e04\nalphabet soup can was knocked over by the arm or another object without being grasped (moved 9cm left, 3cm above); phase approach, t=18.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nRecover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i04_t00_j0568_i04_e05",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 0,
+      "utility": 0.3,
+      "text": "memory_id: orchCVimg_t00_i04_t00_j0568_i04_e05\nbasket was knocked over by the arm or another object without being grasped (moved 1cm behind, 2cm right, 6cm below) (not a task object); phase place, t=20.9s\nFinal outcome: success. Readable as mid-task failure: high. Recovered after failure: no.\nRecove"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L4:collision",
+     "text": "Lesson for collision (any object): none recovered 6/6, finished task 6/6; code_skills recovered 496/681, finished task 221/681; vla+code_skills recovered 12/15, finished task 3/15; vla recovered 116/234, finished task 42/234. Advice: prefer code_skills (utility 0.58), avoid vla (utility 0.39)."
+    },
+    "advisor": "Use a VLA recovery: after the knock-over, pause/hover and reattempt carefully. The closest successful recovery is **orchCVimg_t00_i27_t00_j0607_i27_e04**, where VLA recovered after an object was knocked over; the place-phase example **orchCVimg_t00_i04_t00_j0568_i04_e05** did not recover. Avoid continuing the same motion or relying on code_skills, which did not recover in **orchCVimg_t00_i38_t00_j0699_i38_e03**.",
+    "used_memory": [
+     "orchCVimg_t00_i27_t00_j0607_i27_e04"
+    ],
+    "seen": "The gripper holds the milk beside the basket; the butter box is close to the previous path, and the basket opening is immediately to the right.",
+    "reason": "The milk is still securely held. The previous transport path collided with and displaced the butter; lift well above the clutter, travel over the basket, then lower the held milk into its interior without releasing it.",
+    "code": "move_to([-0.01, 0.26, 0.76], max_steps=100)\nmove_above('basket_1', height=0.16, from_top=True, max_steps=100)\nmove_to([-0.005, 0.385, 0.53], max_steps=100)"
+   }
+  ]
+ },
+ {
+  "rid": "D_j013_i47",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j011_i44",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 100,
+    "query": "gripper closed fully on nothing at the milk but it did not lift; milk 4cm ahead, 6cm left, 2cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i32_t00_j0892_i32_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i32_t00_j0892_i32_e00\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 3cm left, 24cm below of gripper; fingers touched it; phase grasp, t=3.6s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after fai"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i32_t00_j0288_i32_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i32_t00_j0288_i32_e00\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 3cm left, 24cm below of gripper; fingers touched it; phase grasp, t=3.6s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovered after fai"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i37_t00_j0046_i37_e02",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i37_t00_j0046_i37_e02\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 2cm behind, 9cm right, 24cm below of gripper; fingers touched it; phase grasp, t=3.4s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recove"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i26_t00_j0644_i26_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i26_t00_j0644_i26_e00\ngripper closed in mid-air 23cm away from the milk carton; nothing was grasped; milk carton 4cm ahead, 6cm right, 22cm below of gripper; phase grasp, t=3.4s; recovered later\nFinal outcome: failure. Readable as mid-task failure: low. Recovered after failu"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i16_t00_j0277_i16_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i16_t00_j0277_i16_e00\ngripper closed in mid-air 22cm away from the milk carton; nothing was grasped; milk carton 4cm ahead, 10cm right, 19cm below of gripper; phase grasp, t=3.0s; recovered later\nFinal outcome: failure. Readable as mid-task failure: low. Recovered after fail"
+     }
+    ],
+    "lesson": null,
+    "advisor": "Use **code_skills** to reposition for a new grasp attempt: the closest matching fully-closed miss at the milk was recovered with that pattern in [orchCVimg_t00_i32_t00_j0892_i32_e00] and [orchCVimg_t00_i00_j0288_i32_e00].  \nThose examples report successful outcomes, unlike the similar-offset mid-air misses that used an observed recovery and ended in failure [orchCVimg_t00_i26_t00_j0644_i26_e00; orchCVimg_t00_i16_t00_j0277_i16_e00].  \nAvoid simply closing again without first correcting the gripper’s position.",
+    "used_memory": [
+     "orchCVimg_t00_i32_t00_j0892_i32_e00",
+     "orchCVimg_t00_i32_t00_j0288_i32_e00"
+    ],
+    "seen": "The milk carton is upright on the table; the gripper is empty and raised above it, with the basket to the right.",
+    "reason": "The milk carton is still upright and the gripper is empty above it after the failed grasp. Reposition over the carton and retry at its midsection, then place it in the basket.",
+    "code": "open_gripper()\nm = locate(\"milk_1\")\nmove_above(\"milk_1\", height=0.10)\nmove_to([m[\"pos\"][0], m[\"pos\"][1], m[\"pos\"][2] + 0.025])\nclose_gripper()\nif check_grasp(\"milk_1\"):\n    move_above(\"basket_1\", height=0.10, from_top=True)\n    open_gripper()\n"
+   }
+  ]
+ },
+ {
+  "rid": "D_j015_i03",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j014_i49",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j018_i19",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j016_i12",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 100,
+    "query": "gripper closed fully on nothing at the orange juice but it did not lift; orange juice 8cm right, 3cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i10_t00_j0805_i10_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i10_t00_j0805_i10_e00\ngripper closed fully on nothing at the orange juice carton but it did not lift; orange juice carton 8cm behind, 19cm right, 23cm below of gripper; fingers touched it; phase grasp, t=3.5s; recovered later\nFinal outcome: success. Readable as mid-task fail"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i10_t00_j0138_i10_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i10_t00_j0138_i10_e00\ngripper closed fully on nothing at the orange juice carton but it did not lift; orange juice carton 8cm behind, 19cm right, 23cm below of gripper; fingers touched it; phase grasp, t=3.5s; recovered later\nFinal outcome: success. Readable as mid-task fail"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i23_t00_j0921_i23_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i23_t00_j0921_i23_e01\ngripper closed in mid-air 18cm away from the orange juice carton; nothing was grasped; orange juice carton 6cm behind, 3cm right, 17cm below of gripper; phase grasp, t=3.8s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Reco"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i08_t00_j0136_i08_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i08_t00_j0136_i08_e01\ngripper closed fully on nothing at the orange juice carton but it did not lift; orange juice carton 5cm behind, 19cm right, 27cm below of gripper; fingers touched it; phase grasp, t=3.5s; recovered later\nFinal outcome: success. Readable as mid-task fail"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i08_t00_j0013_i08_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i08_t00_j0013_i08_e01\ngripper closed fully on nothing at the orange juice carton but it did not lift; orange juice carton 6cm behind, 17cm right, 27cm below of gripper; fingers touched it; phase grasp, t=3.5s; recovered later\nFinal outcome: success. Readable as mid-task fail"
+     }
+    ],
+    "lesson": null,
+    "advisor": "Use a **code_skills recovery** to realign and retry the grasp: the closest matching missed-grasp cases recovered with code_skills ([orchCVimg_t00_i10_t00_j0805_i10_e00], [orchCVimg_t00_i10_t00_j0138_i10_e00]). The juice is still to the right and below the gripper, consistent with a missed alignment rather than a successful lift. Avoid repeating the same close-and-lift attempt without repositioning first.",
+    "used_memory": [
+     "orchCVimg_t00_i10_t00_j0805_i10_e00"
+    ],
+    "seen": "The milk carton remains on the table in front of the gripper, and the basket is clear to its right; nothing is held.",
+    "reason": "The failed policy grasped toward the orange juice instead of the milk. The milk carton is still on the table near the gripper; realign with a direct milk grasp, then place it in the basket.",
+    "code": "open_gripper()\ngrasp(\"milk\")\nplace_in(\"basket\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "rid": "D_j019_i22",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j017_i13",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 105,
+    "query": "robot stopped moving with gripper open near the milk; milk 3cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i23_t00_j0262_i23_e03",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i23_t00_j0262_i23_e03\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 9cm ahead, 5cm right, 7cm below of gripper; phase approach, t=12.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: ye"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0924_i21_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0924_i21_e00\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 4cm ahead, 4cm left, 5cm below of gripper; phase approach, t=2.0s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes."
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0745_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9027,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0247_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9025,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, toma"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0171_i39_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0171_i39_e01\nrobot stopped moving for 2.6s with gripper open near the alphabet soup can; alphabet soup can 3cm below of gripper; phase approach, t=7.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.\nRecovery"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|stall|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, stall on tomato_sauce_1, object below of gripper (far): code_skills recovered 4/4, finished task 4/4; vla recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.87), avoid vla (utility 0.02)."
+    },
+    "advisor": "Use a brief wait-and-observe recovery, then reposition the gripper to align with the milk before attempting a grasp. In similar milk approach stalls, recovery followed after 4.2 seconds and included gripper movement plus one grasp attempt (orchCVimg_t00_i23_t00_j0262_i23_e03; orchCVimg_t00_i21_t00_j0924_i21_e00); a 3cm-below case also recovered with movement and no grasp attempt yet (orchCVimg_t00_i39_t00_j0171_i39_e01). Avoid grasping immediately while the robot is stalled and the milk remains below the gripper.",
+    "used_memory": [
+     "orchCVimg_t00_i23_t00_j0262_i23_e03",
+     "orchCVimg_t00_i21_t00_j0924_i21_e00"
+    ],
+    "seen": "The milk carton is partly across the basket rim/opening rather than settled inside; the gripper is open and empty.",
+    "reason": "The milk is now lying diagonally across the basket opening, so it was released but not contained. Re-grasp it and lower it into the basket’s center before releasing.",
+    "code": "grasp(\"milk_1\")\nmove_to([-0.0009, 0.2602, 0.56], max_steps=80)\nopen_gripper()\nmove_above(\"basket_1\", height=0.08, from_top=True, max_steps=60)"
+   }
+  ]
+ },
+ {
+  "rid": "D_j021_i28",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j022_i29",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j020_i25",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 100,
+    "query": "gripper closed fully on nothing at the milk but it did not lift; milk 3cm ahead, 7cm left, 4cm below of gripper; phase grasp",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i07_t00_j0957_i07_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i07_t00_j0957_i07_e00\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 1cm ahead, 4cm left, 24cm below of gripper; fingers touched it; phase grasp, t=3.8s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovere"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i07_t00_j0076_i07_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i07_t00_j0076_i07_e00\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 1cm ahead, 1cm left, 25cm below of gripper; fingers touched it; phase grasp, t=3.6s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recovere"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i41_t00_j0844_i41_e01",
+      "layer": "event",
+      "pattern": "vla",
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i41_t00_j0844_i41_e01\ngripper closed fully on nothing at the milk carton but it did not lift; milk carton 4cm ahead, 4cm right, 32cm below of gripper; fingers touched it; phase grasp, t=3.5s; recovered later\nFinal outcome: success. Readable as mid-task failure: high. Recover"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i16_t00_j0277_i16_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i16_t00_j0277_i16_e00\ngripper closed in mid-air 22cm away from the milk carton; nothing was grasped; milk carton 4cm ahead, 10cm right, 19cm below of gripper; phase grasp, t=3.0s; recovered later\nFinal outcome: failure. Readable as mid-task failure: low. Recovered after fail"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i16_t00_j0576_i16_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i16_t00_j0576_i16_e00\ngripper closed in mid-air 21cm away from the milk carton; nothing was grasped; milk carton 4cm ahead, 9cm right, 18cm below of gripper; phase grasp, t=3.0s; recovered later\nFinal outcome: failure. Readable as mid-task failure: low. Recovered after failu"
+     }
+    ],
+    "lesson": null,
+    "advisor": "Use the **code_skills recovery pattern** for this missed grasp, correcting the gripper toward the milk before retrying. Similar “closed fully on nothing” grasp failures recovered with code_skills in memory IDs `orchCVimg_t00_i07_t00_j0957_i07_e00` and `orchCVimg_t00_i07_t00_j0076_i07_e00`. Avoid assuming the milk is grasped or making a large, blind reposition; the VLA recovery in `orchCVimg_t00_i41_t00_j0844_i41_e01` followed repeated failures and a bump.",
+    "used_memory": [
+     "orchCVimg_t00_i07_t00_j0957_i07_e00",
+     "orchCVimg_t00_i07_t00_j0076_i07_e00"
+    ],
+    "seen": "The milk carton remains upright on the table near the gripper, and the basket is to its right; nothing is being held.",
+    "reason": "The milk carton is still upright on the table and the gripper is empty; retry with the calibrated grasp macro, then place it in the basket.",
+    "code": "if grasp(\"milk_1\"):\n    place_in(\"basket_1\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "rid": "D_j023_i35",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j025_i40",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j024_i36",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 105,
+    "query": "robot stopped moving with gripper open near the milk; milk 1cm right, 3cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i23_t00_j0262_i23_e03",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i23_t00_j0262_i23_e03\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 9cm ahead, 5cm right, 7cm below of gripper; phase approach, t=12.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: ye"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0924_i21_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0924_i21_e00\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 4cm ahead, 4cm left, 5cm below of gripper; phase approach, t=2.0s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes."
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0745_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9027,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0247_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9025,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, toma"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0171_i39_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0171_i39_e01\nrobot stopped moving for 2.6s with gripper open near the alphabet soup can; alphabet soup can 3cm below of gripper; phase approach, t=7.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.\nRecovery"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|stall|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, stall on tomato_sauce_1, object below of gripper (far): code_skills recovered 4/4, finished task 4/4; vla recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.87), avoid vla (utility 0.02)."
+    },
+    "advisor": "Use an **observe-and-reassess recovery**, then make a small alignment correction before attempting the grasp. Similar stalls near an object with the gripper open recovered successfully in [orchCVimg_t00_i23_t00_j0262_i23_e03] and [orchCVimg_t00_i21_t00_j0924_i21_e00]; [orchCVimg_t00_i39_t00_j0171_i39_e01] also records recovery with no grasp attempt. Avoid an immediate grasp attempt or a large blind move—the memories don’t support either as the recovery step.",
+    "used_memory": [],
+    "seen": "The milk carton is protruding from the basket near its rim; the gripper is open and empty.",
+    "reason": "The milk is no longer held and appears lodged high in the basket rather than inside its containment region. Regrasp it and release it lower, centered within the basket.",
+    "code": "grasp('milk_1')\nmove_to([0.0077, 0.2575, 0.68], max_steps=60)\nmove_to([0.0077, 0.2575, 0.55], max_steps=60)\nopen_gripper()"
+   }
+  ]
+ },
+ {
+  "rid": "D_j026_i44",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 106,
+    "query": "robot stopped moving with gripper open near the milk; milk 1cm right, 3cm below of gripper; phase stall",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i23_t00_j0262_i23_e03",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i23_t00_j0262_i23_e03\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 9cm ahead, 5cm right, 7cm below of gripper; phase approach, t=12.3s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: ye"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i21_t00_j0924_i21_e00",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i21_t00_j0924_i21_e00\nrobot stopped moving for 2.0s with gripper open near the milk carton; milk carton 4cm ahead, 4cm left, 5cm below of gripper; phase approach, t=2.0s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes."
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0745_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9027,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i45_t00_j0247_i45_r01",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.9025,
+      "text": "Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.\nFailure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, toma"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i39_t00_j0171_i39_e01",
+      "layer": "event",
+      "pattern": null,
+      "recovered": 1,
+      "utility": 0.9,
+      "text": "memory_id: orchCVimg_t00_i39_t00_j0171_i39_e01\nrobot stopped moving for 2.6s with gripper open near the alphabet soup can; alphabet soup can 3cm below of gripper; phase approach, t=7.1s; recovered later\nFinal outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.\nRecovery"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L1:t00|stall|tomato_sauce_1|below_far",
+     "text": "Lesson for task 00, stall on tomato_sauce_1, object below of gripper (far): code_skills recovered 4/4, finished task 4/4; vla recovered 0/4, finished task 0/4. Advice: prefer code_skills (utility 0.87), avoid vla (utility 0.02)."
+    },
+    "advisor": "Use an observe–reposition–retry recovery: check for movement, make a small correction toward the milk, then attempt the grasp. Similar open-gripper stalls near an object recovered successfully after observation and repositioning in [orchCVimg_t00_i23_t00_j0262_i23_e03] and [orchCVimg_t00_i21_t00_j0924_i21_e00]. Avoid a blind large move or repeated grasp attempts without first checking the robot’s state.",
+    "used_memory": [
+     "orchCVimg_t00_i23_t00_j0262_i23_e03",
+     "orchCVimg_t00_i21_t00_j0924_i21_e00"
+    ],
+    "seen": "The milk carton is visibly sticking up at the basket’s right edge; the gripper is open and empty.",
+    "reason": "The milk appears to have been released high and is still protruding from the basket, so the containment check failed. I’ll re-grasp it and lower it into the basket before releasing.",
+    "code": "grasp('milk_1')\nmove_to([0.0064, 0.2602, 0.60], max_steps=80)\nopen_gripper()"
+   }
+  ]
+ },
+ {
+  "rid": "D_j028_i47",
+  "success": true,
+  "cards": []
+ },
+ {
+  "rid": "D_j027_i46",
+  "success": true,
+  "cards": [
+   {
+    "call": 2,
+    "step": 150,
+    "query": "alphabet soup slipped out of the closed gripper while carrying and fell; alphabet soup 9cm behind, 1cm right of gripper when it fell; phase transport",
+    "cards": [
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0598_i18_r00",
+      "layer": "recovery",
+      "pattern": "vla+code_skills",
+      "recovered": 1,
+      "utility": 0.6247,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nFailure: orange juice carton slipped out of the closed gripper while carrying and fell 7cm; orange juice carton 5cm behind, 5cm left, 4cm below of gripper when it fell (picked up the wrong object: orange juice "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i30_t00_j0597_i30_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i30_t00_j0597_i30_e00\nalphabet soup can slipped out of the closed gripper while carrying and fell 11cm; alphabet soup can 5cm behind, 1cm left, 3cm below of gripper when it fell; phase transport, t=4.2s; recovered later\nFinal outcome: failure. Readable as mid-task failure: h"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i30_t00_j0475_i30_e00",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i30_t00_j0475_i30_e00\nalphabet soup can slipped out of the closed gripper while carrying and fell 13cm; alphabet soup can 5cm behind, 1cm left, 5cm below of gripper when it fell; phase transport, t=4.2s; recovered later\nFinal outcome: failure. Readable as mid-task failure: h"
+     },
+     {
+      "memory_id": "orchCVimg_t00_i30_t00_j0588_i30_e05",
+      "layer": "event",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.6,
+      "text": "memory_id: orchCVimg_t00_i30_t00_j0588_i30_e05\ngripper opened too early and the alphabet soup can fell 13cm without reaching the goal; alphabet soup can right at of gripper when it fell; phase place, t=9.5s; recovered later\nFinal outcome: failure. Readable as mid-task failure: high. Recovered after "
+     },
+     {
+      "memory_id": "orchCVimg_t00_i18_t00_j0089_i18_r00",
+      "layer": "recovery",
+      "pattern": "code_skills",
+      "recovered": 1,
+      "utility": 0.5388,
+      "text": "Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes.\nFailure: orange juice carton slipped out of the closed gripper while carrying and fell 21cm; orange juice carton 4cm behind, 2cm left, 5cm below of gripper when it fell (picked up the wrong object: orange juice"
+     }
+    ],
+    "lesson": {
+     "memory_id": "L2:t00|drop|alphabet_soup_1",
+     "text": "Lesson for task 00, drop on alphabet_soup_1: code_skills recovered 3/6, finished task 0/6. Advice: prefer code_skills (utility 0.33)."
+    },
+    "advisor": "Use the code_skills recovery pattern: reacquire the alphabet soup, close the gripper, and resume transport. Similar transport drops were recovered by closing again after the drop (orchCVimg_t00_i30_t00_j0597_i30_e00; orchCVimg_t00_i30_t00_j0475_i30_e00); the soup is behind and slightly right of the gripper, so account for that offset when reacquiring. Avoid treating this as a placement-phase failure or opening the gripper before reaching the goal (orchCVimg_t00_i30_t00_j0588_i30_e05).",
+    "used_memory": [],
+    "seen": "The milk carton is upright on the left of the table; the dropped soup can is near the basket, and the gripper is empty by the basket.",
+    "reason": "The dropped alphabet soup can is beside the basket, while the milk carton remains upright on the table at the left. Recover by grasping the milk—not the dropped can—and placing it in the basket.",
+    "code": "grasp(\"milk\")\nplace_in(\"basket\", height=0.10)"
+   }
+  ]
+ },
+ {
+  "rid": "D_j029_i49",
+  "success": true,
+  "cards": []
+ }
+]

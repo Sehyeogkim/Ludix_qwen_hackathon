@@ -1,0 +1,166 @@
+{
+ "E1_B": {
+  "n": 50,
+  "success": 13,
+  "anomaly_attempts": 135,
+  "recovered": 54,
+  "cost": 0.1651,
+  "wall": 34.4
+ },
+ "E1_C": {
+  "n": 50,
+  "success": 22,
+  "anomaly_attempts": 63,
+  "recovered": 5,
+  "cost": 0.1582,
+  "wall": 17.6
+ },
+ "E1_D": {
+  "n": 50,
+  "success": 28,
+  "anomaly_attempts": 68,
+  "recovered": 16,
+  "cost": 0.2031,
+  "wall": 25.3
+ },
+ "E3_B": {
+  "n": 20,
+  "success": 6,
+  "anomaly_attempts": 52,
+  "recovered": 8,
+  "cost": 0.0479,
+  "wall": 25.5
+ },
+ "E3_C": {
+  "n": 20,
+  "success": 4,
+  "anomaly_attempts": 59,
+  "recovered": 6,
+  "cost": 0.0701,
+  "wall": 27.3
+ },
+ "E3_D": {
+  "n": 20,
+  "success": 10,
+  "anomaly_attempts": 44,
+  "recovered": 11,
+  "cost": 0.065,
+  "wall": 29.7
+ },
+ "E4_B": {
+  "n": 30,
+  "success": 22,
+  "anomaly_attempts": 35,
+  "recovered": 16,
+  "cost": 0.0571,
+  "wall": 17.1
+ },
+ "E4_C": {
+  "n": 30,
+  "success": 29,
+  "anomaly_attempts": 12,
+  "recovered": 8,
+  "cost": 0.0567,
+  "wall": 10.9
+ },
+ "E4_D": {
+  "n": 30,
+  "success": 30,
+  "anomaly_attempts": 13,
+  "recovered": 11,
+  "cost": 0.0743,
+  "wall": 15.0
+ },
+ "E2": {
+  "0": {
+   "C": {
+    "n": 30,
+    "success": 8,
+    "anomaly_attempts": 82,
+    "recovered": 32,
+    "cost": 0.0996,
+    "wall": 32.2
+   },
+   "D": {
+    "n": 30,
+    "success": 8,
+    "anomaly_attempts": 82,
+    "recovered": 32,
+    "cost": 0.0996,
+    "wall": 32.2
+   }
+  },
+  "100": {
+   "C": {
+    "n": 30,
+    "success": 13,
+    "anomaly_attempts": 43,
+    "recovered": 6,
+    "cost": 0.0972,
+    "wall": 19.0
+   },
+   "D": {
+    "n": 30,
+    "success": 15,
+    "anomaly_attempts": 39,
+    "recovered": 6,
+    "cost": 0.1165,
+    "wall": 23.3
+   }
+  },
+  "300": {
+   "C": {
+    "n": 30,
+    "success": 15,
+    "anomaly_attempts": 38,
+    "recovered": 5,
+    "cost": 0.0962,
+    "wall": 18.1
+   },
+   "D": {
+    "n": 30,
+    "success": 15,
+    "anomaly_attempts": 38,
+    "recovered": 6,
+    "cost": 0.1198,
+    "wall": 24.1
+   }
+  },
+  "500": {
+   "C": {
+    "n": 30,
+    "success": 14,
+    "anomaly_attempts": 39,
+    "recovered": 4,
+    "cost": 0.0975,
+    "wall": 16.9
+   },
+   "D": {
+    "n": 30,
+    "success": 15,
+    "anomaly_attempts": 77,
+    "recovered": 39,
+    "cost": 0.161,
+    "wall": 35.2
+   }
+  },
+  "1000": {
+   "C": {
+    "n": 30,
+    "success": 13,
+    "anomaly_attempts": 39,
+    "recovered": 4,
+    "cost": 0.0964,
+    "wall": 17.9
+   },
+   "D": {
+    "n": 30,
+    "success": 15,
+    "anomaly_attempts": 45,
+    "recovered": 8,
+    "cost": 0.1261,
+    "wall": 26.5
+   }
+  }
+ }
+}

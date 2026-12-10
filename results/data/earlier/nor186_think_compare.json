@@ -1,0 +1,54 @@
+{
+ "off": {
+  "n": 10,
+  "success": 0,
+  "calls": 76,
+  "lat_median_s": 5.26,
+  "lat_p90_s": 7.78,
+  "out_tok_median": 251,
+  "in_tok_median": 3796,
+  "cost_per_ep": 0.007,
+  "wall_per_ep_s": 95.1,
+  "json_retries": 1,
+  "code_errors": {},
+  "attempt_results": {
+   "blocked": 22,
+   "detect_failure:grasp_miss": 20,
+   "subgoal_not_reached": 13,
+   "ok": 10,
+   "detect_failure:drop": 1
+  }
+ },
+ "400": {
+  "n": 0,
+  "success": 0,
+  "calls": 0,
+  "lat_median_s": null,
+  "lat_p90_s": null,
+  "out_tok_median": null,
+  "in_tok_median": null,
+  "cost_per_ep": null,
+  "wall_per_ep_s": null,
+  "json_retries": 0,
+  "code_errors": {},
+  "attempt_results": {}
+ },
+ "1500": {
+  "n": 1,
+  "success": 0,
+  "calls": 7,
+  "lat_median_s": 14.8,
+  "lat_p90_s": 26.84,
+  "out_tok_median": 919,
+  "in_tok_median": 4162,
+  "cost_per_ep": 0.0092,
+  "wall_per_ep_s": 200.0,
+  "json_retries": 0,
+  "code_errors": {},
+  "attempt_results": {
+   "blocked": 3,
+   "subgoal_not_reached": 2,
+   "detect_failure:grasp_miss": 1
+  }
+ }
+}

@@ -1,0 +1,2 @@
+{"rid": "D_j000_i03", "job": 0, "init": 3, "seed": 19359539, "cond": "D", "success": false, "steps": 243, "n_calls": 7, "n_anomaly_calls": 4, "recovered_attempts": 0, "anomaly_attempts": 4, "cost_usd": 0.007083, "wall_s": 306.5, "bytes": 1623370, "error": null}
+{"rid": "D_j001_i12", "job": 1, "init": 12, "seed": 83010223, "cond": "D", "success": false, "steps": 216, "n_calls": 4, "n_anomaly_calls": 2, "recovered_attempts": 0, "anomaly_attempts": 2, "cost_usd": 0.003936, "wall_s": 106.3, "bytes": 1255336, "error": null}

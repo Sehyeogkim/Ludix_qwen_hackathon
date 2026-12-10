@@ -1,0 +1,10 @@
+{
+ "cond": "B",
+ "lib": "",
+ "task_text": "",
+ "goal": "",
+ "plan": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor183/plans/bottle_10.json",
+ "vla_watch": true,
+ "perception": "stub",
+ "perc_mode": "percall"
+}

@@ -1,0 +1,10 @@
+{
+ "cond": "D",
+ "lib": "/Users/jeff/project/Qwen_hackathon/autorag_lib/libs/t0/lib_1000",
+ "task_text": "",
+ "goal": "",
+ "plan": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor186_nothink/plan.json",
+ "vla_watch": true,
+ "perception": "gdino",
+ "perc_mode": "percall"
+}

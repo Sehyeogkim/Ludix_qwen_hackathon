@@ -1,0 +1,4 @@
+Stopped 2026-12-10 by Jeff via PM_real to fix AutoRAG (bundle v2 -> runs/nor190_q4max_think/D_v2).
+Finished 4 episodes, 3 success, $0.2429. Settings: orchestrator_qwen4max_think, advisor agent_qwen_flash, k=300, bundle v1, gdino percall, no wrist fix.
+raw dirs without an index row were cut mid-episode and are not counted.
+Resumed 13:00:09 on Jeff's correction (run to 20). memlib.py was edited for bundle v2 between stop and resume; v1 to_prompt output verified byte-identical vs memlib.before_v2.py on failure+start queries.

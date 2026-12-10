@@ -1,0 +1,41 @@
+{
+ "exp": "N183_bottle",
+ "n": 5,
+ "jobs": [
+  {
+   "job": 0,
+   "task_id": 100,
+   "init": 3,
+   "seed": 77972702,
+   "rep": 0
+  },
+  {
+   "job": 1,
+   "task_id": 100,
+   "init": 12,
+   "seed": 93788632,
+   "rep": 0
+  },
+  {
+   "job": 2,
+   "task_id": 100,
+   "init": 13,
+   "seed": 14134748,
+   "rep": 0
+  },
+  {
+   "job": 3,
+   "task_id": 100,
+   "init": 19,
+   "seed": 7732614,
+   "rep": 0
+  },
+  {
+   "job": 4,
+   "task_id": 100,
+   "init": 22,
+   "seed": 44931249,
+   "rep": 0
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "cond": "C",
+ "lib": "autorag_lib/libs/t0/lib_1000",
+ "task_text": "",
+ "goal": "",
+ "plan": "prototype/runs/nor187/plan.json",
+ "vla_watch": true,
+ "perception": "gdino",
+ "perc_mode": "percall",
+ "orch": "orchestrator_qwen4max",
+ "advisor": "agent_luna"
+}

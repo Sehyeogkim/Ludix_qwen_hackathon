@@ -1,0 +1,47 @@
+{
+ "built": "2026-12-10 14:25:07",
+ "run": "/Users/jeff/project/Qwen_hackathon/prototype/runs/nor191/learn_D_pool",
+ "n_episodes": 20,
+ "n_memory_episodes": 20,
+ "n_events": 65,
+ "n_recoveries": 25,
+ "cards": {
+  "event": 65,
+  "recovery": 25,
+  "pair": 5,
+  "lesson": 2
+ },
+ "pairs_total": 13,
+ "lessons_total": 3,
+ "failure_types_events": {
+  "collision": 22,
+  "drop": 7,
+  "grasp_miss": 32,
+  "stall": 2,
+  "timeout": 2
+ },
+ "recoveries_by_method": {
+  "code_skills": [
+   14,
+   19
+  ],
+  "vla": [
+   0,
+   2
+  ],
+  "vla+code_skills": [
+   3,
+   4
+  ]
+ },
+ "final_success_rate": 0.6,
+ "weights": [
+  0.6,
+  0.3,
+  0.1
+ ],
+ "speed_cap_s": 10.0,
+ "utility_source": "measured (derived recoveries); no LLM scores",
+ "memory_md_chars": 1407,
+ "build_sec": 0.01
+}

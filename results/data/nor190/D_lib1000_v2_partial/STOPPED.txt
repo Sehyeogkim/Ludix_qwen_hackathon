@@ -1,0 +1,3 @@
+Stopped 2026-12-10 by Jeff via PM_real (v2 underperforming at 10+ eps).
+Finished 11 episodes, 3 success, $0.6926. Settings: orchestrator_qwen4max_think, advisor agent_qwen_flash, k=300, --bundle v2, gdino percall, no wrist fix. Snapshots: ../D_v2_snapshots.
+raw dirs without an index row were cut mid-episode and are not counted.

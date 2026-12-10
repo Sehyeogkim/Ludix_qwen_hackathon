@@ -1,0 +1,165 @@
+{
+ "exp": "N181",
+ "seed": 181,
+ "eval_inits": [
+  3,
+  12,
+  13,
+  19,
+  22,
+  25,
+  28,
+  29,
+  35,
+  36,
+  40,
+  44,
+  46,
+  47,
+  49
+ ],
+ "n": 20,
+ "jobs": [
+  {
+   "job": 0,
+   "task_id": 100,
+   "init": 3,
+   "seed": 77972702,
+   "rep": 0
+  },
+  {
+   "job": 1,
+   "task_id": 100,
+   "init": 12,
+   "seed": 93788632,
+   "rep": 0
+  },
+  {
+   "job": 2,
+   "task_id": 100,
+   "init": 13,
+   "seed": 14134748,
+   "rep": 0
+  },
+  {
+   "job": 3,
+   "task_id": 100,
+   "init": 19,
+   "seed": 7732614,
+   "rep": 0
+  },
+  {
+   "job": 4,
+   "task_id": 100,
+   "init": 22,
+   "seed": 44931249,
+   "rep": 0
+  },
+  {
+   "job": 5,
+   "task_id": 100,
+   "init": 25,
+   "seed": 45532598,
+   "rep": 0
+  },
+  {
+   "job": 6,
+   "task_id": 100,
+   "init": 28,
+   "seed": 25774662,
+   "rep": 0
+  },
+  {
+   "job": 7,
+   "task_id": 100,
+   "init": 29,
+   "seed": 41723126,
+   "rep": 0
+  },
+  {
+   "job": 8,
+   "task_id": 100,
+   "init": 35,
+   "seed": 44582316,
+   "rep": 0
+  },
+  {
+   "job": 9,
+   "task_id": 100,
+   "init": 36,
+   "seed": 31068877,
+   "rep": 0
+  },
+  {
+   "job": 10,
+   "task_id": 100,
+   "init": 40,
+   "seed": 66963481,
+   "rep": 0
+  },
+  {
+   "job": 11,
+   "task_id": 100,
+   "init": 44,
+   "seed": 9269107,
+   "rep": 0
+  },
+  {
+   "job": 12,
+   "task_id": 100,
+   "init": 46,
+   "seed": 40569661,
+   "rep": 0
+  },
+  {
+   "job": 13,
+   "task_id": 100,
+   "init": 47,
+   "seed": 32247757,
+   "rep": 0
+  },
+  {
+   "job": 14,
+   "task_id": 100,
+   "init": 49,
+   "seed": 46541618,
+   "rep": 0
+  },
+  {
+   "job": 15,
+   "task_id": 100,
+   "init": 3,
+   "seed": 24712592,
+   "rep": 1
+  },
+  {
+   "job": 16,
+   "task_id": 100,
+   "init": 12,
+   "seed": 72301376,
+   "rep": 1
+  },
+  {
+   "job": 17,
+   "task_id": 100,
+   "init": 13,
+   "seed": 67241402,
+   "rep": 1
+  },
+  {
+   "job": 18,
+   "task_id": 100,
+   "init": 19,
+   "seed": 88241421,
+   "rep": 1
+  },
+  {
+   "job": 19,
+   "task_id": 100,
+   "init": 22,
+   "seed": 83611143,
+   "rep": 1
+  }
+ ],
+ "note": "NOR-184: first 20 jobs of runs/nor181/plan/plan.json"
+}

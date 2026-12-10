@@ -1,0 +1,252 @@
+[
+ {
+  "init": 3,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.1042,
+   -0.0357,
+   0.4783
+  ],
+  "start_tilt_deg": 0.0,
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": true,
+  "end_pos": [
+   0.0106,
+   0.2735,
+   0.5045
+  ],
+  "end_tilt_deg": 16.2,
+  "steps": 117,
+  "events": [],
+  "wall_s": 3.1
+ },
+ {
+  "init": 12,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.0866,
+   -0.0431,
+   0.4783
+  ],
+  "start_tilt_deg": 0.0,
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": true,
+  "end_pos": [
+   0.0174,
+   0.2565,
+   0.5109
+  ],
+  "end_tilt_deg": 9.1,
+  "steps": 117,
+  "events": [],
+  "wall_s": 1.4
+ },
+ {
+  "init": 13,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.0865,
+   -0.0591,
+   0.4783
+  ],
+  "start_tilt_deg": 0.0,
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": true,
+  "end_pos": [
+   0.0111,
+   0.26,
+   0.5103
+  ],
+  "end_tilt_deg": 9.1,
+  "steps": 119,
+  "events": [],
+  "wall_s": 1.4
+ },
+ {
+  "init": 19,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.0927,
+   -0.0539,
+   0.4783
+  ],
+  "start_tilt_deg": 0.0,
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": true,
+  "end_pos": [
+   0.0058,
+   0.2635,
+   0.5566
+  ],
+  "end_tilt_deg": 0.1,
+  "steps": 119,
+  "events": [],
+  "wall_s": 1.4
+ },
+ {
+  "init": 22,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.0924,
+   -0.0486,
+   0.4783
+  ],
+  "start_tilt_deg": 0.0,
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": true,
+  "end_pos": [
+   0.0143,
+   0.2645,
+   0.5106
+  ],
+  "end_tilt_deg": 9.2,
+  "steps": 118,
+  "events": [],
+  "wall_s": 1.4
+ },
+ {
+  "init": 25,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.0867,
+   -0.0398,
+   0.4783
+  ],
+  "start_tilt_deg": 0.0,
+  "grasp_ok": false,
+  "grasp_error": "grasp failed",
+  "blocked": true,
+  "place_ok": false,
+  "success": false,
+  "end_pos": [
+   -0.0868,
+   -0.0398,
+   0.4783
+  ],
+  "end_tilt_deg": 0.0,
+  "steps": 71,
+  "events": [],
+  "wall_s": 1.3
+ },
+ {
+  "init": 28,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.1029,
+   -0.0399,
+   0.4783
+  ],
+  "start_tilt_deg": 0.0,
+  "grasp_ok": false,
+  "grasp_error": "grasp failed",
+  "blocked": true,
+  "place_ok": false,
+  "success": false,
+  "end_pos": [
+   -0.1029,
+   -0.0399,
+   0.4783
+  ],
+  "end_tilt_deg": 0.0,
+  "steps": 71,
+  "events": [],
+  "wall_s": 1.3
+ },
+ {
+  "init": 29,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.1125,
+   -0.0525,
+   0.4783
+  ],
+  "start_tilt_deg": 0.0,
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": true,
+  "end_pos": [
+   0.0076,
+   0.2627,
+   0.5726
+  ],
+  "end_tilt_deg": 13.5,
+  "steps": 119,
+  "events": [],
+  "wall_s": 1.4
+ },
+ {
+  "init": 35,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.0941,
+   -0.0523,
+   0.4783
+  ],
+  "start_tilt_deg": 0.0,
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": true,
+  "end_pos": [
+   0.018,
+   0.2692,
+   0.5101
+  ],
+  "end_tilt_deg": 9.2,
+  "steps": 118,
+  "events": [],
+  "wall_s": 1.4
+ },
+ {
+  "init": 36,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.1028,
+   -0.0577,
+   0.4783
+  ],
+  "start_tilt_deg": 0.0,
+  "grasp_ok": false,
+  "grasp_error": "grasp failed",
+  "blocked": true,
+  "place_ok": false,
+  "success": false,
+  "end_pos": [
+   -0.1028,
+   -0.0577,
+   0.4783
+  ],
+  "end_tilt_deg": 0.0,
+  "steps": 71,
+  "events": [],
+  "wall_s": 1.3
+ }
+]

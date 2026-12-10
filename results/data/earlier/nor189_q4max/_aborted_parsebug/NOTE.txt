@@ -1,0 +1,2 @@
+Aborted 12:2x 2026-12-10: llm.py greedy-regex JSON parse failed on qwen4-max replies (list-wrapped JSON) -> D_j000 error 'invalid JSON twice'. Fixed llm.parse_json_object; runs restarted (20 jobs each).
+C2/D2: second abort: anomaly replies 'code missing' (multi-object replies). Parser now merges objects.

@@ -1,0 +1,1 @@
+Stopped 2026-12-10 by Jeff (via PM_real). Finished: C jobs 0-2 (index.jsonl), D job 0. raw/C_j003_i19 and raw/D_j001_i12 are killed mid-episode: incomplete, not counted.

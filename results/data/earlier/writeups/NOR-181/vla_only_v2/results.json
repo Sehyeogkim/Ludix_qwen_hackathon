@@ -1,0 +1,43 @@
+[
+ {
+  "init": 3,
+  "success": false,
+  "steps": 520,
+  "touched_bottle": false,
+  "bottle_moved_m": 0.0,
+  "objects_moved": [],
+  "events": [
+   "grasp_miss"
+  ],
+  "wall_s": 11.1
+ },
+ {
+  "init": 12,
+  "success": false,
+  "steps": 520,
+  "touched_bottle": false,
+  "bottle_moved_m": 0.0,
+  "objects_moved": [],
+  "events": [
+   "grasp_miss"
+  ],
+  "wall_s": 9.3
+ },
+ {
+  "init": 13,
+  "success": false,
+  "steps": 520,
+  "touched_bottle": false,
+  "bottle_moved_m": 0.0,
+  "objects_moved": [
+   "ketchup_1",
+   "milk_1"
+  ],
+  "events": [
+   "collision",
+   "grasp_miss",
+   "knock_over"
+  ],
+  "wall_s": 9.3
+ }
+]

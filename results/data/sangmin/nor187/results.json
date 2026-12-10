@@ -1,0 +1,54 @@
+{
+ "task": "put both the alphabet soup and the tomato sauce in the basket",
+ "task_id": 0,
+ "eval_inits": [
+  3,
+  12,
+  13,
+  19,
+  22,
+  25,
+  28,
+  29,
+  35,
+  36,
+  40,
+  44,
+  46,
+  47,
+  49
+ ],
+ "n_per_cond": 50,
+ "orchestrator": "orchestrator_qwen4max",
+ "advisor_D": "agent_luna",
+ "perception": "gdino percall (agent side has no sim GT; GT only for success)",
+ "memory": "lib_1000",
+ "gt_luna_baseline_same_plan": {
+  "C": "22/50",
+  "D": "28/50",
+  "src": "runs/nor180/E1_{C,D}"
+ },
+ "conditions": {
+  "C": {
+   "label": "memory.md",
+   "success": 8,
+   "n": 50,
+   "rate": 0.16,
+   "recovery_attempts": 157,
+   "recovered": 30,
+   "cost_usd": 3.7017,
+   "mean_calls": 6.16,
+   "mean_perception_steps": 8.72,
+   "mean_wall_s": 136.3,
+   "errors": 0,
+   "fail_modes": {
+    "0/2 placed, most events: grasp_miss": 33,
+    "1/2 placed, most events: grasp_miss": 5,
+    "0/2 placed, most events: drop": 4
+   }
+  }
+ },
+ "fisher_p": {
+  "D_vs_C": null
+ }
+}

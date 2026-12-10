@@ -1,0 +1,260 @@
+{
+ "nor186_nothink": {
+  "front|ALL|dy": {
+   "n": 205,
+   "median_cm": 0.8,
+   "max_cm": 52.7
+  },
+  "front|ALL|pos": {
+   "n": 205,
+   "median_cm": 1.4,
+   "max_cm": 52.7
+  },
+  "front|alphabet soup|pos": {
+   "n": 63,
+   "median_cm": 2.0,
+   "max_cm": 50.7
+  },
+  "front|alphabet soup|pos_raw": {
+   "n": 63,
+   "median_cm": 2.4,
+   "max_cm": 49.8
+  },
+  "front|basket|pos": {
+   "n": 72,
+   "median_cm": 0.4,
+   "max_cm": 12.6
+  },
+  "front|basket|pos_raw": {
+   "n": 72,
+   "median_cm": 7.1,
+   "max_cm": 9.9
+  },
+  "front|tomato sauce|pos": {
+   "n": 70,
+   "median_cm": 1.1,
+   "max_cm": 52.7
+  },
+  "front|tomato sauce|pos_raw": {
+   "n": 70,
+   "median_cm": 2.6,
+   "max_cm": 50.9
+  },
+  "wrist|ALL|dy": {
+   "n": 14,
+   "median_cm": 19.3,
+   "max_cm": 45.5
+  },
+  "wrist|ALL|pos": {
+   "n": 14,
+   "median_cm": 20.6,
+   "max_cm": 48.4
+  },
+  "wrist|alphabet soup|pos": {
+   "n": 10,
+   "median_cm": 28.3,
+   "max_cm": 48.4
+  },
+  "wrist|basket|pos": {
+   "n": 3,
+   "median_cm": 8.9,
+   "max_cm": 9.9
+  },
+  "wrist|tomato sauce|pos": {
+   "n": 1,
+   "median_cm": 39.4,
+   "max_cm": 39.4
+  }
+ },
+ "nor186_think1500_partial": {
+  "front|ALL|dy": {
+   "n": 68,
+   "median_cm": 0.8,
+   "max_cm": 52.6
+  },
+  "front|ALL|pos": {
+   "n": 68,
+   "median_cm": 1.6,
+   "max_cm": 52.6
+  },
+  "front|alphabet soup|pos": {
+   "n": 23,
+   "median_cm": 1.7,
+   "max_cm": 41.3
+  },
+  "front|alphabet soup|pos_raw": {
+   "n": 23,
+   "median_cm": 2.4,
+   "max_cm": 41.1
+  },
+  "front|basket|pos": {
+   "n": 22,
+   "median_cm": 0.4,
+   "max_cm": 6.8
+  },
+  "front|basket|pos_raw": {
+   "n": 22,
+   "median_cm": 7.1,
+   "max_cm": 9.3
+  },
+  "front|tomato sauce|pos": {
+   "n": 23,
+   "median_cm": 1.1,
+   "max_cm": 52.6
+  },
+  "front|tomato sauce|pos_raw": {
+   "n": 23,
+   "median_cm": 2.6,
+   "max_cm": 50.8
+  },
+  "wrist|ALL|dy": {
+   "n": 3,
+   "median_cm": 2.0,
+   "max_cm": 8.0
+  },
+  "wrist|ALL|pos": {
+   "n": 3,
+   "median_cm": 2.2,
+   "max_cm": 8.6
+  },
+  "wrist|alphabet soup|pos": {
+   "n": 2,
+   "median_cm": 2.2,
+   "max_cm": 2.2
+  },
+  "wrist|basket|pos": {
+   "n": 1,
+   "median_cm": 8.6,
+   "max_cm": 8.6
+  }
+ },
+ "nor187_flash_partial": {
+  "front|ALL|dy": {
+   "n": 643,
+   "median_cm": 0.8,
+   "max_cm": 64.1
+  },
+  "front|ALL|pos": {
+   "n": 643,
+   "median_cm": 1.3,
+   "max_cm": 64.1
+  },
+  "front|alphabet soup|pos": {
+   "n": 204,
+   "median_cm": 1.8,
+   "max_cm": 55.0
+  },
+  "front|alphabet soup|pos_raw": {
+   "n": 204,
+   "median_cm": 2.5,
+   "max_cm": 54.3
+  },
+  "front|basket|pos": {
+   "n": 215,
+   "median_cm": 0.4,
+   "max_cm": 9.6
+  },
+  "front|basket|pos_raw": {
+   "n": 215,
+   "median_cm": 7.1,
+   "max_cm": 11.6
+  },
+  "front|tomato sauce|pos": {
+   "n": 224,
+   "median_cm": 1.1,
+   "max_cm": 64.1
+  },
+  "front|tomato sauce|pos_raw": {
+   "n": 224,
+   "median_cm": 2.6,
+   "max_cm": 62.4
+  },
+  "wrist|ALL|dy": {
+   "n": 53,
+   "median_cm": 7.4,
+   "max_cm": 43.0
+  },
+  "wrist|ALL|pos": {
+   "n": 53,
+   "median_cm": 8.0,
+   "max_cm": 43.0
+  },
+  "wrist|alphabet soup|pos": {
+   "n": 32,
+   "median_cm": 2.0,
+   "max_cm": 40.0
+  },
+  "wrist|basket|pos": {
+   "n": 15,
+   "median_cm": 8.8,
+   "max_cm": 20.0
+  },
+  "wrist|tomato sauce|pos": {
+   "n": 6,
+   "median_cm": 38.9,
+   "max_cm": 43.0
+  }
+ },
+ "nor188_wristfix": {
+  "front|ALL|dy": {
+   "n": 36,
+   "median_cm": 0.9,
+   "max_cm": 52.5
+  },
+  "front|ALL|pos": {
+   "n": 36,
+   "median_cm": 1.8,
+   "max_cm": 52.5
+  },
+  "front|alphabet soup|pos": {
+   "n": 14,
+   "median_cm": 2.2,
+   "max_cm": 52.1
+  },
+  "front|alphabet soup|pos_raw": {
+   "n": 14,
+   "median_cm": 2.4,
+   "max_cm": 51.3
+  },
+  "front|basket|pos": {
+   "n": 7,
+   "median_cm": 0.4,
+   "max_cm": 5.5
+  },
+  "front|basket|pos_raw": {
+   "n": 7,
+   "median_cm": 7.1,
+   "max_cm": 10.0
+  },
+  "front|tomato sauce|pos": {
+   "n": 15,
+   "median_cm": 1.8,
+   "max_cm": 52.5
+  },
+  "front|tomato sauce|pos_raw": {
+   "n": 15,
+   "median_cm": 2.6,
+   "max_cm": 50.7
+  },
+  "front_kept|ALL|dy": {
+   "n": 10,
+   "median_cm": 9.0,
+   "max_cm": 49.3
+  },
+  "front_kept|ALL|pos": {
+   "n": 10,
+   "median_cm": 9.2,
+   "max_cm": 49.4
+  },
+  "front_kept|alphabet soup|pos": {
+   "n": 2,
+   "median_cm": 48.1,
+   "max_cm": 49.4
+  },
+  "front_kept|basket|pos": {
+   "n": 8,
+   "median_cm": 9.2,
+   "max_cm": 9.2
+  }
+ }
+}

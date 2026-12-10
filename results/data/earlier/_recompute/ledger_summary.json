@@ -1,0 +1,52 @@
+{
+ "ledger": "Qwen_hackathon/prototype/runs/cost_ledger.jsonl",
+ "rows": 12053,
+ "ledger_mtime": "2026-12-10 15:56",
+ "total_usd": 18.3886,
+ "by_model": {
+  "qwen4-max": {
+   "cost_usd": 10.3331,
+   "calls": 894
+  },
+  "gpt-6-luna": {
+   "cost_usd": 5.9628,
+   "calls": 9584
+  },
+  "qwen/qwen3.7-plus(autorag find)": {
+   "cost_usd": 1.5026,
+   "calls": 81
+  },
+  "qwen3.8-flash": {
+   "cost_usd": 0.3257,
+   "calls": 424
+  },
+  "gpt-6-luna(autorag_lib answer)": {
+   "cost_usd": 0.1054,
+   "calls": 582
+  },
+  "qwen3.8-flash(autorag_lib answer)": {
+   "cost_usd": 0.0792,
+   "calls": 420
+  },
+  "qwen/qwen3.7-plus(autorag)": {
+   "cost_usd": 0.0573,
+   "calls": 6
+  },
+  "qwen/qwen3.7-plus": {
+   "cost_usd": 0.0131,
+   "calls": 20
+  },
+  "qwen/qwen3-vl-235b-a22b-instruct": {
+   "cost_usd": 0.0042,
+   "calls": 20
+  },
+  "qwen/qwen3-vl-30b-a3b-instruct": {
+   "cost_usd": 0.0031,
+   "calls": 20
+  },
+  "gpt-6-luna(autorag find)": {
+   "cost_usd": 0.0021,
+   "calls": 2
+  }
+ }
+}

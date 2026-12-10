@@ -1,0 +1,422 @@
+[
+ {
+  "init": 3,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.2042,
+   0.0143,
+   0.5201
+  ],
+  "start_tilt_deg": 0.0,
+  "start_touching": [],
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": false,
+  "end_pos": [
+   -0.0587,
+   0.0827,
+   0.4626
+  ],
+  "end_tilt_deg": 90.0,
+  "bottle_top_z": 0.4981,
+  "basket_top_z": 0.5881,
+  "gripper_width_at_grasp": 0.0432,
+  "steps": 120,
+  "events": [
+   {
+    "type": "collision",
+    "k": 70,
+    "obj": "basket_1"
+   },
+   {
+    "type": "knock_over",
+    "k": 101,
+    "obj": "water_bottle_1"
+   },
+   {
+    "type": "collision",
+    "k": 101,
+    "obj": "water_bottle_1"
+   }
+  ],
+  "wall_s": 3.4
+ },
+ {
+  "init": 12,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.1866,
+   0.0069,
+   0.5201
+  ],
+  "start_tilt_deg": 0.0,
+  "start_touching": [],
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": false,
+  "end_pos": [
+   -0.1794,
+   0.2004,
+   0.4626
+  ],
+  "end_tilt_deg": 90.0,
+  "bottle_top_z": 0.496,
+  "basket_top_z": 0.5881,
+  "gripper_width_at_grasp": 0.0431,
+  "steps": 117,
+  "events": [
+   {
+    "type": "collision",
+    "k": 67,
+    "obj": "basket_1"
+   },
+   {
+    "type": "knock_over",
+    "k": 98,
+    "obj": "water_bottle_1"
+   },
+   {
+    "type": "collision",
+    "k": 98,
+    "obj": "water_bottle_1"
+   }
+  ],
+  "wall_s": 1.8
+ },
+ {
+  "init": 13,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.1865,
+   -0.0091,
+   0.5201
+  ],
+  "start_tilt_deg": 0.0,
+  "start_touching": [],
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": false,
+  "end_pos": [
+   0.054,
+   0.1018,
+   0.4703
+  ],
+  "end_tilt_deg": 84.7,
+  "bottle_top_z": 0.5119,
+  "basket_top_z": 0.5881,
+  "gripper_width_at_grasp": 0.0431,
+  "steps": 120,
+  "events": [
+   {
+    "type": "collision",
+    "k": 62,
+    "obj": "tomato_sauce_1"
+   },
+   {
+    "type": "knock_over",
+    "k": 68,
+    "obj": "tomato_sauce_1"
+   },
+   {
+    "type": "collision",
+    "k": 70,
+    "obj": "basket_1"
+   },
+   {
+    "type": "knock_over",
+    "k": 101,
+    "obj": "water_bottle_1"
+   }
+  ],
+  "wall_s": 1.9
+ },
+ {
+  "init": 19,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.1927,
+   -0.0039,
+   0.5201
+  ],
+  "start_tilt_deg": 0.0,
+  "start_touching": [],
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": false,
+  "end_pos": [
+   -0.0391,
+   0.0718,
+   0.4626
+  ],
+  "end_tilt_deg": 90.0,
+  "bottle_top_z": 0.4919,
+  "basket_top_z": 0.5881,
+  "gripper_width_at_grasp": 0.0431,
+  "steps": 120,
+  "events": [
+   {
+    "type": "collision",
+    "k": 70,
+    "obj": "basket_1"
+   },
+   {
+    "type": "knock_over",
+    "k": 101,
+    "obj": "water_bottle_1"
+   }
+  ],
+  "wall_s": 2.2
+ },
+ {
+  "init": 22,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.1924,
+   0.0014,
+   0.5201
+  ],
+  "start_tilt_deg": 0.0,
+  "start_touching": [],
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": false,
+  "end_pos": [
+   -0.0558,
+   0.0896,
+   0.4626
+  ],
+  "end_tilt_deg": 90.0,
+  "bottle_top_z": 0.4984,
+  "basket_top_z": 0.5881,
+  "gripper_width_at_grasp": 0.0431,
+  "steps": 119,
+  "events": [
+   {
+    "type": "collision",
+    "k": 69,
+    "obj": "basket_1"
+   },
+   {
+    "type": "knock_over",
+    "k": 100,
+    "obj": "water_bottle_1"
+   }
+  ],
+  "wall_s": 2.0
+ },
+ {
+  "init": 25,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.1867,
+   0.0102,
+   0.5201
+  ],
+  "start_tilt_deg": 0.0,
+  "start_touching": [],
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": false,
+  "end_pos": [
+   0.0647,
+   0.1153,
+   0.4626
+  ],
+  "end_tilt_deg": 90.0,
+  "bottle_top_z": 0.4952,
+  "basket_top_z": 0.5881,
+  "gripper_width_at_grasp": 0.0431,
+  "steps": 118,
+  "events": [
+   {
+    "type": "collision",
+    "k": 68,
+    "obj": "basket_1"
+   },
+   {
+    "type": "knock_over",
+    "k": 99,
+    "obj": "water_bottle_1"
+   }
+  ],
+  "wall_s": 1.9
+ },
+ {
+  "init": 28,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.2029,
+   0.0101,
+   0.5201
+  ],
+  "start_tilt_deg": 0.0,
+  "start_touching": [],
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": false,
+  "end_pos": [
+   -0.0314,
+   0.0508,
+   0.4626
+  ],
+  "end_tilt_deg": 90.0,
+  "bottle_top_z": 0.4937,
+  "basket_top_z": 0.5881,
+  "gripper_width_at_grasp": 0.0431,
+  "steps": 120,
+  "events": [
+   {
+    "type": "collision",
+    "k": 71,
+    "obj": "basket_1"
+   },
+   {
+    "type": "knock_over",
+    "k": 101,
+    "obj": "water_bottle_1"
+   },
+   {
+    "type": "collision",
+    "k": 101,
+    "obj": "water_bottle_1"
+   }
+  ],
+  "wall_s": 1.9
+ },
+ {
+  "init": 29,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.2125,
+   -0.0026,
+   0.5201
+  ],
+  "start_tilt_deg": 0.0,
+  "start_touching": [],
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": true,
+  "end_pos": [
+   0.0027,
+   0.2675,
+   0.5616
+  ],
+  "end_tilt_deg": 157.2,
+  "bottle_top_z": 0.6506,
+  "basket_top_z": 0.5881,
+  "gripper_width_at_grasp": 0.0431,
+  "steps": 120,
+  "events": [
+   {
+    "type": "collision",
+    "k": 71,
+    "obj": "basket_1"
+   }
+  ],
+  "wall_s": 1.5
+ },
+ {
+  "init": 35,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.1941,
+   -0.0023,
+   0.5201
+  ],
+  "start_tilt_deg": 0.0,
+  "start_touching": [],
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": false,
+  "end_pos": [
+   -0.0347,
+   0.1028,
+   0.4626
+  ],
+  "end_tilt_deg": 90.0,
+  "bottle_top_z": 0.4938,
+  "basket_top_z": 0.5881,
+  "gripper_width_at_grasp": 0.0432,
+  "steps": 119,
+  "events": [
+   {
+    "type": "collision",
+    "k": 69,
+    "obj": "basket_1"
+   },
+   {
+    "type": "knock_over",
+    "k": 100,
+    "obj": "water_bottle_1"
+   }
+  ],
+  "wall_s": 1.9
+ },
+ {
+  "init": 36,
+  "language": "pick up the water bottle and put it in the basket",
+  "located": "water_bottle_1",
+  "start_pos": [
+   -0.2028,
+   -0.0077,
+   0.5201
+  ],
+  "start_tilt_deg": 0.0,
+  "start_touching": [],
+  "grasp_ok": true,
+  "grasp_error": null,
+  "blocked": false,
+  "place_ok": true,
+  "success": false,
+  "end_pos": [
+   0.0743,
+   0.0859,
+   0.475
+  ],
+  "end_tilt_deg": 81.3,
+  "bottle_top_z": 0.5183,
+  "basket_top_z": 0.5881,
+  "gripper_width_at_grasp": 0.0433,
+  "steps": 120,
+  "events": [
+   {
+    "type": "collision",
+    "k": 71,
+    "obj": "basket_1"
+   },
+   {
+    "type": "knock_over",
+    "k": 101,
+    "obj": "water_bottle_1"
+   }
+  ],
+  "wall_s": 1.9
+ }
+]

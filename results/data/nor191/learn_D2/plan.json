@@ -1,0 +1,285 @@
+{
+ "exp": "N191_learn",
+ "seed": 191,
+ "memory_inits_pool": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  14,
+  15,
+  16,
+  17,
+  18,
+  20,
+  21,
+  23,
+  24,
+  26,
+  27,
+  30,
+  31,
+  32,
+  33,
+  34,
+  37,
+  38,
+  39,
+  41,
+  42,
+  43,
+  45,
+  48
+ ],
+ "note": "learner 2: jobs 20-49 of plan_learn.json",
+ "n": 30,
+ "jobs": [
+  {
+   "task_id": 0,
+   "init": 11,
+   "seed": 89561682,
+   "rep": 0,
+   "job": 20,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 17,
+   "seed": 38141724,
+   "rep": 0,
+   "job": 21,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 37,
+   "seed": 76905915,
+   "rep": 0,
+   "job": 22,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 5,
+   "seed": 85579183,
+   "rep": 0,
+   "job": 23,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 2,
+   "seed": 37751964,
+   "rep": 0,
+   "job": 24,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 9,
+   "seed": 54838649,
+   "rep": 0,
+   "job": 25,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 8,
+   "seed": 15120130,
+   "rep": 0,
+   "job": 26,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 6,
+   "seed": 34414523,
+   "rep": 0,
+   "job": 27,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 42,
+   "seed": 43309143,
+   "rep": 0,
+   "job": 28,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 34,
+   "seed": 56047986,
+   "rep": 0,
+   "job": 29,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 21,
+   "seed": 34510576,
+   "rep": 0,
+   "job": 30,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 7,
+   "seed": 64447116,
+   "rep": 0,
+   "job": 31,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 20,
+   "seed": 28385244,
+   "rep": 0,
+   "job": 32,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 31,
+   "seed": 19873280,
+   "rep": 0,
+   "job": 33,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 0,
+   "seed": 265589,
+   "rep": 0,
+   "job": 34,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 23,
+   "seed": 76476685,
+   "rep": 0,
+   "job": 35,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 6,
+   "seed": 65308922,
+   "rep": 0,
+   "job": 36,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 24,
+   "seed": 13838961,
+   "rep": 0,
+   "job": 37,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 37,
+   "seed": 18224863,
+   "rep": 0,
+   "job": 38,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 34,
+   "seed": 89866368,
+   "rep": 0,
+   "job": 39,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 43,
+   "seed": 46605168,
+   "rep": 0,
+   "job": 40,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 1,
+   "seed": 1823204,
+   "rep": 0,
+   "job": 41,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 8,
+   "seed": 75953311,
+   "rep": 0,
+   "job": 42,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 42,
+   "seed": 42219361,
+   "rep": 0,
+   "job": 43,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 10,
+   "seed": 38081401,
+   "rep": 0,
+   "job": 44,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 14,
+   "seed": 23808616,
+   "rep": 0,
+   "job": 45,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 7,
+   "seed": 12989492,
+   "rep": 0,
+   "job": 46,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 21,
+   "seed": 18970411,
+   "rep": 0,
+   "job": 47,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 39,
+   "seed": 27951129,
+   "rep": 0,
+   "job": 48,
+   "explore": false
+  },
+  {
+   "task_id": 0,
+   "init": 38,
+   "seed": 10397947,
+   "rep": 0,
+   "job": 49,
+   "explore": false
+  }
+ ]
+}

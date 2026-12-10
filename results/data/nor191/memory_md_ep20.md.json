@@ -1,0 +1,35 @@
+{
+ "pool": "runs/nor191/learn_D_pool",
+ "n": 20,
+ "episodes": [
+  "D_j000_i45",
+  "D_j001_i43",
+  "D_j002_i48",
+  "D_j003_i10",
+  "D_j004_i32",
+  "D_j005_i15",
+  "D_j006_i41",
+  "D_j007_i26",
+  "D_j008_i30",
+  "D_j009_i18",
+  "D_j010_i01",
+  "D_j011_i24",
+  "D_j012_i04",
+  "D_j013_i38",
+  "D_j020_i11",
+  "D_j021_i17",
+  "D_j022_i37",
+  "D_j023_i05",
+  "D_j024_i02",
+  "D_j025_i09"
+ ],
+ "n_episodes_built": 20,
+ "cards": {
+  "event": 65,
+  "recovery": 25,
+  "pair": 5,
+  "lesson": 2
+ },
+ "chars": 1407,
+ "builder": "autorag_lib/orch_lib.build_lib -> memory_md"
+}

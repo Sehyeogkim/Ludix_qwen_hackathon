@@ -1,0 +1,7045 @@
+{
+ "master_seed": 20261210,
+ "explore_ratio": 0.3,
+ "n": 1000,
+ "inits": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  14,
+  15,
+  16,
+  17,
+  18,
+  20,
+  21,
+  23,
+  24,
+  26,
+  27,
+  30,
+  31,
+  32,
+  33,
+  34,
+  37,
+  38,
+  39,
+  41,
+  42,
+  43,
+  45,
+  48
+ ],
+ "note": "LIBERO-10 task 0, rollout inits in random order (one shuffled pass per cycle), new seed per job",
+ "jobs": [
+  {
+   "job": 0,
+   "task_id": 0,
+   "init": 9,
+   "seed": 43364899,
+   "explore": true
+  },
+  {
+   "job": 1,
+   "task_id": 0,
+   "init": 34,
+   "seed": 77495208,
+   "explore": false
+  },
+  {
+   "job": 2,
+   "task_id": 0,
+   "init": 15,
+   "seed": 54029463,
+   "explore": false
+  },
+  {
+   "job": 3,
+   "task_id": 0,
+   "init": 32,
+   "seed": 4678466,
+   "explore": false
+  },
+  {
+   "job": 4,
+   "task_id": 0,
+   "init": 42,
+   "seed": 46968371,
+   "explore": false
+  },
+  {
+   "job": 5,
+   "task_id": 0,
+   "init": 23,
+   "seed": 50565979,
+   "explore": true
+  },
+  {
+   "job": 6,
+   "task_id": 0,
+   "init": 43,
+   "seed": 79843909,
+   "explore": false
+  },
+  {
+   "job": 7,
+   "task_id": 0,
+   "init": 11,
+   "seed": 30034852,
+   "explore": false
+  },
+  {
+   "job": 8,
+   "task_id": 0,
+   "init": 0,
+   "seed": 26616211,
+   "explore": false
+  },
+  {
+   "job": 9,
+   "task_id": 0,
+   "init": 38,
+   "seed": 15728199,
+   "explore": true
+  },
+  {
+   "job": 10,
+   "task_id": 0,
+   "init": 7,
+   "seed": 63229733,
+   "explore": true
+  },
+  {
+   "job": 11,
+   "task_id": 0,
+   "init": 48,
+   "seed": 35946309,
+   "explore": false
+  },
+  {
+   "job": 12,
+   "task_id": 0,
+   "init": 20,
+   "seed": 46512471,
+   "explore": false
+  },
+  {
+   "job": 13,
+   "task_id": 0,
+   "init": 8,
+   "seed": 13705136,
+   "explore": true
+  },
+  {
+   "job": 14,
+   "task_id": 0,
+   "init": 33,
+   "seed": 35624567,
+   "explore": true
+  },
+  {
+   "job": 15,
+   "task_id": 0,
+   "init": 2,
+   "seed": 19552517,
+   "explore": true
+  },
+  {
+   "job": 16,
+   "task_id": 0,
+   "init": 1,
+   "seed": 58867274,
+   "explore": false
+  },
+  {
+   "job": 17,
+   "task_id": 0,
+   "init": 31,
+   "seed": 2145713,
+   "explore": false
+  },
+  {
+   "job": 18,
+   "task_id": 0,
+   "init": 17,
+   "seed": 52883192,
+   "explore": true
+  },
+  {
+   "job": 19,
+   "task_id": 0,
+   "init": 6,
+   "seed": 63432802,
+   "explore": false
+  },
+  {
+   "job": 20,
+   "task_id": 0,
+   "init": 26,
+   "seed": 58161893,
+   "explore": false
+  },
+  {
+   "job": 21,
+   "task_id": 0,
+   "init": 39,
+   "seed": 55222342,
+   "explore": false
+  },
+  {
+   "job": 22,
+   "task_id": 0,
+   "init": 30,
+   "seed": 62065873,
+   "explore": true
+  },
+  {
+   "job": 23,
+   "task_id": 0,
+   "init": 21,
+   "seed": 26219614,
+   "explore": false
+  },
+  {
+   "job": 24,
+   "task_id": 0,
+   "init": 14,
+   "seed": 23968166,
+   "explore": false
+  },
+  {
+   "job": 25,
+   "task_id": 0,
+   "init": 4,
+   "seed": 2503126,
+   "explore": false
+  },
+  {
+   "job": 26,
+   "task_id": 0,
+   "init": 37,
+   "seed": 17220114,
+   "explore": true
+  },
+  {
+   "job": 27,
+   "task_id": 0,
+   "init": 10,
+   "seed": 98937853,
+   "explore": true
+  },
+  {
+   "job": 28,
+   "task_id": 0,
+   "init": 16,
+   "seed": 19298522,
+   "explore": true
+  },
+  {
+   "job": 29,
+   "task_id": 0,
+   "init": 5,
+   "seed": 66315091,
+   "explore": false
+  },
+  {
+   "job": 30,
+   "task_id": 0,
+   "init": 27,
+   "seed": 35699271,
+   "explore": false
+  },
+  {
+   "job": 31,
+   "task_id": 0,
+   "init": 18,
+   "seed": 13460716,
+   "explore": false
+  },
+  {
+   "job": 32,
+   "task_id": 0,
+   "init": 45,
+   "seed": 66892331,
+   "explore": false
+  },
+  {
+   "job": 33,
+   "task_id": 0,
+   "init": 41,
+   "seed": 15423020,
+   "explore": false
+  },
+  {
+   "job": 34,
+   "task_id": 0,
+   "init": 24,
+   "seed": 43779576,
+   "explore": false
+  },
+  {
+   "job": 35,
+   "task_id": 0,
+   "init": 38,
+   "seed": 53884593,
+   "explore": false
+  },
+  {
+   "job": 36,
+   "task_id": 0,
+   "init": 15,
+   "seed": 73902980,
+   "explore": true
+  },
+  {
+   "job": 37,
+   "task_id": 0,
+   "init": 42,
+   "seed": 43331394,
+   "explore": false
+  },
+  {
+   "job": 38,
+   "task_id": 0,
+   "init": 16,
+   "seed": 40746039,
+   "explore": false
+  },
+  {
+   "job": 39,
+   "task_id": 0,
+   "init": 2,
+   "seed": 3790611,
+   "explore": true
+  },
+  {
+   "job": 40,
+   "task_id": 0,
+   "init": 1,
+   "seed": 47173194,
+   "explore": true
+  },
+  {
+   "job": 41,
+   "task_id": 0,
+   "init": 32,
+   "seed": 99593887,
+   "explore": false
+  },
+  {
+   "job": 42,
+   "task_id": 0,
+   "init": 34,
+   "seed": 72783807,
+   "explore": false
+  },
+  {
+   "job": 43,
+   "task_id": 0,
+   "init": 14,
+   "seed": 39462041,
+   "explore": false
+  },
+  {
+   "job": 44,
+   "task_id": 0,
+   "init": 30,
+   "seed": 22915982,
+   "explore": false
+  },
+  {
+   "job": 45,
+   "task_id": 0,
+   "init": 20,
+   "seed": 12845293,
+   "explore": false
+  },
+  {
+   "job": 46,
+   "task_id": 0,
+   "init": 37,
+   "seed": 21815432,
+   "explore": true
+  },
+  {
+   "job": 47,
+   "task_id": 0,
+   "init": 24,
+   "seed": 65273328,
+   "explore": false
+  },
+  {
+   "job": 48,
+   "task_id": 0,
+   "init": 10,
+   "seed": 6826940,
+   "explore": false
+  },
+  {
+   "job": 49,
+   "task_id": 0,
+   "init": 9,
+   "seed": 14440470,
+   "explore": false
+  },
+  {
+   "job": 50,
+   "task_id": 0,
+   "init": 23,
+   "seed": 6072491,
+   "explore": false
+  },
+  {
+   "job": 51,
+   "task_id": 0,
+   "init": 43,
+   "seed": 85051698,
+   "explore": false
+  },
+  {
+   "job": 52,
+   "task_id": 0,
+   "init": 18,
+   "seed": 85689590,
+   "explore": false
+  },
+  {
+   "job": 53,
+   "task_id": 0,
+   "init": 39,
+   "seed": 52731716,
+   "explore": true
+  },
+  {
+   "job": 54,
+   "task_id": 0,
+   "init": 27,
+   "seed": 51691145,
+   "explore": false
+  },
+  {
+   "job": 55,
+   "task_id": 0,
+   "init": 33,
+   "seed": 10335797,
+   "explore": false
+  },
+  {
+   "job": 56,
+   "task_id": 0,
+   "init": 8,
+   "seed": 47264155,
+   "explore": true
+  },
+  {
+   "job": 57,
+   "task_id": 0,
+   "init": 0,
+   "seed": 66645761,
+   "explore": false
+  },
+  {
+   "job": 58,
+   "task_id": 0,
+   "init": 17,
+   "seed": 80180956,
+   "explore": true
+  },
+  {
+   "job": 59,
+   "task_id": 0,
+   "init": 31,
+   "seed": 68204510,
+   "explore": false
+  },
+  {
+   "job": 60,
+   "task_id": 0,
+   "init": 5,
+   "seed": 37829420,
+   "explore": false
+  },
+  {
+   "job": 61,
+   "task_id": 0,
+   "init": 21,
+   "seed": 50961052,
+   "explore": false
+  },
+  {
+   "job": 62,
+   "task_id": 0,
+   "init": 11,
+   "seed": 41939397,
+   "explore": false
+  },
+  {
+   "job": 63,
+   "task_id": 0,
+   "init": 7,
+   "seed": 44959752,
+   "explore": false
+  },
+  {
+   "job": 64,
+   "task_id": 0,
+   "init": 45,
+   "seed": 34290410,
+   "explore": false
+  },
+  {
+   "job": 65,
+   "task_id": 0,
+   "init": 26,
+   "seed": 9750602,
+   "explore": false
+  },
+  {
+   "job": 66,
+   "task_id": 0,
+   "init": 6,
+   "seed": 25747103,
+   "explore": false
+  },
+  {
+   "job": 67,
+   "task_id": 0,
+   "init": 48,
+   "seed": 15468305,
+   "explore": false
+  },
+  {
+   "job": 68,
+   "task_id": 0,
+   "init": 41,
+   "seed": 15525545,
+   "explore": false
+  },
+  {
+   "job": 69,
+   "task_id": 0,
+   "init": 4,
+   "seed": 73069718,
+   "explore": false
+  },
+  {
+   "job": 70,
+   "task_id": 0,
+   "init": 24,
+   "seed": 58395083,
+   "explore": false
+  },
+  {
+   "job": 71,
+   "task_id": 0,
+   "init": 11,
+   "seed": 14662536,
+   "explore": true
+  },
+  {
+   "job": 72,
+   "task_id": 0,
+   "init": 27,
+   "seed": 2786137,
+   "explore": false
+  },
+  {
+   "job": 73,
+   "task_id": 0,
+   "init": 32,
+   "seed": 10367956,
+   "explore": false
+  },
+  {
+   "job": 74,
+   "task_id": 0,
+   "init": 6,
+   "seed": 78425293,
+   "explore": false
+  },
+  {
+   "job": 75,
+   "task_id": 0,
+   "init": 39,
+   "seed": 17389580,
+   "explore": true
+  },
+  {
+   "job": 76,
+   "task_id": 0,
+   "init": 7,
+   "seed": 9670593,
+   "explore": false
+  },
+  {
+   "job": 77,
+   "task_id": 0,
+   "init": 9,
+   "seed": 83575758,
+   "explore": false
+  },
+  {
+   "job": 78,
+   "task_id": 0,
+   "init": 8,
+   "seed": 9056213,
+   "explore": false
+  },
+  {
+   "job": 79,
+   "task_id": 0,
+   "init": 31,
+   "seed": 5762009,
+   "explore": false
+  },
+  {
+   "job": 80,
+   "task_id": 0,
+   "init": 14,
+   "seed": 90930657,
+   "explore": false
+  },
+  {
+   "job": 81,
+   "task_id": 0,
+   "init": 48,
+   "seed": 76654955,
+   "explore": false
+  },
+  {
+   "job": 82,
+   "task_id": 0,
+   "init": 37,
+   "seed": 20662336,
+   "explore": false
+  },
+  {
+   "job": 83,
+   "task_id": 0,
+   "init": 1,
+   "seed": 36210233,
+   "explore": true
+  },
+  {
+   "job": 84,
+   "task_id": 0,
+   "init": 41,
+   "seed": 12123414,
+   "explore": false
+  },
+  {
+   "job": 85,
+   "task_id": 0,
+   "init": 4,
+   "seed": 43997539,
+   "explore": false
+  },
+  {
+   "job": 86,
+   "task_id": 0,
+   "init": 10,
+   "seed": 88111086,
+   "explore": false
+  },
+  {
+   "job": 87,
+   "task_id": 0,
+   "init": 20,
+   "seed": 67992035,
+   "explore": false
+  },
+  {
+   "job": 88,
+   "task_id": 0,
+   "init": 43,
+   "seed": 50093577,
+   "explore": false
+  },
+  {
+   "job": 89,
+   "task_id": 0,
+   "init": 18,
+   "seed": 41502559,
+   "explore": false
+  },
+  {
+   "job": 90,
+   "task_id": 0,
+   "init": 2,
+   "seed": 66852209,
+   "explore": false
+  },
+  {
+   "job": 91,
+   "task_id": 0,
+   "init": 16,
+   "seed": 36875152,
+   "explore": true
+  },
+  {
+   "job": 92,
+   "task_id": 0,
+   "init": 42,
+   "seed": 35948145,
+   "explore": false
+  },
+  {
+   "job": 93,
+   "task_id": 0,
+   "init": 45,
+   "seed": 36335417,
+   "explore": false
+  },
+  {
+   "job": 94,
+   "task_id": 0,
+   "init": 38,
+   "seed": 59368013,
+   "explore": false
+  },
+  {
+   "job": 95,
+   "task_id": 0,
+   "init": 23,
+   "seed": 65266973,
+   "explore": false
+  },
+  {
+   "job": 96,
+   "task_id": 0,
+   "init": 15,
+   "seed": 89862936,
+   "explore": true
+  },
+  {
+   "job": 97,
+   "task_id": 0,
+   "init": 30,
+   "seed": 72108944,
+   "explore": false
+  },
+  {
+   "job": 98,
+   "task_id": 0,
+   "init": 34,
+   "seed": 89694062,
+   "explore": false
+  },
+  {
+   "job": 99,
+   "task_id": 0,
+   "init": 0,
+   "seed": 23724268,
+   "explore": false
+  },
+  {
+   "job": 100,
+   "task_id": 0,
+   "init": 17,
+   "seed": 34721739,
+   "explore": true
+  },
+  {
+   "job": 101,
+   "task_id": 0,
+   "init": 21,
+   "seed": 63350363,
+   "explore": false
+  },
+  {
+   "job": 102,
+   "task_id": 0,
+   "init": 5,
+   "seed": 88700640,
+   "explore": false
+  },
+  {
+   "job": 103,
+   "task_id": 0,
+   "init": 33,
+   "seed": 7976606,
+   "explore": false
+  },
+  {
+   "job": 104,
+   "task_id": 0,
+   "init": 26,
+   "seed": 45947483,
+   "explore": true
+  },
+  {
+   "job": 105,
+   "task_id": 0,
+   "init": 27,
+   "seed": 53344767,
+   "explore": true
+  },
+  {
+   "job": 106,
+   "task_id": 0,
+   "init": 39,
+   "seed": 11063307,
+   "explore": false
+  },
+  {
+   "job": 107,
+   "task_id": 0,
+   "init": 32,
+   "seed": 87027509,
+   "explore": true
+  },
+  {
+   "job": 108,
+   "task_id": 0,
+   "init": 2,
+   "seed": 68204114,
+   "explore": true
+  },
+  {
+   "job": 109,
+   "task_id": 0,
+   "init": 9,
+   "seed": 58391259,
+   "explore": false
+  },
+  {
+   "job": 110,
+   "task_id": 0,
+   "init": 4,
+   "seed": 10248079,
+   "explore": true
+  },
+  {
+   "job": 111,
+   "task_id": 0,
+   "init": 7,
+   "seed": 50455960,
+   "explore": false
+  },
+  {
+   "job": 112,
+   "task_id": 0,
+   "init": 15,
+   "seed": 13366159,
+   "explore": false
+  },
+  {
+   "job": 113,
+   "task_id": 0,
+   "init": 33,
+   "seed": 86856553,
+   "explore": true
+  },
+  {
+   "job": 114,
+   "task_id": 0,
+   "init": 21,
+   "seed": 80082172,
+   "explore": true
+  },
+  {
+   "job": 115,
+   "task_id": 0,
+   "init": 41,
+   "seed": 73965932,
+   "explore": true
+  },
+  {
+   "job": 116,
+   "task_id": 0,
+   "init": 16,
+   "seed": 9955905,
+   "explore": false
+  },
+  {
+   "job": 117,
+   "task_id": 0,
+   "init": 1,
+   "seed": 93947631,
+   "explore": false
+  },
+  {
+   "job": 118,
+   "task_id": 0,
+   "init": 18,
+   "seed": 23507363,
+   "explore": true
+  },
+  {
+   "job": 119,
+   "task_id": 0,
+   "init": 43,
+   "seed": 4584579,
+   "explore": false
+  },
+  {
+   "job": 120,
+   "task_id": 0,
+   "init": 23,
+   "seed": 41772433,
+   "explore": false
+  },
+  {
+   "job": 121,
+   "task_id": 0,
+   "init": 38,
+   "seed": 28123006,
+   "explore": false
+  },
+  {
+   "job": 122,
+   "task_id": 0,
+   "init": 48,
+   "seed": 18758734,
+   "explore": false
+  },
+  {
+   "job": 123,
+   "task_id": 0,
+   "init": 26,
+   "seed": 95603291,
+   "explore": false
+  },
+  {
+   "job": 124,
+   "task_id": 0,
+   "init": 14,
+   "seed": 60892118,
+   "explore": false
+  },
+  {
+   "job": 125,
+   "task_id": 0,
+   "init": 0,
+   "seed": 59861672,
+   "explore": true
+  },
+  {
+   "job": 126,
+   "task_id": 0,
+   "init": 34,
+   "seed": 1622034,
+   "explore": false
+  },
+  {
+   "job": 127,
+   "task_id": 0,
+   "init": 30,
+   "seed": 9810711,
+   "explore": false
+  },
+  {
+   "job": 128,
+   "task_id": 0,
+   "init": 31,
+   "seed": 29926047,
+   "explore": true
+  },
+  {
+   "job": 129,
+   "task_id": 0,
+   "init": 6,
+   "seed": 83985204,
+   "explore": false
+  },
+  {
+   "job": 130,
+   "task_id": 0,
+   "init": 45,
+   "seed": 3986547,
+   "explore": false
+  },
+  {
+   "job": 131,
+   "task_id": 0,
+   "init": 17,
+   "seed": 84365201,
+   "explore": false
+  },
+  {
+   "job": 132,
+   "task_id": 0,
+   "init": 37,
+   "seed": 64286720,
+   "explore": false
+  },
+  {
+   "job": 133,
+   "task_id": 0,
+   "init": 24,
+   "seed": 24234428,
+   "explore": true
+  },
+  {
+   "job": 134,
+   "task_id": 0,
+   "init": 42,
+   "seed": 71952296,
+   "explore": true
+  },
+  {
+   "job": 135,
+   "task_id": 0,
+   "init": 11,
+   "seed": 38088754,
+   "explore": true
+  },
+  {
+   "job": 136,
+   "task_id": 0,
+   "init": 8,
+   "seed": 46057955,
+   "explore": true
+  },
+  {
+   "job": 137,
+   "task_id": 0,
+   "init": 20,
+   "seed": 36030111,
+   "explore": false
+  },
+  {
+   "job": 138,
+   "task_id": 0,
+   "init": 10,
+   "seed": 67326187,
+   "explore": true
+  },
+  {
+   "job": 139,
+   "task_id": 0,
+   "init": 5,
+   "seed": 95095259,
+   "explore": true
+  },
+  {
+   "job": 140,
+   "task_id": 0,
+   "init": 34,
+   "seed": 1965071,
+   "explore": false
+  },
+  {
+   "job": 141,
+   "task_id": 0,
+   "init": 27,
+   "seed": 96920947,
+   "explore": false
+  },
+  {
+   "job": 142,
+   "task_id": 0,
+   "init": 9,
+   "seed": 97904056,
+   "explore": false
+  },
+  {
+   "job": 143,
+   "task_id": 0,
+   "init": 18,
+   "seed": 26003239,
+   "explore": false
+  },
+  {
+   "job": 144,
+   "task_id": 0,
+   "init": 14,
+   "seed": 24107378,
+   "explore": false
+  },
+  {
+   "job": 145,
+   "task_id": 0,
+   "init": 26,
+   "seed": 25571136,
+   "explore": true
+  },
+  {
+   "job": 146,
+   "task_id": 0,
+   "init": 23,
+   "seed": 9965266,
+   "explore": true
+  },
+  {
+   "job": 147,
+   "task_id": 0,
+   "init": 43,
+   "seed": 7345352,
+   "explore": true
+  },
+  {
+   "job": 148,
+   "task_id": 0,
+   "init": 2,
+   "seed": 4318481,
+   "explore": false
+  },
+  {
+   "job": 149,
+   "task_id": 0,
+   "init": 37,
+   "seed": 92240881,
+   "explore": false
+  },
+  {
+   "job": 150,
+   "task_id": 0,
+   "init": 21,
+   "seed": 63673217,
+   "explore": false
+  },
+  {
+   "job": 151,
+   "task_id": 0,
+   "init": 24,
+   "seed": 82833781,
+   "explore": false
+  },
+  {
+   "job": 152,
+   "task_id": 0,
+   "init": 8,
+   "seed": 24898027,
+   "explore": false
+  },
+  {
+   "job": 153,
+   "task_id": 0,
+   "init": 6,
+   "seed": 68569242,
+   "explore": true
+  },
+  {
+   "job": 154,
+   "task_id": 0,
+   "init": 20,
+   "seed": 12595240,
+   "explore": true
+  },
+  {
+   "job": 155,
+   "task_id": 0,
+   "init": 11,
+   "seed": 28006764,
+   "explore": false
+  },
+  {
+   "job": 156,
+   "task_id": 0,
+   "init": 38,
+   "seed": 44656823,
+   "explore": false
+  },
+  {
+   "job": 157,
+   "task_id": 0,
+   "init": 5,
+   "seed": 73562512,
+   "explore": true
+  },
+  {
+   "job": 158,
+   "task_id": 0,
+   "init": 17,
+   "seed": 50777776,
+   "explore": false
+  },
+  {
+   "job": 159,
+   "task_id": 0,
+   "init": 32,
+   "seed": 43464705,
+   "explore": false
+  },
+  {
+   "job": 160,
+   "task_id": 0,
+   "init": 4,
+   "seed": 85635121,
+   "explore": false
+  },
+  {
+   "job": 161,
+   "task_id": 0,
+   "init": 0,
+   "seed": 32744487,
+   "explore": true
+  },
+  {
+   "job": 162,
+   "task_id": 0,
+   "init": 31,
+   "seed": 35369797,
+   "explore": false
+  },
+  {
+   "job": 163,
+   "task_id": 0,
+   "init": 41,
+   "seed": 59835955,
+   "explore": true
+  },
+  {
+   "job": 164,
+   "task_id": 0,
+   "init": 45,
+   "seed": 73801254,
+   "explore": true
+  },
+  {
+   "job": 165,
+   "task_id": 0,
+   "init": 30,
+   "seed": 23408242,
+   "explore": false
+  },
+  {
+   "job": 166,
+   "task_id": 0,
+   "init": 42,
+   "seed": 64247258,
+   "explore": true
+  },
+  {
+   "job": 167,
+   "task_id": 0,
+   "init": 48,
+   "seed": 29652303,
+   "explore": false
+  },
+  {
+   "job": 168,
+   "task_id": 0,
+   "init": 1,
+   "seed": 91302614,
+   "explore": false
+  },
+  {
+   "job": 169,
+   "task_id": 0,
+   "init": 33,
+   "seed": 4309851,
+   "explore": true
+  },
+  {
+   "job": 170,
+   "task_id": 0,
+   "init": 10,
+   "seed": 49689439,
+   "explore": true
+  },
+  {
+   "job": 171,
+   "task_id": 0,
+   "init": 39,
+   "seed": 2883988,
+   "explore": false
+  },
+  {
+   "job": 172,
+   "task_id": 0,
+   "init": 15,
+   "seed": 89637602,
+   "explore": true
+  },
+  {
+   "job": 173,
+   "task_id": 0,
+   "init": 7,
+   "seed": 13286895,
+   "explore": false
+  },
+  {
+   "job": 174,
+   "task_id": 0,
+   "init": 16,
+   "seed": 21404159,
+   "explore": false
+  },
+  {
+   "job": 175,
+   "task_id": 0,
+   "init": 32,
+   "seed": 86922186,
+   "explore": false
+  },
+  {
+   "job": 176,
+   "task_id": 0,
+   "init": 42,
+   "seed": 76502764,
+   "explore": true
+  },
+  {
+   "job": 177,
+   "task_id": 0,
+   "init": 7,
+   "seed": 80342304,
+   "explore": true
+  },
+  {
+   "job": 178,
+   "task_id": 0,
+   "init": 30,
+   "seed": 97799747,
+   "explore": true
+  },
+  {
+   "job": 179,
+   "task_id": 0,
+   "init": 38,
+   "seed": 31245144,
+   "explore": false
+  },
+  {
+   "job": 180,
+   "task_id": 0,
+   "init": 41,
+   "seed": 35171208,
+   "explore": false
+  },
+  {
+   "job": 181,
+   "task_id": 0,
+   "init": 24,
+   "seed": 91224295,
+   "explore": false
+  },
+  {
+   "job": 182,
+   "task_id": 0,
+   "init": 27,
+   "seed": 22331510,
+   "explore": true
+  },
+  {
+   "job": 183,
+   "task_id": 0,
+   "init": 43,
+   "seed": 6691470,
+   "explore": true
+  },
+  {
+   "job": 184,
+   "task_id": 0,
+   "init": 6,
+   "seed": 79889872,
+   "explore": false
+  },
+  {
+   "job": 185,
+   "task_id": 0,
+   "init": 39,
+   "seed": 81170763,
+   "explore": false
+  },
+  {
+   "job": 186,
+   "task_id": 0,
+   "init": 18,
+   "seed": 41343852,
+   "explore": false
+  },
+  {
+   "job": 187,
+   "task_id": 0,
+   "init": 34,
+   "seed": 76754345,
+   "explore": false
+  },
+  {
+   "job": 188,
+   "task_id": 0,
+   "init": 11,
+   "seed": 33676631,
+   "explore": false
+  },
+  {
+   "job": 189,
+   "task_id": 0,
+   "init": 15,
+   "seed": 55654031,
+   "explore": false
+  },
+  {
+   "job": 190,
+   "task_id": 0,
+   "init": 21,
+   "seed": 56469314,
+   "explore": false
+  },
+  {
+   "job": 191,
+   "task_id": 0,
+   "init": 8,
+   "seed": 19915096,
+   "explore": false
+  },
+  {
+   "job": 192,
+   "task_id": 0,
+   "init": 14,
+   "seed": 34832635,
+   "explore": true
+  },
+  {
+   "job": 193,
+   "task_id": 0,
+   "init": 48,
+   "seed": 16402943,
+   "explore": false
+  },
+  {
+   "job": 194,
+   "task_id": 0,
+   "init": 23,
+   "seed": 45125425,
+   "explore": true
+  },
+  {
+   "job": 195,
+   "task_id": 0,
+   "init": 4,
+   "seed": 12171977,
+   "explore": true
+  },
+  {
+   "job": 196,
+   "task_id": 0,
+   "init": 26,
+   "seed": 67929350,
+   "explore": true
+  },
+  {
+   "job": 197,
+   "task_id": 0,
+   "init": 31,
+   "seed": 57782174,
+   "explore": false
+  },
+  {
+   "job": 198,
+   "task_id": 0,
+   "init": 20,
+   "seed": 77263869,
+   "explore": false
+  },
+  {
+   "job": 199,
+   "task_id": 0,
+   "init": 1,
+   "seed": 20631252,
+   "explore": false
+  },
+  {
+   "job": 200,
+   "task_id": 0,
+   "init": 5,
+   "seed": 59938381,
+   "explore": true
+  },
+  {
+   "job": 201,
+   "task_id": 0,
+   "init": 45,
+   "seed": 49979708,
+   "explore": false
+  },
+  {
+   "job": 202,
+   "task_id": 0,
+   "init": 17,
+   "seed": 80904422,
+   "explore": false
+  },
+  {
+   "job": 203,
+   "task_id": 0,
+   "init": 33,
+   "seed": 44184152,
+   "explore": true
+  },
+  {
+   "job": 204,
+   "task_id": 0,
+   "init": 10,
+   "seed": 36446879,
+   "explore": false
+  },
+  {
+   "job": 205,
+   "task_id": 0,
+   "init": 16,
+   "seed": 24693587,
+   "explore": true
+  },
+  {
+   "job": 206,
+   "task_id": 0,
+   "init": 37,
+   "seed": 16143420,
+   "explore": false
+  },
+  {
+   "job": 207,
+   "task_id": 0,
+   "init": 2,
+   "seed": 21401724,
+   "explore": false
+  },
+  {
+   "job": 208,
+   "task_id": 0,
+   "init": 0,
+   "seed": 81900863,
+   "explore": false
+  },
+  {
+   "job": 209,
+   "task_id": 0,
+   "init": 9,
+   "seed": 56758845,
+   "explore": false
+  },
+  {
+   "job": 210,
+   "task_id": 0,
+   "init": 6,
+   "seed": 32210239,
+   "explore": false
+  },
+  {
+   "job": 211,
+   "task_id": 0,
+   "init": 32,
+   "seed": 62052067,
+   "explore": false
+  },
+  {
+   "job": 212,
+   "task_id": 0,
+   "init": 38,
+   "seed": 211577,
+   "explore": false
+  },
+  {
+   "job": 213,
+   "task_id": 0,
+   "init": 5,
+   "seed": 9135116,
+   "explore": false
+  },
+  {
+   "job": 214,
+   "task_id": 0,
+   "init": 21,
+   "seed": 90476772,
+   "explore": false
+  },
+  {
+   "job": 215,
+   "task_id": 0,
+   "init": 20,
+   "seed": 60121027,
+   "explore": false
+  },
+  {
+   "job": 216,
+   "task_id": 0,
+   "init": 26,
+   "seed": 22509963,
+   "explore": false
+  },
+  {
+   "job": 217,
+   "task_id": 0,
+   "init": 24,
+   "seed": 17293609,
+   "explore": false
+  },
+  {
+   "job": 218,
+   "task_id": 0,
+   "init": 39,
+   "seed": 67642956,
+   "explore": false
+  },
+  {
+   "job": 219,
+   "task_id": 0,
+   "init": 9,
+   "seed": 58407845,
+   "explore": true
+  },
+  {
+   "job": 220,
+   "task_id": 0,
+   "init": 18,
+   "seed": 6542784,
+   "explore": true
+  },
+  {
+   "job": 221,
+   "task_id": 0,
+   "init": 8,
+   "seed": 12328738,
+   "explore": true
+  },
+  {
+   "job": 222,
+   "task_id": 0,
+   "init": 0,
+   "seed": 48967478,
+   "explore": false
+  },
+  {
+   "job": 223,
+   "task_id": 0,
+   "init": 16,
+   "seed": 59332481,
+   "explore": false
+  },
+  {
+   "job": 224,
+   "task_id": 0,
+   "init": 15,
+   "seed": 46604711,
+   "explore": false
+  },
+  {
+   "job": 225,
+   "task_id": 0,
+   "init": 10,
+   "seed": 5362441,
+   "explore": false
+  },
+  {
+   "job": 226,
+   "task_id": 0,
+   "init": 37,
+   "seed": 95108941,
+   "explore": false
+  },
+  {
+   "job": 227,
+   "task_id": 0,
+   "init": 2,
+   "seed": 3135099,
+   "explore": false
+  },
+  {
+   "job": 228,
+   "task_id": 0,
+   "init": 30,
+   "seed": 34457406,
+   "explore": false
+  },
+  {
+   "job": 229,
+   "task_id": 0,
+   "init": 4,
+   "seed": 69788858,
+   "explore": false
+  },
+  {
+   "job": 230,
+   "task_id": 0,
+   "init": 1,
+   "seed": 41354029,
+   "explore": false
+  },
+  {
+   "job": 231,
+   "task_id": 0,
+   "init": 31,
+   "seed": 36027842,
+   "explore": true
+  },
+  {
+   "job": 232,
+   "task_id": 0,
+   "init": 33,
+   "seed": 56261459,
+   "explore": false
+  },
+  {
+   "job": 233,
+   "task_id": 0,
+   "init": 7,
+   "seed": 35084944,
+   "explore": true
+  },
+  {
+   "job": 234,
+   "task_id": 0,
+   "init": 17,
+   "seed": 94669529,
+   "explore": false
+  },
+  {
+   "job": 235,
+   "task_id": 0,
+   "init": 23,
+   "seed": 16371613,
+   "explore": false
+  },
+  {
+   "job": 236,
+   "task_id": 0,
+   "init": 14,
+   "seed": 56005948,
+   "explore": true
+  },
+  {
+   "job": 237,
+   "task_id": 0,
+   "init": 11,
+   "seed": 76637877,
+   "explore": true
+  },
+  {
+   "job": 238,
+   "task_id": 0,
+   "init": 41,
+   "seed": 4953094,
+   "explore": false
+  },
+  {
+   "job": 239,
+   "task_id": 0,
+   "init": 43,
+   "seed": 37461035,
+   "explore": true
+  },
+  {
+   "job": 240,
+   "task_id": 0,
+   "init": 34,
+   "seed": 17517375,
+   "explore": false
+  },
+  {
+   "job": 241,
+   "task_id": 0,
+   "init": 42,
+   "seed": 74264885,
+   "explore": true
+  },
+  {
+   "job": 242,
+   "task_id": 0,
+   "init": 45,
+   "seed": 39014702,
+   "explore": false
+  },
+  {
+   "job": 243,
+   "task_id": 0,
+   "init": 48,
+   "seed": 57801861,
+   "explore": true
+  },
+  {
+   "job": 244,
+   "task_id": 0,
+   "init": 27,
+   "seed": 76713377,
+   "explore": true
+  },
+  {
+   "job": 245,
+   "task_id": 0,
+   "init": 8,
+   "seed": 44354781,
+   "explore": false
+  },
+  {
+   "job": 246,
+   "task_id": 0,
+   "init": 18,
+   "seed": 34337108,
+   "explore": false
+  },
+  {
+   "job": 247,
+   "task_id": 0,
+   "init": 45,
+   "seed": 1336827,
+   "explore": false
+  },
+  {
+   "job": 248,
+   "task_id": 0,
+   "init": 9,
+   "seed": 24340774,
+   "explore": false
+  },
+  {
+   "job": 249,
+   "task_id": 0,
+   "init": 1,
+   "seed": 39627792,
+   "explore": true
+  },
+  {
+   "job": 250,
+   "task_id": 0,
+   "init": 15,
+   "seed": 57779075,
+   "explore": false
+  },
+  {
+   "job": 251,
+   "task_id": 0,
+   "init": 4,
+   "seed": 56854290,
+   "explore": true
+  },
+  {
+   "job": 252,
+   "task_id": 0,
+   "init": 32,
+   "seed": 34451522,
+   "explore": true
+  },
+  {
+   "job": 253,
+   "task_id": 0,
+   "init": 33,
+   "seed": 31790589,
+   "explore": false
+  },
+  {
+   "job": 254,
+   "task_id": 0,
+   "init": 48,
+   "seed": 61783292,
+   "explore": false
+  },
+  {
+   "job": 255,
+   "task_id": 0,
+   "init": 17,
+   "seed": 15067100,
+   "explore": false
+  },
+  {
+   "job": 256,
+   "task_id": 0,
+   "init": 30,
+   "seed": 22120030,
+   "explore": true
+  },
+  {
+   "job": 257,
+   "task_id": 0,
+   "init": 42,
+   "seed": 99771644,
+   "explore": false
+  },
+  {
+   "job": 258,
+   "task_id": 0,
+   "init": 31,
+   "seed": 28309334,
+   "explore": false
+  },
+  {
+   "job": 259,
+   "task_id": 0,
+   "init": 43,
+   "seed": 66066186,
+   "explore": true
+  },
+  {
+   "job": 260,
+   "task_id": 0,
+   "init": 27,
+   "seed": 82192103,
+   "explore": true
+  },
+  {
+   "job": 261,
+   "task_id": 0,
+   "init": 41,
+   "seed": 80649408,
+   "explore": false
+  },
+  {
+   "job": 262,
+   "task_id": 0,
+   "init": 23,
+   "seed": 99701780,
+   "explore": true
+  },
+  {
+   "job": 263,
+   "task_id": 0,
+   "init": 11,
+   "seed": 20097670,
+   "explore": false
+  },
+  {
+   "job": 264,
+   "task_id": 0,
+   "init": 37,
+   "seed": 2215548,
+   "explore": true
+  },
+  {
+   "job": 265,
+   "task_id": 0,
+   "init": 10,
+   "seed": 58202508,
+   "explore": false
+  },
+  {
+   "job": 266,
+   "task_id": 0,
+   "init": 14,
+   "seed": 40282370,
+   "explore": false
+  },
+  {
+   "job": 267,
+   "task_id": 0,
+   "init": 38,
+   "seed": 15371444,
+   "explore": true
+  },
+  {
+   "job": 268,
+   "task_id": 0,
+   "init": 34,
+   "seed": 46554986,
+   "explore": false
+  },
+  {
+   "job": 269,
+   "task_id": 0,
+   "init": 0,
+   "seed": 44389344,
+   "explore": false
+  },
+  {
+   "job": 270,
+   "task_id": 0,
+   "init": 21,
+   "seed": 83824753,
+   "explore": false
+  },
+  {
+   "job": 271,
+   "task_id": 0,
+   "init": 5,
+   "seed": 52384360,
+   "explore": false
+  },
+  {
+   "job": 272,
+   "task_id": 0,
+   "init": 2,
+   "seed": 16156136,
+   "explore": false
+  },
+  {
+   "job": 273,
+   "task_id": 0,
+   "init": 7,
+   "seed": 62785678,
+   "explore": true
+  },
+  {
+   "job": 274,
+   "task_id": 0,
+   "init": 20,
+   "seed": 46687723,
+   "explore": true
+  },
+  {
+   "job": 275,
+   "task_id": 0,
+   "init": 6,
+   "seed": 71991634,
+   "explore": false
+  },
+  {
+   "job": 276,
+   "task_id": 0,
+   "init": 39,
+   "seed": 9106052,
+   "explore": false
+  },
+  {
+   "job": 277,
+   "task_id": 0,
+   "init": 16,
+   "seed": 47399569,
+   "explore": false
+  },
+  {
+   "job": 278,
+   "task_id": 0,
+   "init": 26,
+   "seed": 44043990,
+   "explore": true
+  },
+  {
+   "job": 279,
+   "task_id": 0,
+   "init": 24,
+   "seed": 77696014,
+   "explore": false
+  },
+  {
+   "job": 280,
+   "task_id": 0,
+   "init": 23,
+   "seed": 57008847,
+   "explore": false
+  },
+  {
+   "job": 281,
+   "task_id": 0,
+   "init": 6,
+   "seed": 36071768,
+   "explore": false
+  },
+  {
+   "job": 282,
+   "task_id": 0,
+   "init": 26,
+   "seed": 8023892,
+   "explore": false
+  },
+  {
+   "job": 283,
+   "task_id": 0,
+   "init": 31,
+   "seed": 85045146,
+   "explore": false
+  },
+  {
+   "job": 284,
+   "task_id": 0,
+   "init": 42,
+   "seed": 70768667,
+   "explore": false
+  },
+  {
+   "job": 285,
+   "task_id": 0,
+   "init": 30,
+   "seed": 75459898,
+   "explore": false
+  },
+  {
+   "job": 286,
+   "task_id": 0,
+   "init": 0,
+   "seed": 51472787,
+   "explore": true
+  },
+  {
+   "job": 287,
+   "task_id": 0,
+   "init": 17,
+   "seed": 25563970,
+   "explore": false
+  },
+  {
+   "job": 288,
+   "task_id": 0,
+   "init": 32,
+   "seed": 10955250,
+   "explore": false
+  },
+  {
+   "job": 289,
+   "task_id": 0,
+   "init": 39,
+   "seed": 83294681,
+   "explore": false
+  },
+  {
+   "job": 290,
+   "task_id": 0,
+   "init": 11,
+   "seed": 89471177,
+   "explore": false
+  },
+  {
+   "job": 291,
+   "task_id": 0,
+   "init": 27,
+   "seed": 35777731,
+   "explore": false
+  },
+  {
+   "job": 292,
+   "task_id": 0,
+   "init": 21,
+   "seed": 47443424,
+   "explore": false
+  },
+  {
+   "job": 293,
+   "task_id": 0,
+   "init": 8,
+   "seed": 30631488,
+   "explore": false
+  },
+  {
+   "job": 294,
+   "task_id": 0,
+   "init": 15,
+   "seed": 4142776,
+   "explore": true
+  },
+  {
+   "job": 295,
+   "task_id": 0,
+   "init": 7,
+   "seed": 25283850,
+   "explore": true
+  },
+  {
+   "job": 296,
+   "task_id": 0,
+   "init": 1,
+   "seed": 4954367,
+   "explore": false
+  },
+  {
+   "job": 297,
+   "task_id": 0,
+   "init": 2,
+   "seed": 88517168,
+   "explore": false
+  },
+  {
+   "job": 298,
+   "task_id": 0,
+   "init": 48,
+   "seed": 10520663,
+   "explore": false
+  },
+  {
+   "job": 299,
+   "task_id": 0,
+   "init": 5,
+   "seed": 69399063,
+   "explore": true
+  },
+  {
+   "job": 300,
+   "task_id": 0,
+   "init": 10,
+   "seed": 10308599,
+   "explore": false
+  },
+  {
+   "job": 301,
+   "task_id": 0,
+   "init": 34,
+   "seed": 92149872,
+   "explore": false
+  },
+  {
+   "job": 302,
+   "task_id": 0,
+   "init": 33,
+   "seed": 72347763,
+   "explore": false
+  },
+  {
+   "job": 303,
+   "task_id": 0,
+   "init": 37,
+   "seed": 70842553,
+   "explore": false
+  },
+  {
+   "job": 304,
+   "task_id": 0,
+   "init": 9,
+   "seed": 90533963,
+   "explore": true
+  },
+  {
+   "job": 305,
+   "task_id": 0,
+   "init": 45,
+   "seed": 98639077,
+   "explore": false
+  },
+  {
+   "job": 306,
+   "task_id": 0,
+   "init": 18,
+   "seed": 46087597,
+   "explore": false
+  },
+  {
+   "job": 307,
+   "task_id": 0,
+   "init": 41,
+   "seed": 97557238,
+   "explore": false
+  },
+  {
+   "job": 308,
+   "task_id": 0,
+   "init": 14,
+   "seed": 21598964,
+   "explore": false
+  },
+  {
+   "job": 309,
+   "task_id": 0,
+   "init": 4,
+   "seed": 16127532,
+   "explore": false
+  },
+  {
+   "job": 310,
+   "task_id": 0,
+   "init": 20,
+   "seed": 9661493,
+   "explore": false
+  },
+  {
+   "job": 311,
+   "task_id": 0,
+   "init": 43,
+   "seed": 47040964,
+   "explore": false
+  },
+  {
+   "job": 312,
+   "task_id": 0,
+   "init": 16,
+   "seed": 18959339,
+   "explore": true
+  },
+  {
+   "job": 313,
+   "task_id": 0,
+   "init": 38,
+   "seed": 93676276,
+   "explore": false
+  },
+  {
+   "job": 314,
+   "task_id": 0,
+   "init": 24,
+   "seed": 73573156,
+   "explore": true
+  },
+  {
+   "job": 315,
+   "task_id": 0,
+   "init": 42,
+   "seed": 783908,
+   "explore": false
+  },
+  {
+   "job": 316,
+   "task_id": 0,
+   "init": 1,
+   "seed": 7729119,
+   "explore": false
+  },
+  {
+   "job": 317,
+   "task_id": 0,
+   "init": 10,
+   "seed": 59448818,
+   "explore": false
+  },
+  {
+   "job": 318,
+   "task_id": 0,
+   "init": 16,
+   "seed": 88000635,
+   "explore": false
+  },
+  {
+   "job": 319,
+   "task_id": 0,
+   "init": 9,
+   "seed": 30046685,
+   "explore": false
+  },
+  {
+   "job": 320,
+   "task_id": 0,
+   "init": 34,
+   "seed": 12443243,
+   "explore": false
+  },
+  {
+   "job": 321,
+   "task_id": 0,
+   "init": 45,
+   "seed": 72743603,
+   "explore": false
+  },
+  {
+   "job": 322,
+   "task_id": 0,
+   "init": 32,
+   "seed": 90189123,
+   "explore": false
+  },
+  {
+   "job": 323,
+   "task_id": 0,
+   "init": 31,
+   "seed": 66902864,
+   "explore": false
+  },
+  {
+   "job": 324,
+   "task_id": 0,
+   "init": 2,
+   "seed": 14848696,
+   "explore": false
+  },
+  {
+   "job": 325,
+   "task_id": 0,
+   "init": 21,
+   "seed": 81052611,
+   "explore": false
+  },
+  {
+   "job": 326,
+   "task_id": 0,
+   "init": 20,
+   "seed": 34942033,
+   "explore": false
+  },
+  {
+   "job": 327,
+   "task_id": 0,
+   "init": 41,
+   "seed": 82146019,
+   "explore": false
+  },
+  {
+   "job": 328,
+   "task_id": 0,
+   "init": 27,
+   "seed": 14793354,
+   "explore": true
+  },
+  {
+   "job": 329,
+   "task_id": 0,
+   "init": 30,
+   "seed": 51617912,
+   "explore": false
+  },
+  {
+   "job": 330,
+   "task_id": 0,
+   "init": 4,
+   "seed": 71957093,
+   "explore": false
+  },
+  {
+   "job": 331,
+   "task_id": 0,
+   "init": 14,
+   "seed": 63268613,
+   "explore": false
+  },
+  {
+   "job": 332,
+   "task_id": 0,
+   "init": 48,
+   "seed": 63294156,
+   "explore": false
+  },
+  {
+   "job": 333,
+   "task_id": 0,
+   "init": 0,
+   "seed": 53703453,
+   "explore": false
+  },
+  {
+   "job": 334,
+   "task_id": 0,
+   "init": 24,
+   "seed": 31955287,
+   "explore": false
+  },
+  {
+   "job": 335,
+   "task_id": 0,
+   "init": 5,
+   "seed": 36611954,
+   "explore": false
+  },
+  {
+   "job": 336,
+   "task_id": 0,
+   "init": 11,
+   "seed": 23228272,
+   "explore": false
+  },
+  {
+   "job": 337,
+   "task_id": 0,
+   "init": 18,
+   "seed": 65087282,
+   "explore": true
+  },
+  {
+   "job": 338,
+   "task_id": 0,
+   "init": 17,
+   "seed": 91682672,
+   "explore": false
+  },
+  {
+   "job": 339,
+   "task_id": 0,
+   "init": 37,
+   "seed": 51271739,
+   "explore": false
+  },
+  {
+   "job": 340,
+   "task_id": 0,
+   "init": 15,
+   "seed": 86693935,
+   "explore": false
+  },
+  {
+   "job": 341,
+   "task_id": 0,
+   "init": 39,
+   "seed": 76507894,
+   "explore": false
+  },
+  {
+   "job": 342,
+   "task_id": 0,
+   "init": 43,
+   "seed": 20781335,
+   "explore": true
+  },
+  {
+   "job": 343,
+   "task_id": 0,
+   "init": 26,
+   "seed": 61444850,
+   "explore": false
+  },
+  {
+   "job": 344,
+   "task_id": 0,
+   "init": 38,
+   "seed": 24858629,
+   "explore": true
+  },
+  {
+   "job": 345,
+   "task_id": 0,
+   "init": 33,
+   "seed": 98086047,
+   "explore": false
+  },
+  {
+   "job": 346,
+   "task_id": 0,
+   "init": 7,
+   "seed": 93482268,
+   "explore": false
+  },
+  {
+   "job": 347,
+   "task_id": 0,
+   "init": 8,
+   "seed": 57867979,
+   "explore": true
+  },
+  {
+   "job": 348,
+   "task_id": 0,
+   "init": 23,
+   "seed": 39759108,
+   "explore": false
+  },
+  {
+   "job": 349,
+   "task_id": 0,
+   "init": 6,
+   "seed": 26105315,
+   "explore": true
+  },
+  {
+   "job": 350,
+   "task_id": 0,
+   "init": 43,
+   "seed": 39458081,
+   "explore": false
+  },
+  {
+   "job": 351,
+   "task_id": 0,
+   "init": 7,
+   "seed": 15351453,
+   "explore": false
+  },
+  {
+   "job": 352,
+   "task_id": 0,
+   "init": 42,
+   "seed": 18921274,
+   "explore": false
+  },
+  {
+   "job": 353,
+   "task_id": 0,
+   "init": 30,
+   "seed": 55547145,
+   "explore": true
+  },
+  {
+   "job": 354,
+   "task_id": 0,
+   "init": 9,
+   "seed": 78401129,
+   "explore": false
+  },
+  {
+   "job": 355,
+   "task_id": 0,
+   "init": 10,
+   "seed": 14299206,
+   "explore": false
+  },
+  {
+   "job": 356,
+   "task_id": 0,
+   "init": 18,
+   "seed": 5406956,
+   "explore": false
+  },
+  {
+   "job": 357,
+   "task_id": 0,
+   "init": 34,
+   "seed": 4616522,
+   "explore": false
+  },
+  {
+   "job": 358,
+   "task_id": 0,
+   "init": 11,
+   "seed": 98158981,
+   "explore": false
+  },
+  {
+   "job": 359,
+   "task_id": 0,
+   "init": 20,
+   "seed": 68559833,
+   "explore": false
+  },
+  {
+   "job": 360,
+   "task_id": 0,
+   "init": 1,
+   "seed": 51996578,
+   "explore": false
+  },
+  {
+   "job": 361,
+   "task_id": 0,
+   "init": 33,
+   "seed": 77760457,
+   "explore": false
+  },
+  {
+   "job": 362,
+   "task_id": 0,
+   "init": 2,
+   "seed": 80793269,
+   "explore": false
+  },
+  {
+   "job": 363,
+   "task_id": 0,
+   "init": 31,
+   "seed": 49416342,
+   "explore": true
+  },
+  {
+   "job": 364,
+   "task_id": 0,
+   "init": 15,
+   "seed": 8838403,
+   "explore": false
+  },
+  {
+   "job": 365,
+   "task_id": 0,
+   "init": 8,
+   "seed": 43247146,
+   "explore": true
+  },
+  {
+   "job": 366,
+   "task_id": 0,
+   "init": 48,
+   "seed": 74647330,
+   "explore": false
+  },
+  {
+   "job": 367,
+   "task_id": 0,
+   "init": 0,
+   "seed": 76218334,
+   "explore": false
+  },
+  {
+   "job": 368,
+   "task_id": 0,
+   "init": 27,
+   "seed": 86275338,
+   "explore": false
+  },
+  {
+   "job": 369,
+   "task_id": 0,
+   "init": 16,
+   "seed": 36902673,
+   "explore": false
+  },
+  {
+   "job": 370,
+   "task_id": 0,
+   "init": 17,
+   "seed": 64090633,
+   "explore": false
+  },
+  {
+   "job": 371,
+   "task_id": 0,
+   "init": 37,
+   "seed": 7723708,
+   "explore": false
+  },
+  {
+   "job": 372,
+   "task_id": 0,
+   "init": 5,
+   "seed": 61752089,
+   "explore": true
+  },
+  {
+   "job": 373,
+   "task_id": 0,
+   "init": 23,
+   "seed": 58409558,
+   "explore": false
+  },
+  {
+   "job": 374,
+   "task_id": 0,
+   "init": 41,
+   "seed": 27908081,
+   "explore": false
+  },
+  {
+   "job": 375,
+   "task_id": 0,
+   "init": 24,
+   "seed": 52025280,
+   "explore": false
+  },
+  {
+   "job": 376,
+   "task_id": 0,
+   "init": 4,
+   "seed": 28028028,
+   "explore": true
+  },
+  {
+   "job": 377,
+   "task_id": 0,
+   "init": 21,
+   "seed": 47091790,
+   "explore": true
+  },
+  {
+   "job": 378,
+   "task_id": 0,
+   "init": 14,
+   "seed": 99741870,
+   "explore": true
+  },
+  {
+   "job": 379,
+   "task_id": 0,
+   "init": 38,
+   "seed": 11657725,
+   "explore": false
+  },
+  {
+   "job": 380,
+   "task_id": 0,
+   "init": 6,
+   "seed": 34427437,
+   "explore": false
+  },
+  {
+   "job": 381,
+   "task_id": 0,
+   "init": 45,
+   "seed": 22652737,
+   "explore": true
+  },
+  {
+   "job": 382,
+   "task_id": 0,
+   "init": 39,
+   "seed": 86131392,
+   "explore": false
+  },
+  {
+   "job": 383,
+   "task_id": 0,
+   "init": 26,
+   "seed": 83799549,
+   "explore": false
+  },
+  {
+   "job": 384,
+   "task_id": 0,
+   "init": 32,
+   "seed": 24376236,
+   "explore": true
+  },
+  {
+   "job": 385,
+   "task_id": 0,
+   "init": 8,
+   "seed": 84773806,
+   "explore": false
+  },
+  {
+   "job": 386,
+   "task_id": 0,
+   "init": 33,
+   "seed": 25593480,
+   "explore": false
+  },
+  {
+   "job": 387,
+   "task_id": 0,
+   "init": 26,
+   "seed": 33271821,
+   "explore": false
+  },
+  {
+   "job": 388,
+   "task_id": 0,
+   "init": 10,
+   "seed": 70619577,
+   "explore": false
+  },
+  {
+   "job": 389,
+   "task_id": 0,
+   "init": 2,
+   "seed": 24566008,
+   "explore": true
+  },
+  {
+   "job": 390,
+   "task_id": 0,
+   "init": 34,
+   "seed": 26899194,
+   "explore": false
+  },
+  {
+   "job": 391,
+   "task_id": 0,
+   "init": 15,
+   "seed": 60206161,
+   "explore": false
+  },
+  {
+   "job": 392,
+   "task_id": 0,
+   "init": 0,
+   "seed": 2845400,
+   "explore": false
+  },
+  {
+   "job": 393,
+   "task_id": 0,
+   "init": 6,
+   "seed": 14925182,
+   "explore": false
+  },
+  {
+   "job": 394,
+   "task_id": 0,
+   "init": 32,
+   "seed": 6185902,
+   "explore": false
+  },
+  {
+   "job": 395,
+   "task_id": 0,
+   "init": 7,
+   "seed": 82714815,
+   "explore": false
+  },
+  {
+   "job": 396,
+   "task_id": 0,
+   "init": 41,
+   "seed": 51050966,
+   "explore": false
+  },
+  {
+   "job": 397,
+   "task_id": 0,
+   "init": 5,
+   "seed": 11070663,
+   "explore": true
+  },
+  {
+   "job": 398,
+   "task_id": 0,
+   "init": 39,
+   "seed": 91659227,
+   "explore": false
+  },
+  {
+   "job": 399,
+   "task_id": 0,
+   "init": 20,
+   "seed": 13493142,
+   "explore": false
+  },
+  {
+   "job": 400,
+   "task_id": 0,
+   "init": 21,
+   "seed": 62231458,
+   "explore": false
+  },
+  {
+   "job": 401,
+   "task_id": 0,
+   "init": 23,
+   "seed": 34881509,
+   "explore": false
+  },
+  {
+   "job": 402,
+   "task_id": 0,
+   "init": 24,
+   "seed": 61769572,
+   "explore": false
+  },
+  {
+   "job": 403,
+   "task_id": 0,
+   "init": 38,
+   "seed": 17367424,
+   "explore": false
+  },
+  {
+   "job": 404,
+   "task_id": 0,
+   "init": 18,
+   "seed": 32883344,
+   "explore": false
+  },
+  {
+   "job": 405,
+   "task_id": 0,
+   "init": 48,
+   "seed": 69708395,
+   "explore": false
+  },
+  {
+   "job": 406,
+   "task_id": 0,
+   "init": 43,
+   "seed": 63693554,
+   "explore": false
+  },
+  {
+   "job": 407,
+   "task_id": 0,
+   "init": 16,
+   "seed": 46239748,
+   "explore": false
+  },
+  {
+   "job": 408,
+   "task_id": 0,
+   "init": 17,
+   "seed": 62864636,
+   "explore": false
+  },
+  {
+   "job": 409,
+   "task_id": 0,
+   "init": 1,
+   "seed": 92147691,
+   "explore": true
+  },
+  {
+   "job": 410,
+   "task_id": 0,
+   "init": 42,
+   "seed": 68192571,
+   "explore": true
+  },
+  {
+   "job": 411,
+   "task_id": 0,
+   "init": 11,
+   "seed": 52962780,
+   "explore": false
+  },
+  {
+   "job": 412,
+   "task_id": 0,
+   "init": 27,
+   "seed": 89296263,
+   "explore": true
+  },
+  {
+   "job": 413,
+   "task_id": 0,
+   "init": 30,
+   "seed": 80734339,
+   "explore": false
+  },
+  {
+   "job": 414,
+   "task_id": 0,
+   "init": 37,
+   "seed": 13973317,
+   "explore": true
+  },
+  {
+   "job": 415,
+   "task_id": 0,
+   "init": 14,
+   "seed": 43009763,
+   "explore": false
+  },
+  {
+   "job": 416,
+   "task_id": 0,
+   "init": 31,
+   "seed": 54122657,
+   "explore": false
+  },
+  {
+   "job": 417,
+   "task_id": 0,
+   "init": 45,
+   "seed": 44923881,
+   "explore": false
+  },
+  {
+   "job": 418,
+   "task_id": 0,
+   "init": 9,
+   "seed": 18323623,
+   "explore": false
+  },
+  {
+   "job": 419,
+   "task_id": 0,
+   "init": 4,
+   "seed": 63908605,
+   "explore": false
+  },
+  {
+   "job": 420,
+   "task_id": 0,
+   "init": 11,
+   "seed": 59116525,
+   "explore": false
+  },
+  {
+   "job": 421,
+   "task_id": 0,
+   "init": 4,
+   "seed": 95595059,
+   "explore": true
+  },
+  {
+   "job": 422,
+   "task_id": 0,
+   "init": 32,
+   "seed": 76819122,
+   "explore": true
+  },
+  {
+   "job": 423,
+   "task_id": 0,
+   "init": 30,
+   "seed": 11168511,
+   "explore": false
+  },
+  {
+   "job": 424,
+   "task_id": 0,
+   "init": 20,
+   "seed": 8557274,
+   "explore": false
+  },
+  {
+   "job": 425,
+   "task_id": 0,
+   "init": 26,
+   "seed": 87101206,
+   "explore": true
+  },
+  {
+   "job": 426,
+   "task_id": 0,
+   "init": 41,
+   "seed": 84016849,
+   "explore": false
+  },
+  {
+   "job": 427,
+   "task_id": 0,
+   "init": 24,
+   "seed": 73220613,
+   "explore": false
+  },
+  {
+   "job": 428,
+   "task_id": 0,
+   "init": 45,
+   "seed": 26080191,
+   "explore": true
+  },
+  {
+   "job": 429,
+   "task_id": 0,
+   "init": 27,
+   "seed": 24584519,
+   "explore": false
+  },
+  {
+   "job": 430,
+   "task_id": 0,
+   "init": 34,
+   "seed": 47297277,
+   "explore": false
+  },
+  {
+   "job": 431,
+   "task_id": 0,
+   "init": 17,
+   "seed": 8468573,
+   "explore": true
+  },
+  {
+   "job": 432,
+   "task_id": 0,
+   "init": 1,
+   "seed": 27031949,
+   "explore": false
+  },
+  {
+   "job": 433,
+   "task_id": 0,
+   "init": 43,
+   "seed": 389925,
+   "explore": true
+  },
+  {
+   "job": 434,
+   "task_id": 0,
+   "init": 8,
+   "seed": 46652040,
+   "explore": false
+  },
+  {
+   "job": 435,
+   "task_id": 0,
+   "init": 7,
+   "seed": 35153193,
+   "explore": true
+  },
+  {
+   "job": 436,
+   "task_id": 0,
+   "init": 38,
+   "seed": 88902498,
+   "explore": false
+  },
+  {
+   "job": 437,
+   "task_id": 0,
+   "init": 31,
+   "seed": 26690145,
+   "explore": false
+  },
+  {
+   "job": 438,
+   "task_id": 0,
+   "init": 6,
+   "seed": 69500012,
+   "explore": false
+  },
+  {
+   "job": 439,
+   "task_id": 0,
+   "init": 23,
+   "seed": 32244514,
+   "explore": true
+  },
+  {
+   "job": 440,
+   "task_id": 0,
+   "init": 15,
+   "seed": 92409239,
+   "explore": false
+  },
+  {
+   "job": 441,
+   "task_id": 0,
+   "init": 33,
+   "seed": 23594201,
+   "explore": false
+  },
+  {
+   "job": 442,
+   "task_id": 0,
+   "init": 39,
+   "seed": 70403836,
+   "explore": false
+  },
+  {
+   "job": 443,
+   "task_id": 0,
+   "init": 37,
+   "seed": 60690084,
+   "explore": true
+  },
+  {
+   "job": 444,
+   "task_id": 0,
+   "init": 48,
+   "seed": 53077726,
+   "explore": false
+  },
+  {
+   "job": 445,
+   "task_id": 0,
+   "init": 18,
+   "seed": 48834353,
+   "explore": false
+  },
+  {
+   "job": 446,
+   "task_id": 0,
+   "init": 14,
+   "seed": 74810565,
+   "explore": false
+  },
+  {
+   "job": 447,
+   "task_id": 0,
+   "init": 10,
+   "seed": 35277439,
+   "explore": false
+  },
+  {
+   "job": 448,
+   "task_id": 0,
+   "init": 16,
+   "seed": 32683106,
+   "explore": true
+  },
+  {
+   "job": 449,
+   "task_id": 0,
+   "init": 5,
+   "seed": 28016025,
+   "explore": false
+  },
+  {
+   "job": 450,
+   "task_id": 0,
+   "init": 42,
+   "seed": 65398103,
+   "explore": false
+  },
+  {
+   "job": 451,
+   "task_id": 0,
+   "init": 0,
+   "seed": 56899627,
+   "explore": false
+  },
+  {
+   "job": 452,
+   "task_id": 0,
+   "init": 9,
+   "seed": 23322215,
+   "explore": false
+  },
+  {
+   "job": 453,
+   "task_id": 0,
+   "init": 21,
+   "seed": 81822039,
+   "explore": false
+  },
+  {
+   "job": 454,
+   "task_id": 0,
+   "init": 2,
+   "seed": 32997181,
+   "explore": true
+  },
+  {
+   "job": 455,
+   "task_id": 0,
+   "init": 2,
+   "seed": 33706130,
+   "explore": true
+  },
+  {
+   "job": 456,
+   "task_id": 0,
+   "init": 20,
+   "seed": 30693600,
+   "explore": false
+  },
+  {
+   "job": 457,
+   "task_id": 0,
+   "init": 43,
+   "seed": 22043397,
+   "explore": false
+  },
+  {
+   "job": 458,
+   "task_id": 0,
+   "init": 7,
+   "seed": 21519344,
+   "explore": false
+  },
+  {
+   "job": 459,
+   "task_id": 0,
+   "init": 4,
+   "seed": 61296004,
+   "explore": false
+  },
+  {
+   "job": 460,
+   "task_id": 0,
+   "init": 41,
+   "seed": 60917043,
+   "explore": true
+  },
+  {
+   "job": 461,
+   "task_id": 0,
+   "init": 6,
+   "seed": 30942337,
+   "explore": true
+  },
+  {
+   "job": 462,
+   "task_id": 0,
+   "init": 14,
+   "seed": 13054773,
+   "explore": false
+  },
+  {
+   "job": 463,
+   "task_id": 0,
+   "init": 33,
+   "seed": 63548784,
+   "explore": false
+  },
+  {
+   "job": 464,
+   "task_id": 0,
+   "init": 8,
+   "seed": 65104475,
+   "explore": false
+  },
+  {
+   "job": 465,
+   "task_id": 0,
+   "init": 42,
+   "seed": 91659408,
+   "explore": false
+  },
+  {
+   "job": 466,
+   "task_id": 0,
+   "init": 23,
+   "seed": 27782693,
+   "explore": false
+  },
+  {
+   "job": 467,
+   "task_id": 0,
+   "init": 11,
+   "seed": 26839850,
+   "explore": false
+  },
+  {
+   "job": 468,
+   "task_id": 0,
+   "init": 15,
+   "seed": 40259167,
+   "explore": false
+  },
+  {
+   "job": 469,
+   "task_id": 0,
+   "init": 0,
+   "seed": 56608457,
+   "explore": false
+  },
+  {
+   "job": 470,
+   "task_id": 0,
+   "init": 9,
+   "seed": 12062127,
+   "explore": false
+  },
+  {
+   "job": 471,
+   "task_id": 0,
+   "init": 10,
+   "seed": 20887896,
+   "explore": true
+  },
+  {
+   "job": 472,
+   "task_id": 0,
+   "init": 45,
+   "seed": 60826738,
+   "explore": true
+  },
+  {
+   "job": 473,
+   "task_id": 0,
+   "init": 26,
+   "seed": 74503010,
+   "explore": true
+  },
+  {
+   "job": 474,
+   "task_id": 0,
+   "init": 18,
+   "seed": 34681281,
+   "explore": false
+  },
+  {
+   "job": 475,
+   "task_id": 0,
+   "init": 30,
+   "seed": 36440015,
+   "explore": false
+  },
+  {
+   "job": 476,
+   "task_id": 0,
+   "init": 1,
+   "seed": 22297338,
+   "explore": true
+  },
+  {
+   "job": 477,
+   "task_id": 0,
+   "init": 5,
+   "seed": 24817585,
+   "explore": true
+  },
+  {
+   "job": 478,
+   "task_id": 0,
+   "init": 37,
+   "seed": 24293568,
+   "explore": false
+  },
+  {
+   "job": 479,
+   "task_id": 0,
+   "init": 32,
+   "seed": 58958687,
+   "explore": true
+  },
+  {
+   "job": 480,
+   "task_id": 0,
+   "init": 17,
+   "seed": 87540354,
+   "explore": false
+  },
+  {
+   "job": 481,
+   "task_id": 0,
+   "init": 34,
+   "seed": 51427866,
+   "explore": false
+  },
+  {
+   "job": 482,
+   "task_id": 0,
+   "init": 24,
+   "seed": 13261533,
+   "explore": true
+  },
+  {
+   "job": 483,
+   "task_id": 0,
+   "init": 31,
+   "seed": 16523077,
+   "explore": false
+  },
+  {
+   "job": 484,
+   "task_id": 0,
+   "init": 39,
+   "seed": 92378262,
+   "explore": false
+  },
+  {
+   "job": 485,
+   "task_id": 0,
+   "init": 16,
+   "seed": 41202211,
+   "explore": false
+  },
+  {
+   "job": 486,
+   "task_id": 0,
+   "init": 21,
+   "seed": 67075203,
+   "explore": true
+  },
+  {
+   "job": 487,
+   "task_id": 0,
+   "init": 27,
+   "seed": 87522436,
+   "explore": false
+  },
+  {
+   "job": 488,
+   "task_id": 0,
+   "init": 38,
+   "seed": 92040611,
+   "explore": false
+  },
+  {
+   "job": 489,
+   "task_id": 0,
+   "init": 48,
+   "seed": 5628048,
+   "explore": true
+  },
+  {
+   "job": 490,
+   "task_id": 0,
+   "init": 24,
+   "seed": 39817762,
+   "explore": false
+  },
+  {
+   "job": 491,
+   "task_id": 0,
+   "init": 5,
+   "seed": 7406519,
+   "explore": false
+  },
+  {
+   "job": 492,
+   "task_id": 0,
+   "init": 8,
+   "seed": 53948862,
+   "explore": true
+  },
+  {
+   "job": 493,
+   "task_id": 0,
+   "init": 39,
+   "seed": 70978751,
+   "explore": true
+  },
+  {
+   "job": 494,
+   "task_id": 0,
+   "init": 9,
+   "seed": 73394280,
+   "explore": false
+  },
+  {
+   "job": 495,
+   "task_id": 0,
+   "init": 32,
+   "seed": 12454101,
+   "explore": true
+  },
+  {
+   "job": 496,
+   "task_id": 0,
+   "init": 23,
+   "seed": 57012902,
+   "explore": true
+  },
+  {
+   "job": 497,
+   "task_id": 0,
+   "init": 30,
+   "seed": 32722627,
+   "explore": false
+  },
+  {
+   "job": 498,
+   "task_id": 0,
+   "init": 4,
+   "seed": 15300611,
+   "explore": true
+  },
+  {
+   "job": 499,
+   "task_id": 0,
+   "init": 21,
+   "seed": 93773120,
+   "explore": false
+  },
+  {
+   "job": 500,
+   "task_id": 0,
+   "init": 37,
+   "seed": 46626242,
+   "explore": false
+  },
+  {
+   "job": 501,
+   "task_id": 0,
+   "init": 42,
+   "seed": 37934149,
+   "explore": false
+  },
+  {
+   "job": 502,
+   "task_id": 0,
+   "init": 48,
+   "seed": 43743060,
+   "explore": true
+  },
+  {
+   "job": 503,
+   "task_id": 0,
+   "init": 27,
+   "seed": 22337243,
+   "explore": true
+  },
+  {
+   "job": 504,
+   "task_id": 0,
+   "init": 16,
+   "seed": 3798976,
+   "explore": true
+  },
+  {
+   "job": 505,
+   "task_id": 0,
+   "init": 41,
+   "seed": 61296490,
+   "explore": false
+  },
+  {
+   "job": 506,
+   "task_id": 0,
+   "init": 31,
+   "seed": 7605936,
+   "explore": false
+  },
+  {
+   "job": 507,
+   "task_id": 0,
+   "init": 15,
+   "seed": 34020607,
+   "explore": true
+  },
+  {
+   "job": 508,
+   "task_id": 0,
+   "init": 2,
+   "seed": 66784683,
+   "explore": false
+  },
+  {
+   "job": 509,
+   "task_id": 0,
+   "init": 38,
+   "seed": 91942565,
+   "explore": true
+  },
+  {
+   "job": 510,
+   "task_id": 0,
+   "init": 45,
+   "seed": 81357226,
+   "explore": false
+  },
+  {
+   "job": 511,
+   "task_id": 0,
+   "init": 26,
+   "seed": 26396613,
+   "explore": false
+  },
+  {
+   "job": 512,
+   "task_id": 0,
+   "init": 17,
+   "seed": 2107889,
+   "explore": false
+  },
+  {
+   "job": 513,
+   "task_id": 0,
+   "init": 1,
+   "seed": 96209355,
+   "explore": true
+  },
+  {
+   "job": 514,
+   "task_id": 0,
+   "init": 18,
+   "seed": 63910363,
+   "explore": false
+  },
+  {
+   "job": 515,
+   "task_id": 0,
+   "init": 11,
+   "seed": 72802877,
+   "explore": false
+  },
+  {
+   "job": 516,
+   "task_id": 0,
+   "init": 43,
+   "seed": 35605117,
+   "explore": false
+  },
+  {
+   "job": 517,
+   "task_id": 0,
+   "init": 10,
+   "seed": 72571039,
+   "explore": false
+  },
+  {
+   "job": 518,
+   "task_id": 0,
+   "init": 0,
+   "seed": 21501124,
+   "explore": false
+  },
+  {
+   "job": 519,
+   "task_id": 0,
+   "init": 34,
+   "seed": 30990836,
+   "explore": true
+  },
+  {
+   "job": 520,
+   "task_id": 0,
+   "init": 20,
+   "seed": 33117104,
+   "explore": false
+  },
+  {
+   "job": 521,
+   "task_id": 0,
+   "init": 14,
+   "seed": 3884292,
+   "explore": false
+  },
+  {
+   "job": 522,
+   "task_id": 0,
+   "init": 33,
+   "seed": 7898627,
+   "explore": false
+  },
+  {
+   "job": 523,
+   "task_id": 0,
+   "init": 7,
+   "seed": 43484692,
+   "explore": true
+  },
+  {
+   "job": 524,
+   "task_id": 0,
+   "init": 6,
+   "seed": 11112231,
+   "explore": false
+  },
+  {
+   "job": 525,
+   "task_id": 0,
+   "init": 10,
+   "seed": 49576967,
+   "explore": false
+  },
+  {
+   "job": 526,
+   "task_id": 0,
+   "init": 2,
+   "seed": 93207507,
+   "explore": true
+  },
+  {
+   "job": 527,
+   "task_id": 0,
+   "init": 18,
+   "seed": 2374123,
+   "explore": false
+  },
+  {
+   "job": 528,
+   "task_id": 0,
+   "init": 39,
+   "seed": 66596341,
+   "explore": false
+  },
+  {
+   "job": 529,
+   "task_id": 0,
+   "init": 8,
+   "seed": 82416760,
+   "explore": false
+  },
+  {
+   "job": 530,
+   "task_id": 0,
+   "init": 1,
+   "seed": 39327589,
+   "explore": true
+  },
+  {
+   "job": 531,
+   "task_id": 0,
+   "init": 0,
+   "seed": 89572169,
+   "explore": false
+  },
+  {
+   "job": 532,
+   "task_id": 0,
+   "init": 33,
+   "seed": 30362267,
+   "explore": true
+  },
+  {
+   "job": 533,
+   "task_id": 0,
+   "init": 21,
+   "seed": 22214078,
+   "explore": false
+  },
+  {
+   "job": 534,
+   "task_id": 0,
+   "init": 41,
+   "seed": 81798648,
+   "explore": true
+  },
+  {
+   "job": 535,
+   "task_id": 0,
+   "init": 42,
+   "seed": 36967134,
+   "explore": false
+  },
+  {
+   "job": 536,
+   "task_id": 0,
+   "init": 9,
+   "seed": 44945494,
+   "explore": true
+  },
+  {
+   "job": 537,
+   "task_id": 0,
+   "init": 27,
+   "seed": 15982318,
+   "explore": false
+  },
+  {
+   "job": 538,
+   "task_id": 0,
+   "init": 16,
+   "seed": 25430008,
+   "explore": false
+  },
+  {
+   "job": 539,
+   "task_id": 0,
+   "init": 24,
+   "seed": 53782298,
+   "explore": false
+  },
+  {
+   "job": 540,
+   "task_id": 0,
+   "init": 14,
+   "seed": 23944357,
+   "explore": false
+  },
+  {
+   "job": 541,
+   "task_id": 0,
+   "init": 43,
+   "seed": 23114168,
+   "explore": false
+  },
+  {
+   "job": 542,
+   "task_id": 0,
+   "init": 20,
+   "seed": 91884311,
+   "explore": true
+  },
+  {
+   "job": 543,
+   "task_id": 0,
+   "init": 11,
+   "seed": 34518156,
+   "explore": false
+  },
+  {
+   "job": 544,
+   "task_id": 0,
+   "init": 32,
+   "seed": 22466137,
+   "explore": true
+  },
+  {
+   "job": 545,
+   "task_id": 0,
+   "init": 26,
+   "seed": 75425633,
+   "explore": false
+  },
+  {
+   "job": 546,
+   "task_id": 0,
+   "init": 48,
+   "seed": 33306116,
+   "explore": false
+  },
+  {
+   "job": 547,
+   "task_id": 0,
+   "init": 34,
+   "seed": 72689818,
+   "explore": false
+  },
+  {
+   "job": 548,
+   "task_id": 0,
+   "init": 38,
+   "seed": 89275512,
+   "explore": false
+  },
+  {
+   "job": 549,
+   "task_id": 0,
+   "init": 17,
+   "seed": 250785,
+   "explore": false
+  },
+  {
+   "job": 550,
+   "task_id": 0,
+   "init": 30,
+   "seed": 876063,
+   "explore": false
+  },
+  {
+   "job": 551,
+   "task_id": 0,
+   "init": 31,
+   "seed": 95918074,
+   "explore": true
+  },
+  {
+   "job": 552,
+   "task_id": 0,
+   "init": 7,
+   "seed": 10215732,
+   "explore": true
+  },
+  {
+   "job": 553,
+   "task_id": 0,
+   "init": 37,
+   "seed": 77110905,
+   "explore": false
+  },
+  {
+   "job": 554,
+   "task_id": 0,
+   "init": 23,
+   "seed": 73648127,
+   "explore": false
+  },
+  {
+   "job": 555,
+   "task_id": 0,
+   "init": 4,
+   "seed": 2498028,
+   "explore": true
+  },
+  {
+   "job": 556,
+   "task_id": 0,
+   "init": 45,
+   "seed": 17030688,
+   "explore": false
+  },
+  {
+   "job": 557,
+   "task_id": 0,
+   "init": 15,
+   "seed": 85665687,
+   "explore": true
+  },
+  {
+   "job": 558,
+   "task_id": 0,
+   "init": 5,
+   "seed": 8809677,
+   "explore": false
+  },
+  {
+   "job": 559,
+   "task_id": 0,
+   "init": 6,
+   "seed": 31393126,
+   "explore": true
+  },
+  {
+   "job": 560,
+   "task_id": 0,
+   "init": 0,
+   "seed": 83933420,
+   "explore": true
+  },
+  {
+   "job": 561,
+   "task_id": 0,
+   "init": 17,
+   "seed": 49960621,
+   "explore": false
+  },
+  {
+   "job": 562,
+   "task_id": 0,
+   "init": 31,
+   "seed": 25620029,
+   "explore": false
+  },
+  {
+   "job": 563,
+   "task_id": 0,
+   "init": 1,
+   "seed": 25338360,
+   "explore": false
+  },
+  {
+   "job": 564,
+   "task_id": 0,
+   "init": 42,
+   "seed": 32265974,
+   "explore": false
+  },
+  {
+   "job": 565,
+   "task_id": 0,
+   "init": 38,
+   "seed": 56626525,
+   "explore": true
+  },
+  {
+   "job": 566,
+   "task_id": 0,
+   "init": 41,
+   "seed": 98233174,
+   "explore": true
+  },
+  {
+   "job": 567,
+   "task_id": 0,
+   "init": 37,
+   "seed": 62300593,
+   "explore": false
+  },
+  {
+   "job": 568,
+   "task_id": 0,
+   "init": 4,
+   "seed": 16419633,
+   "explore": true
+  },
+  {
+   "job": 569,
+   "task_id": 0,
+   "init": 6,
+   "seed": 33887744,
+   "explore": false
+  },
+  {
+   "job": 570,
+   "task_id": 0,
+   "init": 34,
+   "seed": 86125276,
+   "explore": false
+  },
+  {
+   "job": 571,
+   "task_id": 0,
+   "init": 11,
+   "seed": 13303638,
+   "explore": false
+  },
+  {
+   "job": 572,
+   "task_id": 0,
+   "init": 26,
+   "seed": 92072790,
+   "explore": false
+  },
+  {
+   "job": 573,
+   "task_id": 0,
+   "init": 33,
+   "seed": 69234554,
+   "explore": true
+  },
+  {
+   "job": 574,
+   "task_id": 0,
+   "init": 18,
+   "seed": 58058592,
+   "explore": false
+  },
+  {
+   "job": 575,
+   "task_id": 0,
+   "init": 48,
+   "seed": 79802078,
+   "explore": true
+  },
+  {
+   "job": 576,
+   "task_id": 0,
+   "init": 16,
+   "seed": 51741735,
+   "explore": false
+  },
+  {
+   "job": 577,
+   "task_id": 0,
+   "init": 9,
+   "seed": 64155196,
+   "explore": true
+  },
+  {
+   "job": 578,
+   "task_id": 0,
+   "init": 45,
+   "seed": 94012576,
+   "explore": true
+  },
+  {
+   "job": 579,
+   "task_id": 0,
+   "init": 39,
+   "seed": 86211921,
+   "explore": true
+  },
+  {
+   "job": 580,
+   "task_id": 0,
+   "init": 24,
+   "seed": 47809346,
+   "explore": false
+  },
+  {
+   "job": 581,
+   "task_id": 0,
+   "init": 20,
+   "seed": 88648827,
+   "explore": false
+  },
+  {
+   "job": 582,
+   "task_id": 0,
+   "init": 5,
+   "seed": 35931870,
+   "explore": true
+  },
+  {
+   "job": 583,
+   "task_id": 0,
+   "init": 7,
+   "seed": 91622855,
+   "explore": true
+  },
+  {
+   "job": 584,
+   "task_id": 0,
+   "init": 2,
+   "seed": 43602027,
+   "explore": false
+  },
+  {
+   "job": 585,
+   "task_id": 0,
+   "init": 32,
+   "seed": 71682842,
+   "explore": false
+  },
+  {
+   "job": 586,
+   "task_id": 0,
+   "init": 15,
+   "seed": 37795585,
+   "explore": false
+  },
+  {
+   "job": 587,
+   "task_id": 0,
+   "init": 43,
+   "seed": 46875784,
+   "explore": false
+  },
+  {
+   "job": 588,
+   "task_id": 0,
+   "init": 30,
+   "seed": 52386685,
+   "explore": false
+  },
+  {
+   "job": 589,
+   "task_id": 0,
+   "init": 14,
+   "seed": 57210803,
+   "explore": false
+  },
+  {
+   "job": 590,
+   "task_id": 0,
+   "init": 10,
+   "seed": 44915577,
+   "explore": true
+  },
+  {
+   "job": 591,
+   "task_id": 0,
+   "init": 21,
+   "seed": 29300307,
+   "explore": true
+  },
+  {
+   "job": 592,
+   "task_id": 0,
+   "init": 8,
+   "seed": 78041908,
+   "explore": false
+  },
+  {
+   "job": 593,
+   "task_id": 0,
+   "init": 27,
+   "seed": 53886200,
+   "explore": true
+  },
+  {
+   "job": 594,
+   "task_id": 0,
+   "init": 23,
+   "seed": 2413222,
+   "explore": true
+  },
+  {
+   "job": 595,
+   "task_id": 0,
+   "init": 43,
+   "seed": 7527788,
+   "explore": false
+  },
+  {
+   "job": 596,
+   "task_id": 0,
+   "init": 42,
+   "seed": 76627901,
+   "explore": false
+  },
+  {
+   "job": 597,
+   "task_id": 0,
+   "init": 30,
+   "seed": 40178962,
+   "explore": false
+  },
+  {
+   "job": 598,
+   "task_id": 0,
+   "init": 18,
+   "seed": 27555214,
+   "explore": false
+  },
+  {
+   "job": 599,
+   "task_id": 0,
+   "init": 6,
+   "seed": 79773879,
+   "explore": false
+  },
+  {
+   "job": 600,
+   "task_id": 0,
+   "init": 48,
+   "seed": 99467903,
+   "explore": false
+  },
+  {
+   "job": 601,
+   "task_id": 0,
+   "init": 11,
+   "seed": 81001946,
+   "explore": false
+  },
+  {
+   "job": 602,
+   "task_id": 0,
+   "init": 7,
+   "seed": 64007212,
+   "explore": false
+  },
+  {
+   "job": 603,
+   "task_id": 0,
+   "init": 4,
+   "seed": 50356683,
+   "explore": false
+  },
+  {
+   "job": 604,
+   "task_id": 0,
+   "init": 17,
+   "seed": 93948422,
+   "explore": true
+  },
+  {
+   "job": 605,
+   "task_id": 0,
+   "init": 31,
+   "seed": 88974395,
+   "explore": false
+  },
+  {
+   "job": 606,
+   "task_id": 0,
+   "init": 9,
+   "seed": 74540906,
+   "explore": false
+  },
+  {
+   "job": 607,
+   "task_id": 0,
+   "init": 27,
+   "seed": 64769108,
+   "explore": false
+  },
+  {
+   "job": 608,
+   "task_id": 0,
+   "init": 45,
+   "seed": 57497512,
+   "explore": true
+  },
+  {
+   "job": 609,
+   "task_id": 0,
+   "init": 1,
+   "seed": 19472707,
+   "explore": false
+  },
+  {
+   "job": 610,
+   "task_id": 0,
+   "init": 41,
+   "seed": 5916395,
+   "explore": true
+  },
+  {
+   "job": 611,
+   "task_id": 0,
+   "init": 20,
+   "seed": 82967778,
+   "explore": false
+  },
+  {
+   "job": 612,
+   "task_id": 0,
+   "init": 39,
+   "seed": 72143662,
+   "explore": false
+  },
+  {
+   "job": 613,
+   "task_id": 0,
+   "init": 37,
+   "seed": 97496828,
+   "explore": false
+  },
+  {
+   "job": 614,
+   "task_id": 0,
+   "init": 2,
+   "seed": 96306125,
+   "explore": false
+  },
+  {
+   "job": 615,
+   "task_id": 0,
+   "init": 33,
+   "seed": 6170468,
+   "explore": false
+  },
+  {
+   "job": 616,
+   "task_id": 0,
+   "init": 8,
+   "seed": 64320236,
+   "explore": false
+  },
+  {
+   "job": 617,
+   "task_id": 0,
+   "init": 10,
+   "seed": 27886332,
+   "explore": false
+  },
+  {
+   "job": 618,
+   "task_id": 0,
+   "init": 21,
+   "seed": 4055834,
+   "explore": true
+  },
+  {
+   "job": 619,
+   "task_id": 0,
+   "init": 5,
+   "seed": 56167342,
+   "explore": false
+  },
+  {
+   "job": 620,
+   "task_id": 0,
+   "init": 26,
+   "seed": 1092425,
+   "explore": false
+  },
+  {
+   "job": 621,
+   "task_id": 0,
+   "init": 0,
+   "seed": 16861352,
+   "explore": false
+  },
+  {
+   "job": 622,
+   "task_id": 0,
+   "init": 16,
+   "seed": 27179694,
+   "explore": true
+  },
+  {
+   "job": 623,
+   "task_id": 0,
+   "init": 14,
+   "seed": 26632394,
+   "explore": false
+  },
+  {
+   "job": 624,
+   "task_id": 0,
+   "init": 34,
+   "seed": 21778170,
+   "explore": true
+  },
+  {
+   "job": 625,
+   "task_id": 0,
+   "init": 15,
+   "seed": 48707017,
+   "explore": true
+  },
+  {
+   "job": 626,
+   "task_id": 0,
+   "init": 24,
+   "seed": 51765109,
+   "explore": false
+  },
+  {
+   "job": 627,
+   "task_id": 0,
+   "init": 38,
+   "seed": 92224597,
+   "explore": false
+  },
+  {
+   "job": 628,
+   "task_id": 0,
+   "init": 23,
+   "seed": 19314693,
+   "explore": false
+  },
+  {
+   "job": 629,
+   "task_id": 0,
+   "init": 32,
+   "seed": 85483444,
+   "explore": true
+  },
+  {
+   "job": 630,
+   "task_id": 0,
+   "init": 38,
+   "seed": 929053,
+   "explore": false
+  },
+  {
+   "job": 631,
+   "task_id": 0,
+   "init": 10,
+   "seed": 41908567,
+   "explore": false
+  },
+  {
+   "job": 632,
+   "task_id": 0,
+   "init": 20,
+   "seed": 99971679,
+   "explore": true
+  },
+  {
+   "job": 633,
+   "task_id": 0,
+   "init": 2,
+   "seed": 2770760,
+   "explore": false
+  },
+  {
+   "job": 634,
+   "task_id": 0,
+   "init": 21,
+   "seed": 18259943,
+   "explore": true
+  },
+  {
+   "job": 635,
+   "task_id": 0,
+   "init": 4,
+   "seed": 50127005,
+   "explore": false
+  },
+  {
+   "job": 636,
+   "task_id": 0,
+   "init": 8,
+   "seed": 29887573,
+   "explore": true
+  },
+  {
+   "job": 637,
+   "task_id": 0,
+   "init": 33,
+   "seed": 73739951,
+   "explore": false
+  },
+  {
+   "job": 638,
+   "task_id": 0,
+   "init": 17,
+   "seed": 76761479,
+   "explore": false
+  },
+  {
+   "job": 639,
+   "task_id": 0,
+   "init": 9,
+   "seed": 66363607,
+   "explore": false
+  },
+  {
+   "job": 640,
+   "task_id": 0,
+   "init": 48,
+   "seed": 34770961,
+   "explore": false
+  },
+  {
+   "job": 641,
+   "task_id": 0,
+   "init": 14,
+   "seed": 59598527,
+   "explore": false
+  },
+  {
+   "job": 642,
+   "task_id": 0,
+   "init": 27,
+   "seed": 45038478,
+   "explore": false
+  },
+  {
+   "job": 643,
+   "task_id": 0,
+   "init": 42,
+   "seed": 38172145,
+   "explore": false
+  },
+  {
+   "job": 644,
+   "task_id": 0,
+   "init": 26,
+   "seed": 21140519,
+   "explore": false
+  },
+  {
+   "job": 645,
+   "task_id": 0,
+   "init": 23,
+   "seed": 78871685,
+   "explore": false
+  },
+  {
+   "job": 646,
+   "task_id": 0,
+   "init": 37,
+   "seed": 95764783,
+   "explore": false
+  },
+  {
+   "job": 647,
+   "task_id": 0,
+   "init": 41,
+   "seed": 76964129,
+   "explore": false
+  },
+  {
+   "job": 648,
+   "task_id": 0,
+   "init": 24,
+   "seed": 9606023,
+   "explore": false
+  },
+  {
+   "job": 649,
+   "task_id": 0,
+   "init": 7,
+   "seed": 53373061,
+   "explore": false
+  },
+  {
+   "job": 650,
+   "task_id": 0,
+   "init": 39,
+   "seed": 88640036,
+   "explore": false
+  },
+  {
+   "job": 651,
+   "task_id": 0,
+   "init": 16,
+   "seed": 30163839,
+   "explore": false
+  },
+  {
+   "job": 652,
+   "task_id": 0,
+   "init": 43,
+   "seed": 34271857,
+   "explore": false
+  },
+  {
+   "job": 653,
+   "task_id": 0,
+   "init": 0,
+   "seed": 91832105,
+   "explore": false
+  },
+  {
+   "job": 654,
+   "task_id": 0,
+   "init": 31,
+   "seed": 95426759,
+   "explore": false
+  },
+  {
+   "job": 655,
+   "task_id": 0,
+   "init": 34,
+   "seed": 10474140,
+   "explore": false
+  },
+  {
+   "job": 656,
+   "task_id": 0,
+   "init": 5,
+   "seed": 40650148,
+   "explore": false
+  },
+  {
+   "job": 657,
+   "task_id": 0,
+   "init": 18,
+   "seed": 90511461,
+   "explore": false
+  },
+  {
+   "job": 658,
+   "task_id": 0,
+   "init": 6,
+   "seed": 11111084,
+   "explore": false
+  },
+  {
+   "job": 659,
+   "task_id": 0,
+   "init": 45,
+   "seed": 69769874,
+   "explore": false
+  },
+  {
+   "job": 660,
+   "task_id": 0,
+   "init": 32,
+   "seed": 24153034,
+   "explore": false
+  },
+  {
+   "job": 661,
+   "task_id": 0,
+   "init": 30,
+   "seed": 30750269,
+   "explore": false
+  },
+  {
+   "job": 662,
+   "task_id": 0,
+   "init": 15,
+   "seed": 58520627,
+   "explore": true
+  },
+  {
+   "job": 663,
+   "task_id": 0,
+   "init": 1,
+   "seed": 5959929,
+   "explore": false
+  },
+  {
+   "job": 664,
+   "task_id": 0,
+   "init": 11,
+   "seed": 79368649,
+   "explore": false
+  },
+  {
+   "job": 665,
+   "task_id": 0,
+   "init": 15,
+   "seed": 741995,
+   "explore": false
+  },
+  {
+   "job": 666,
+   "task_id": 0,
+   "init": 43,
+   "seed": 27667325,
+   "explore": true
+  },
+  {
+   "job": 667,
+   "task_id": 0,
+   "init": 48,
+   "seed": 57101230,
+   "explore": false
+  },
+  {
+   "job": 668,
+   "task_id": 0,
+   "init": 31,
+   "seed": 57354741,
+   "explore": true
+  },
+  {
+   "job": 669,
+   "task_id": 0,
+   "init": 24,
+   "seed": 61294979,
+   "explore": false
+  },
+  {
+   "job": 670,
+   "task_id": 0,
+   "init": 18,
+   "seed": 5475225,
+   "explore": false
+  },
+  {
+   "job": 671,
+   "task_id": 0,
+   "init": 6,
+   "seed": 13301741,
+   "explore": true
+  },
+  {
+   "job": 672,
+   "task_id": 0,
+   "init": 33,
+   "seed": 65533883,
+   "explore": false
+  },
+  {
+   "job": 673,
+   "task_id": 0,
+   "init": 4,
+   "seed": 89757442,
+   "explore": false
+  },
+  {
+   "job": 674,
+   "task_id": 0,
+   "init": 0,
+   "seed": 53680573,
+   "explore": true
+  },
+  {
+   "job": 675,
+   "task_id": 0,
+   "init": 2,
+   "seed": 45870325,
+   "explore": true
+  },
+  {
+   "job": 676,
+   "task_id": 0,
+   "init": 5,
+   "seed": 84559746,
+   "explore": true
+  },
+  {
+   "job": 677,
+   "task_id": 0,
+   "init": 26,
+   "seed": 5857741,
+   "explore": false
+  },
+  {
+   "job": 678,
+   "task_id": 0,
+   "init": 34,
+   "seed": 2214913,
+   "explore": false
+  },
+  {
+   "job": 679,
+   "task_id": 0,
+   "init": 30,
+   "seed": 47069095,
+   "explore": true
+  },
+  {
+   "job": 680,
+   "task_id": 0,
+   "init": 20,
+   "seed": 70726606,
+   "explore": true
+  },
+  {
+   "job": 681,
+   "task_id": 0,
+   "init": 10,
+   "seed": 5637129,
+   "explore": false
+  },
+  {
+   "job": 682,
+   "task_id": 0,
+   "init": 11,
+   "seed": 4955834,
+   "explore": false
+  },
+  {
+   "job": 683,
+   "task_id": 0,
+   "init": 23,
+   "seed": 37237576,
+   "explore": false
+  },
+  {
+   "job": 684,
+   "task_id": 0,
+   "init": 1,
+   "seed": 88325324,
+   "explore": false
+  },
+  {
+   "job": 685,
+   "task_id": 0,
+   "init": 32,
+   "seed": 97198956,
+   "explore": false
+  },
+  {
+   "job": 686,
+   "task_id": 0,
+   "init": 45,
+   "seed": 75569280,
+   "explore": false
+  },
+  {
+   "job": 687,
+   "task_id": 0,
+   "init": 9,
+   "seed": 75226486,
+   "explore": false
+  },
+  {
+   "job": 688,
+   "task_id": 0,
+   "init": 17,
+   "seed": 38117623,
+   "explore": false
+  },
+  {
+   "job": 689,
+   "task_id": 0,
+   "init": 8,
+   "seed": 60716967,
+   "explore": true
+  },
+  {
+   "job": 690,
+   "task_id": 0,
+   "init": 14,
+   "seed": 96237277,
+   "explore": false
+  },
+  {
+   "job": 691,
+   "task_id": 0,
+   "init": 42,
+   "seed": 4852923,
+   "explore": false
+  },
+  {
+   "job": 692,
+   "task_id": 0,
+   "init": 39,
+   "seed": 96541052,
+   "explore": false
+  },
+  {
+   "job": 693,
+   "task_id": 0,
+   "init": 16,
+   "seed": 8719228,
+   "explore": false
+  },
+  {
+   "job": 694,
+   "task_id": 0,
+   "init": 21,
+   "seed": 16243204,
+   "explore": false
+  },
+  {
+   "job": 695,
+   "task_id": 0,
+   "init": 27,
+   "seed": 2471238,
+   "explore": true
+  },
+  {
+   "job": 696,
+   "task_id": 0,
+   "init": 41,
+   "seed": 94810458,
+   "explore": false
+  },
+  {
+   "job": 697,
+   "task_id": 0,
+   "init": 7,
+   "seed": 13521197,
+   "explore": false
+  },
+  {
+   "job": 698,
+   "task_id": 0,
+   "init": 37,
+   "seed": 12712321,
+   "explore": false
+  },
+  {
+   "job": 699,
+   "task_id": 0,
+   "init": 38,
+   "seed": 46947642,
+   "explore": false
+  },
+  {
+   "job": 700,
+   "task_id": 0,
+   "init": 1,
+   "seed": 89884237,
+   "explore": false
+  },
+  {
+   "job": 701,
+   "task_id": 0,
+   "init": 17,
+   "seed": 34059102,
+   "explore": false
+  },
+  {
+   "job": 702,
+   "task_id": 0,
+   "init": 34,
+   "seed": 56998593,
+   "explore": false
+  },
+  {
+   "job": 703,
+   "task_id": 0,
+   "init": 21,
+   "seed": 74310936,
+   "explore": false
+  },
+  {
+   "job": 704,
+   "task_id": 0,
+   "init": 23,
+   "seed": 35814777,
+   "explore": false
+  },
+  {
+   "job": 705,
+   "task_id": 0,
+   "init": 41,
+   "seed": 65865098,
+   "explore": false
+  },
+  {
+   "job": 706,
+   "task_id": 0,
+   "init": 0,
+   "seed": 91133641,
+   "explore": true
+  },
+  {
+   "job": 707,
+   "task_id": 0,
+   "init": 37,
+   "seed": 15796725,
+   "explore": false
+  },
+  {
+   "job": 708,
+   "task_id": 0,
+   "init": 42,
+   "seed": 64109145,
+   "explore": false
+  },
+  {
+   "job": 709,
+   "task_id": 0,
+   "init": 24,
+   "seed": 17629802,
+   "explore": true
+  },
+  {
+   "job": 710,
+   "task_id": 0,
+   "init": 10,
+   "seed": 41487921,
+   "explore": false
+  },
+  {
+   "job": 711,
+   "task_id": 0,
+   "init": 11,
+   "seed": 86888428,
+   "explore": false
+  },
+  {
+   "job": 712,
+   "task_id": 0,
+   "init": 5,
+   "seed": 68135277,
+   "explore": true
+  },
+  {
+   "job": 713,
+   "task_id": 0,
+   "init": 15,
+   "seed": 16140187,
+   "explore": false
+  },
+  {
+   "job": 714,
+   "task_id": 0,
+   "init": 30,
+   "seed": 77051580,
+   "explore": false
+  },
+  {
+   "job": 715,
+   "task_id": 0,
+   "init": 48,
+   "seed": 76389346,
+   "explore": true
+  },
+  {
+   "job": 716,
+   "task_id": 0,
+   "init": 14,
+   "seed": 63730904,
+   "explore": true
+  },
+  {
+   "job": 717,
+   "task_id": 0,
+   "init": 43,
+   "seed": 15851775,
+   "explore": true
+  },
+  {
+   "job": 718,
+   "task_id": 0,
+   "init": 7,
+   "seed": 89475019,
+   "explore": false
+  },
+  {
+   "job": 719,
+   "task_id": 0,
+   "init": 18,
+   "seed": 19601835,
+   "explore": false
+  },
+  {
+   "job": 720,
+   "task_id": 0,
+   "init": 6,
+   "seed": 49030469,
+   "explore": false
+  },
+  {
+   "job": 721,
+   "task_id": 0,
+   "init": 33,
+   "seed": 48998271,
+   "explore": false
+  },
+  {
+   "job": 722,
+   "task_id": 0,
+   "init": 4,
+   "seed": 44017141,
+   "explore": false
+  },
+  {
+   "job": 723,
+   "task_id": 0,
+   "init": 39,
+   "seed": 53581684,
+   "explore": false
+  },
+  {
+   "job": 724,
+   "task_id": 0,
+   "init": 45,
+   "seed": 60549123,
+   "explore": false
+  },
+  {
+   "job": 725,
+   "task_id": 0,
+   "init": 8,
+   "seed": 57137200,
+   "explore": false
+  },
+  {
+   "job": 726,
+   "task_id": 0,
+   "init": 31,
+   "seed": 59943863,
+   "explore": true
+  },
+  {
+   "job": 727,
+   "task_id": 0,
+   "init": 20,
+   "seed": 11139155,
+   "explore": false
+  },
+  {
+   "job": 728,
+   "task_id": 0,
+   "init": 2,
+   "seed": 74308396,
+   "explore": true
+  },
+  {
+   "job": 729,
+   "task_id": 0,
+   "init": 26,
+   "seed": 26442995,
+   "explore": false
+  },
+  {
+   "job": 730,
+   "task_id": 0,
+   "init": 38,
+   "seed": 20805812,
+   "explore": false
+  },
+  {
+   "job": 731,
+   "task_id": 0,
+   "init": 27,
+   "seed": 69398968,
+   "explore": false
+  },
+  {
+   "job": 732,
+   "task_id": 0,
+   "init": 16,
+   "seed": 50320627,
+   "explore": false
+  },
+  {
+   "job": 733,
+   "task_id": 0,
+   "init": 32,
+   "seed": 66760835,
+   "explore": false
+  },
+  {
+   "job": 734,
+   "task_id": 0,
+   "init": 9,
+   "seed": 90797285,
+   "explore": true
+  },
+  {
+   "job": 735,
+   "task_id": 0,
+   "init": 21,
+   "seed": 52316413,
+   "explore": false
+  },
+  {
+   "job": 736,
+   "task_id": 0,
+   "init": 18,
+   "seed": 64772543,
+   "explore": true
+  },
+  {
+   "job": 737,
+   "task_id": 0,
+   "init": 15,
+   "seed": 92033753,
+   "explore": false
+  },
+  {
+   "job": 738,
+   "task_id": 0,
+   "init": 30,
+   "seed": 52052465,
+   "explore": false
+  },
+  {
+   "job": 739,
+   "task_id": 0,
+   "init": 31,
+   "seed": 17920539,
+   "explore": false
+  },
+  {
+   "job": 740,
+   "task_id": 0,
+   "init": 42,
+   "seed": 20169239,
+   "explore": false
+  },
+  {
+   "job": 741,
+   "task_id": 0,
+   "init": 17,
+   "seed": 8062260,
+   "explore": false
+  },
+  {
+   "job": 742,
+   "task_id": 0,
+   "init": 5,
+   "seed": 48102377,
+   "explore": true
+  },
+  {
+   "job": 743,
+   "task_id": 0,
+   "init": 4,
+   "seed": 50285703,
+   "explore": false
+  },
+  {
+   "job": 744,
+   "task_id": 0,
+   "init": 1,
+   "seed": 44682485,
+   "explore": true
+  },
+  {
+   "job": 745,
+   "task_id": 0,
+   "init": 45,
+   "seed": 29750020,
+   "explore": false
+  },
+  {
+   "job": 746,
+   "task_id": 0,
+   "init": 32,
+   "seed": 17431826,
+   "explore": false
+  },
+  {
+   "job": 747,
+   "task_id": 0,
+   "init": 33,
+   "seed": 67710127,
+   "explore": false
+  },
+  {
+   "job": 748,
+   "task_id": 0,
+   "init": 39,
+   "seed": 44298179,
+   "explore": false
+  },
+  {
+   "job": 749,
+   "task_id": 0,
+   "init": 26,
+   "seed": 30272355,
+   "explore": true
+  },
+  {
+   "job": 750,
+   "task_id": 0,
+   "init": 11,
+   "seed": 53734307,
+   "explore": true
+  },
+  {
+   "job": 751,
+   "task_id": 0,
+   "init": 8,
+   "seed": 10941418,
+   "explore": false
+  },
+  {
+   "job": 752,
+   "task_id": 0,
+   "init": 24,
+   "seed": 32606256,
+   "explore": true
+  },
+  {
+   "job": 753,
+   "task_id": 0,
+   "init": 7,
+   "seed": 63391642,
+   "explore": false
+  },
+  {
+   "job": 754,
+   "task_id": 0,
+   "init": 10,
+   "seed": 65201780,
+   "explore": false
+  },
+  {
+   "job": 755,
+   "task_id": 0,
+   "init": 6,
+   "seed": 23199549,
+   "explore": false
+  },
+  {
+   "job": 756,
+   "task_id": 0,
+   "init": 37,
+   "seed": 74727090,
+   "explore": false
+  },
+  {
+   "job": 757,
+   "task_id": 0,
+   "init": 34,
+   "seed": 53557411,
+   "explore": true
+  },
+  {
+   "job": 758,
+   "task_id": 0,
+   "init": 27,
+   "seed": 4265080,
+   "explore": true
+  },
+  {
+   "job": 759,
+   "task_id": 0,
+   "init": 16,
+   "seed": 61308003,
+   "explore": false
+  },
+  {
+   "job": 760,
+   "task_id": 0,
+   "init": 41,
+   "seed": 87212841,
+   "explore": true
+  },
+  {
+   "job": 761,
+   "task_id": 0,
+   "init": 9,
+   "seed": 39022897,
+   "explore": true
+  },
+  {
+   "job": 762,
+   "task_id": 0,
+   "init": 43,
+   "seed": 48577622,
+   "explore": false
+  },
+  {
+   "job": 763,
+   "task_id": 0,
+   "init": 38,
+   "seed": 25944966,
+   "explore": false
+  },
+  {
+   "job": 764,
+   "task_id": 0,
+   "init": 2,
+   "seed": 39076730,
+   "explore": false
+  },
+  {
+   "job": 765,
+   "task_id": 0,
+   "init": 0,
+   "seed": 68487422,
+   "explore": false
+  },
+  {
+   "job": 766,
+   "task_id": 0,
+   "init": 48,
+   "seed": 46332321,
+   "explore": true
+  },
+  {
+   "job": 767,
+   "task_id": 0,
+   "init": 14,
+   "seed": 81894731,
+   "explore": false
+  },
+  {
+   "job": 768,
+   "task_id": 0,
+   "init": 23,
+   "seed": 45938578,
+   "explore": true
+  },
+  {
+   "job": 769,
+   "task_id": 0,
+   "init": 20,
+   "seed": 7220398,
+   "explore": true
+  },
+  {
+   "job": 770,
+   "task_id": 0,
+   "init": 7,
+   "seed": 25265033,
+   "explore": true
+  },
+  {
+   "job": 771,
+   "task_id": 0,
+   "init": 5,
+   "seed": 47556525,
+   "explore": false
+  },
+  {
+   "job": 772,
+   "task_id": 0,
+   "init": 4,
+   "seed": 27626021,
+   "explore": false
+  },
+  {
+   "job": 773,
+   "task_id": 0,
+   "init": 48,
+   "seed": 49438516,
+   "explore": false
+  },
+  {
+   "job": 774,
+   "task_id": 0,
+   "init": 23,
+   "seed": 94590223,
+   "explore": false
+  },
+  {
+   "job": 775,
+   "task_id": 0,
+   "init": 17,
+   "seed": 76050992,
+   "explore": false
+  },
+  {
+   "job": 776,
+   "task_id": 0,
+   "init": 14,
+   "seed": 53981543,
+   "explore": true
+  },
+  {
+   "job": 777,
+   "task_id": 0,
+   "init": 18,
+   "seed": 92980329,
+   "explore": false
+  },
+  {
+   "job": 778,
+   "task_id": 0,
+   "init": 27,
+   "seed": 11634423,
+   "explore": true
+  },
+  {
+   "job": 779,
+   "task_id": 0,
+   "init": 20,
+   "seed": 40163236,
+   "explore": false
+  },
+  {
+   "job": 780,
+   "task_id": 0,
+   "init": 15,
+   "seed": 27876130,
+   "explore": false
+  },
+  {
+   "job": 781,
+   "task_id": 0,
+   "init": 6,
+   "seed": 66639090,
+   "explore": false
+  },
+  {
+   "job": 782,
+   "task_id": 0,
+   "init": 24,
+   "seed": 98940663,
+   "explore": false
+  },
+  {
+   "job": 783,
+   "task_id": 0,
+   "init": 38,
+   "seed": 13032202,
+   "explore": false
+  },
+  {
+   "job": 784,
+   "task_id": 0,
+   "init": 9,
+   "seed": 46879726,
+   "explore": false
+  },
+  {
+   "job": 785,
+   "task_id": 0,
+   "init": 10,
+   "seed": 45532274,
+   "explore": false
+  },
+  {
+   "job": 786,
+   "task_id": 0,
+   "init": 37,
+   "seed": 37121392,
+   "explore": true
+  },
+  {
+   "job": 787,
+   "task_id": 0,
+   "init": 41,
+   "seed": 50762120,
+   "explore": true
+  },
+  {
+   "job": 788,
+   "task_id": 0,
+   "init": 31,
+   "seed": 61869960,
+   "explore": false
+  },
+  {
+   "job": 789,
+   "task_id": 0,
+   "init": 42,
+   "seed": 52390298,
+   "explore": false
+  },
+  {
+   "job": 790,
+   "task_id": 0,
+   "init": 45,
+   "seed": 41826332,
+   "explore": false
+  },
+  {
+   "job": 791,
+   "task_id": 0,
+   "init": 32,
+   "seed": 74190407,
+   "explore": true
+  },
+  {
+   "job": 792,
+   "task_id": 0,
+   "init": 2,
+   "seed": 31109445,
+   "explore": false
+  },
+  {
+   "job": 793,
+   "task_id": 0,
+   "init": 26,
+   "seed": 23091971,
+   "explore": false
+  },
+  {
+   "job": 794,
+   "task_id": 0,
+   "init": 8,
+   "seed": 30152132,
+   "explore": true
+  },
+  {
+   "job": 795,
+   "task_id": 0,
+   "init": 30,
+   "seed": 67294985,
+   "explore": false
+  },
+  {
+   "job": 796,
+   "task_id": 0,
+   "init": 1,
+   "seed": 54721843,
+   "explore": true
+  },
+  {
+   "job": 797,
+   "task_id": 0,
+   "init": 21,
+   "seed": 55779422,
+   "explore": false
+  },
+  {
+   "job": 798,
+   "task_id": 0,
+   "init": 11,
+   "seed": 62377795,
+   "explore": false
+  },
+  {
+   "job": 799,
+   "task_id": 0,
+   "init": 39,
+   "seed": 52477225,
+   "explore": false
+  },
+  {
+   "job": 800,
+   "task_id": 0,
+   "init": 34,
+   "seed": 61485007,
+   "explore": true
+  },
+  {
+   "job": 801,
+   "task_id": 0,
+   "init": 43,
+   "seed": 7268570,
+   "explore": false
+  },
+  {
+   "job": 802,
+   "task_id": 0,
+   "init": 0,
+   "seed": 66031719,
+   "explore": false
+  },
+  {
+   "job": 803,
+   "task_id": 0,
+   "init": 33,
+   "seed": 12572911,
+   "explore": false
+  },
+  {
+   "job": 804,
+   "task_id": 0,
+   "init": 16,
+   "seed": 32157561,
+   "explore": false
+  },
+  {
+   "job": 805,
+   "task_id": 0,
+   "init": 10,
+   "seed": 60549969,
+   "explore": true
+  },
+  {
+   "job": 806,
+   "task_id": 0,
+   "init": 20,
+   "seed": 76299220,
+   "explore": true
+  },
+  {
+   "job": 807,
+   "task_id": 0,
+   "init": 21,
+   "seed": 86814729,
+   "explore": false
+  },
+  {
+   "job": 808,
+   "task_id": 0,
+   "init": 24,
+   "seed": 74679629,
+   "explore": true
+  },
+  {
+   "job": 809,
+   "task_id": 0,
+   "init": 33,
+   "seed": 30123200,
+   "explore": true
+  },
+  {
+   "job": 810,
+   "task_id": 0,
+   "init": 43,
+   "seed": 14037159,
+   "explore": false
+  },
+  {
+   "job": 811,
+   "task_id": 0,
+   "init": 18,
+   "seed": 70059674,
+   "explore": false
+  },
+  {
+   "job": 812,
+   "task_id": 0,
+   "init": 31,
+   "seed": 99716945,
+   "explore": false
+  },
+  {
+   "job": 813,
+   "task_id": 0,
+   "init": 32,
+   "seed": 11249759,
+   "explore": false
+  },
+  {
+   "job": 814,
+   "task_id": 0,
+   "init": 11,
+   "seed": 11907178,
+   "explore": true
+  },
+  {
+   "job": 815,
+   "task_id": 0,
+   "init": 48,
+   "seed": 42829208,
+   "explore": false
+  },
+  {
+   "job": 816,
+   "task_id": 0,
+   "init": 1,
+   "seed": 98140222,
+   "explore": false
+  },
+  {
+   "job": 817,
+   "task_id": 0,
+   "init": 17,
+   "seed": 50493439,
+   "explore": false
+  },
+  {
+   "job": 818,
+   "task_id": 0,
+   "init": 38,
+   "seed": 15930060,
+   "explore": true
+  },
+  {
+   "job": 819,
+   "task_id": 0,
+   "init": 5,
+   "seed": 45400683,
+   "explore": false
+  },
+  {
+   "job": 820,
+   "task_id": 0,
+   "init": 42,
+   "seed": 3599812,
+   "explore": false
+  },
+  {
+   "job": 821,
+   "task_id": 0,
+   "init": 23,
+   "seed": 41135262,
+   "explore": false
+  },
+  {
+   "job": 822,
+   "task_id": 0,
+   "init": 4,
+   "seed": 43295069,
+   "explore": true
+  },
+  {
+   "job": 823,
+   "task_id": 0,
+   "init": 0,
+   "seed": 85601567,
+   "explore": false
+  },
+  {
+   "job": 824,
+   "task_id": 0,
+   "init": 45,
+   "seed": 11055419,
+   "explore": false
+  },
+  {
+   "job": 825,
+   "task_id": 0,
+   "init": 6,
+   "seed": 40128739,
+   "explore": false
+  },
+  {
+   "job": 826,
+   "task_id": 0,
+   "init": 15,
+   "seed": 16501309,
+   "explore": false
+  },
+  {
+   "job": 827,
+   "task_id": 0,
+   "init": 34,
+   "seed": 4665031,
+   "explore": false
+  },
+  {
+   "job": 828,
+   "task_id": 0,
+   "init": 39,
+   "seed": 18164698,
+   "explore": false
+  },
+  {
+   "job": 829,
+   "task_id": 0,
+   "init": 7,
+   "seed": 18019953,
+   "explore": false
+  },
+  {
+   "job": 830,
+   "task_id": 0,
+   "init": 14,
+   "seed": 36563565,
+   "explore": true
+  },
+  {
+   "job": 831,
+   "task_id": 0,
+   "init": 16,
+   "seed": 69875046,
+   "explore": false
+  },
+  {
+   "job": 832,
+   "task_id": 0,
+   "init": 8,
+   "seed": 37384747,
+   "explore": false
+  },
+  {
+   "job": 833,
+   "task_id": 0,
+   "init": 27,
+   "seed": 70536468,
+   "explore": false
+  },
+  {
+   "job": 834,
+   "task_id": 0,
+   "init": 37,
+   "seed": 44003311,
+   "explore": false
+  },
+  {
+   "job": 835,
+   "task_id": 0,
+   "init": 41,
+   "seed": 61591560,
+   "explore": false
+  },
+  {
+   "job": 836,
+   "task_id": 0,
+   "init": 26,
+   "seed": 75638419,
+   "explore": true
+  },
+  {
+   "job": 837,
+   "task_id": 0,
+   "init": 30,
+   "seed": 5060521,
+   "explore": true
+  },
+  {
+   "job": 838,
+   "task_id": 0,
+   "init": 9,
+   "seed": 13550963,
+   "explore": false
+  },
+  {
+   "job": 839,
+   "task_id": 0,
+   "init": 2,
+   "seed": 46886482,
+   "explore": true
+  },
+  {
+   "job": 840,
+   "task_id": 0,
+   "init": 0,
+   "seed": 91072678,
+   "explore": true
+  },
+  {
+   "job": 841,
+   "task_id": 0,
+   "init": 6,
+   "seed": 7553686,
+   "explore": false
+  },
+  {
+   "job": 842,
+   "task_id": 0,
+   "init": 43,
+   "seed": 75395281,
+   "explore": true
+  },
+  {
+   "job": 843,
+   "task_id": 0,
+   "init": 7,
+   "seed": 45860392,
+   "explore": false
+  },
+  {
+   "job": 844,
+   "task_id": 0,
+   "init": 41,
+   "seed": 26360423,
+   "explore": true
+  },
+  {
+   "job": 845,
+   "task_id": 0,
+   "init": 26,
+   "seed": 77683654,
+   "explore": false
+  },
+  {
+   "job": 846,
+   "task_id": 0,
+   "init": 9,
+   "seed": 80067858,
+   "explore": false
+  },
+  {
+   "job": 847,
+   "task_id": 0,
+   "init": 24,
+   "seed": 34352639,
+   "explore": false
+  },
+  {
+   "job": 848,
+   "task_id": 0,
+   "init": 1,
+   "seed": 20587826,
+   "explore": false
+  },
+  {
+   "job": 849,
+   "task_id": 0,
+   "init": 5,
+   "seed": 49274594,
+   "explore": true
+  },
+  {
+   "job": 850,
+   "task_id": 0,
+   "init": 2,
+   "seed": 31881884,
+   "explore": false
+  },
+  {
+   "job": 851,
+   "task_id": 0,
+   "init": 38,
+   "seed": 2398132,
+   "explore": true
+  },
+  {
+   "job": 852,
+   "task_id": 0,
+   "init": 17,
+   "seed": 6291816,
+   "explore": false
+  },
+  {
+   "job": 853,
+   "task_id": 0,
+   "init": 37,
+   "seed": 28661755,
+   "explore": true
+  },
+  {
+   "job": 854,
+   "task_id": 0,
+   "init": 32,
+   "seed": 79348386,
+   "explore": false
+  },
+  {
+   "job": 855,
+   "task_id": 0,
+   "init": 11,
+   "seed": 68454017,
+   "explore": false
+  },
+  {
+   "job": 856,
+   "task_id": 0,
+   "init": 33,
+   "seed": 3494766,
+   "explore": false
+  },
+  {
+   "job": 857,
+   "task_id": 0,
+   "init": 15,
+   "seed": 38565592,
+   "explore": false
+  },
+  {
+   "job": 858,
+   "task_id": 0,
+   "init": 18,
+   "seed": 33689926,
+   "explore": true
+  },
+  {
+   "job": 859,
+   "task_id": 0,
+   "init": 14,
+   "seed": 57227568,
+   "explore": false
+  },
+  {
+   "job": 860,
+   "task_id": 0,
+   "init": 16,
+   "seed": 21264745,
+   "explore": false
+  },
+  {
+   "job": 861,
+   "task_id": 0,
+   "init": 42,
+   "seed": 3614592,
+   "explore": false
+  },
+  {
+   "job": 862,
+   "task_id": 0,
+   "init": 8,
+   "seed": 71249796,
+   "explore": true
+  },
+  {
+   "job": 863,
+   "task_id": 0,
+   "init": 45,
+   "seed": 28805563,
+   "explore": false
+  },
+  {
+   "job": 864,
+   "task_id": 0,
+   "init": 31,
+   "seed": 71269363,
+   "explore": true
+  },
+  {
+   "job": 865,
+   "task_id": 0,
+   "init": 34,
+   "seed": 34012334,
+   "explore": false
+  },
+  {
+   "job": 866,
+   "task_id": 0,
+   "init": 10,
+   "seed": 74987914,
+   "explore": false
+  },
+  {
+   "job": 867,
+   "task_id": 0,
+   "init": 21,
+   "seed": 20359710,
+   "explore": true
+  },
+  {
+   "job": 868,
+   "task_id": 0,
+   "init": 27,
+   "seed": 96300323,
+   "explore": false
+  },
+  {
+   "job": 869,
+   "task_id": 0,
+   "init": 20,
+   "seed": 54736592,
+   "explore": false
+  },
+  {
+   "job": 870,
+   "task_id": 0,
+   "init": 4,
+   "seed": 5213340,
+   "explore": false
+  },
+  {
+   "job": 871,
+   "task_id": 0,
+   "init": 23,
+   "seed": 92802030,
+   "explore": true
+  },
+  {
+   "job": 872,
+   "task_id": 0,
+   "init": 48,
+   "seed": 46787243,
+   "explore": false
+  },
+  {
+   "job": 873,
+   "task_id": 0,
+   "init": 39,
+   "seed": 57746122,
+   "explore": true
+  },
+  {
+   "job": 874,
+   "task_id": 0,
+   "init": 30,
+   "seed": 15952705,
+   "explore": false
+  },
+  {
+   "job": 875,
+   "task_id": 0,
+   "init": 45,
+   "seed": 98115932,
+   "explore": false
+  },
+  {
+   "job": 876,
+   "task_id": 0,
+   "init": 31,
+   "seed": 13436336,
+   "explore": true
+  },
+  {
+   "job": 877,
+   "task_id": 0,
+   "init": 1,
+   "seed": 56748423,
+   "explore": false
+  },
+  {
+   "job": 878,
+   "task_id": 0,
+   "init": 14,
+   "seed": 22684665,
+   "explore": false
+  },
+  {
+   "job": 879,
+   "task_id": 0,
+   "init": 11,
+   "seed": 95344023,
+   "explore": false
+  },
+  {
+   "job": 880,
+   "task_id": 0,
+   "init": 2,
+   "seed": 33482416,
+   "explore": false
+  },
+  {
+   "job": 881,
+   "task_id": 0,
+   "init": 7,
+   "seed": 36484532,
+   "explore": false
+  },
+  {
+   "job": 882,
+   "task_id": 0,
+   "init": 16,
+   "seed": 27128499,
+   "explore": false
+  },
+  {
+   "job": 883,
+   "task_id": 0,
+   "init": 18,
+   "seed": 50707748,
+   "explore": true
+  },
+  {
+   "job": 884,
+   "task_id": 0,
+   "init": 24,
+   "seed": 256191,
+   "explore": true
+  },
+  {
+   "job": 885,
+   "task_id": 0,
+   "init": 0,
+   "seed": 44404971,
+   "explore": true
+  },
+  {
+   "job": 886,
+   "task_id": 0,
+   "init": 8,
+   "seed": 2340175,
+   "explore": false
+  },
+  {
+   "job": 887,
+   "task_id": 0,
+   "init": 43,
+   "seed": 3604558,
+   "explore": false
+  },
+  {
+   "job": 888,
+   "task_id": 0,
+   "init": 6,
+   "seed": 78591211,
+   "explore": false
+  },
+  {
+   "job": 889,
+   "task_id": 0,
+   "init": 27,
+   "seed": 30923388,
+   "explore": true
+  },
+  {
+   "job": 890,
+   "task_id": 0,
+   "init": 21,
+   "seed": 81892776,
+   "explore": false
+  },
+  {
+   "job": 891,
+   "task_id": 0,
+   "init": 48,
+   "seed": 33436648,
+   "explore": false
+  },
+  {
+   "job": 892,
+   "task_id": 0,
+   "init": 32,
+   "seed": 18236684,
+   "explore": false
+  },
+  {
+   "job": 893,
+   "task_id": 0,
+   "init": 37,
+   "seed": 35054236,
+   "explore": true
+  },
+  {
+   "job": 894,
+   "task_id": 0,
+   "init": 17,
+   "seed": 37970571,
+   "explore": true
+  },
+  {
+   "job": 895,
+   "task_id": 0,
+   "init": 42,
+   "seed": 92486271,
+   "explore": false
+  },
+  {
+   "job": 896,
+   "task_id": 0,
+   "init": 9,
+   "seed": 60623939,
+   "explore": false
+  },
+  {
+   "job": 897,
+   "task_id": 0,
+   "init": 26,
+   "seed": 96427445,
+   "explore": true
+  },
+  {
+   "job": 898,
+   "task_id": 0,
+   "init": 23,
+   "seed": 41679361,
+   "explore": false
+  },
+  {
+   "job": 899,
+   "task_id": 0,
+   "init": 38,
+   "seed": 56318344,
+   "explore": false
+  },
+  {
+   "job": 900,
+   "task_id": 0,
+   "init": 33,
+   "seed": 52362425,
+   "explore": false
+  },
+  {
+   "job": 901,
+   "task_id": 0,
+   "init": 34,
+   "seed": 20499923,
+   "explore": false
+  },
+  {
+   "job": 902,
+   "task_id": 0,
+   "init": 10,
+   "seed": 59591270,
+   "explore": false
+  },
+  {
+   "job": 903,
+   "task_id": 0,
+   "init": 15,
+   "seed": 6252663,
+   "explore": true
+  },
+  {
+   "job": 904,
+   "task_id": 0,
+   "init": 5,
+   "seed": 79317614,
+   "explore": true
+  },
+  {
+   "job": 905,
+   "task_id": 0,
+   "init": 20,
+   "seed": 36224476,
+   "explore": false
+  },
+  {
+   "job": 906,
+   "task_id": 0,
+   "init": 4,
+   "seed": 95136490,
+   "explore": false
+  },
+  {
+   "job": 907,
+   "task_id": 0,
+   "init": 39,
+   "seed": 97081416,
+   "explore": false
+  },
+  {
+   "job": 908,
+   "task_id": 0,
+   "init": 30,
+   "seed": 15392079,
+   "explore": true
+  },
+  {
+   "job": 909,
+   "task_id": 0,
+   "init": 41,
+   "seed": 54905742,
+   "explore": false
+  },
+  {
+   "job": 910,
+   "task_id": 0,
+   "init": 15,
+   "seed": 30844252,
+   "explore": true
+  },
+  {
+   "job": 911,
+   "task_id": 0,
+   "init": 45,
+   "seed": 89534618,
+   "explore": false
+  },
+  {
+   "job": 912,
+   "task_id": 0,
+   "init": 41,
+   "seed": 1517190,
+   "explore": false
+  },
+  {
+   "job": 913,
+   "task_id": 0,
+   "init": 38,
+   "seed": 59590094,
+   "explore": true
+  },
+  {
+   "job": 914,
+   "task_id": 0,
+   "init": 39,
+   "seed": 43509825,
+   "explore": false
+  },
+  {
+   "job": 915,
+   "task_id": 0,
+   "init": 18,
+   "seed": 45819485,
+   "explore": false
+  },
+  {
+   "job": 916,
+   "task_id": 0,
+   "init": 6,
+   "seed": 94617574,
+   "explore": true
+  },
+  {
+   "job": 917,
+   "task_id": 0,
+   "init": 31,
+   "seed": 66640363,
+   "explore": false
+  },
+  {
+   "job": 918,
+   "task_id": 0,
+   "init": 30,
+   "seed": 90203791,
+   "explore": false
+  },
+  {
+   "job": 919,
+   "task_id": 0,
+   "init": 16,
+   "seed": 64544674,
+   "explore": false
+  },
+  {
+   "job": 920,
+   "task_id": 0,
+   "init": 42,
+   "seed": 54306316,
+   "explore": false
+  },
+  {
+   "job": 921,
+   "task_id": 0,
+   "init": 23,
+   "seed": 49405309,
+   "explore": false
+  },
+  {
+   "job": 922,
+   "task_id": 0,
+   "init": 7,
+   "seed": 23688504,
+   "explore": true
+  },
+  {
+   "job": 923,
+   "task_id": 0,
+   "init": 17,
+   "seed": 44068675,
+   "explore": true
+  },
+  {
+   "job": 924,
+   "task_id": 0,
+   "init": 21,
+   "seed": 76832280,
+   "explore": true
+  },
+  {
+   "job": 925,
+   "task_id": 0,
+   "init": 48,
+   "seed": 86906239,
+   "explore": false
+  },
+  {
+   "job": 926,
+   "task_id": 0,
+   "init": 9,
+   "seed": 51996605,
+   "explore": false
+  },
+  {
+   "job": 927,
+   "task_id": 0,
+   "init": 32,
+   "seed": 60441789,
+   "explore": false
+  },
+  {
+   "job": 928,
+   "task_id": 0,
+   "init": 37,
+   "seed": 29972505,
+   "explore": false
+  },
+  {
+   "job": 929,
+   "task_id": 0,
+   "init": 5,
+   "seed": 68512991,
+   "explore": true
+  },
+  {
+   "job": 930,
+   "task_id": 0,
+   "init": 43,
+   "seed": 41075922,
+   "explore": false
+  },
+  {
+   "job": 931,
+   "task_id": 0,
+   "init": 4,
+   "seed": 64073305,
+   "explore": false
+  },
+  {
+   "job": 932,
+   "task_id": 0,
+   "init": 8,
+   "seed": 30877765,
+   "explore": true
+  },
+  {
+   "job": 933,
+   "task_id": 0,
+   "init": 34,
+   "seed": 7498299,
+   "explore": false
+  },
+  {
+   "job": 934,
+   "task_id": 0,
+   "init": 11,
+   "seed": 80698239,
+   "explore": true
+  },
+  {
+   "job": 935,
+   "task_id": 0,
+   "init": 2,
+   "seed": 72735650,
+   "explore": false
+  },
+  {
+   "job": 936,
+   "task_id": 0,
+   "init": 33,
+   "seed": 76295830,
+   "explore": false
+  },
+  {
+   "job": 937,
+   "task_id": 0,
+   "init": 10,
+   "seed": 38737375,
+   "explore": true
+  },
+  {
+   "job": 938,
+   "task_id": 0,
+   "init": 0,
+   "seed": 89553189,
+   "explore": true
+  },
+  {
+   "job": 939,
+   "task_id": 0,
+   "init": 24,
+   "seed": 47237773,
+   "explore": true
+  },
+  {
+   "job": 940,
+   "task_id": 0,
+   "init": 20,
+   "seed": 27794386,
+   "explore": false
+  },
+  {
+   "job": 941,
+   "task_id": 0,
+   "init": 14,
+   "seed": 89149628,
+   "explore": true
+  },
+  {
+   "job": 942,
+   "task_id": 0,
+   "init": 27,
+   "seed": 70785272,
+   "explore": false
+  },
+  {
+   "job": 943,
+   "task_id": 0,
+   "init": 26,
+   "seed": 85133229,
+   "explore": false
+  },
+  {
+   "job": 944,
+   "task_id": 0,
+   "init": 1,
+   "seed": 7626504,
+   "explore": false
+  },
+  {
+   "job": 945,
+   "task_id": 0,
+   "init": 24,
+   "seed": 67352351,
+   "explore": true
+  },
+  {
+   "job": 946,
+   "task_id": 0,
+   "init": 23,
+   "seed": 48652250,
+   "explore": false
+  },
+  {
+   "job": 947,
+   "task_id": 0,
+   "init": 31,
+   "seed": 2333671,
+   "explore": false
+  },
+  {
+   "job": 948,
+   "task_id": 0,
+   "init": 18,
+   "seed": 41877094,
+   "explore": false
+  },
+  {
+   "job": 949,
+   "task_id": 0,
+   "init": 41,
+   "seed": 84005692,
+   "explore": false
+  },
+  {
+   "job": 950,
+   "task_id": 0,
+   "init": 11,
+   "seed": 23824555,
+   "explore": true
+  },
+  {
+   "job": 951,
+   "task_id": 0,
+   "init": 45,
+   "seed": 67417427,
+   "explore": false
+  },
+  {
+   "job": 952,
+   "task_id": 0,
+   "init": 0,
+   "seed": 52367964,
+   "explore": false
+  },
+  {
+   "job": 953,
+   "task_id": 0,
+   "init": 20,
+   "seed": 84324447,
+   "explore": false
+  },
+  {
+   "job": 954,
+   "task_id": 0,
+   "init": 8,
+   "seed": 50178765,
+   "explore": false
+  },
+  {
+   "job": 955,
+   "task_id": 0,
+   "init": 5,
+   "seed": 30223718,
+   "explore": true
+  },
+  {
+   "job": 956,
+   "task_id": 0,
+   "init": 21,
+   "seed": 3931679,
+   "explore": true
+  },
+  {
+   "job": 957,
+   "task_id": 0,
+   "init": 7,
+   "seed": 21610307,
+   "explore": false
+  },
+  {
+   "job": 958,
+   "task_id": 0,
+   "init": 37,
+   "seed": 63232233,
+   "explore": true
+  },
+  {
+   "job": 959,
+   "task_id": 0,
+   "init": 38,
+   "seed": 32488149,
+   "explore": false
+  },
+  {
+   "job": 960,
+   "task_id": 0,
+   "init": 48,
+   "seed": 14119050,
+   "explore": true
+  },
+  {
+   "job": 961,
+   "task_id": 0,
+   "init": 32,
+   "seed": 87743581,
+   "explore": false
+  },
+  {
+   "job": 962,
+   "task_id": 0,
+   "init": 1,
+   "seed": 10092307,
+   "explore": false
+  },
+  {
+   "job": 963,
+   "task_id": 0,
+   "init": 34,
+   "seed": 106959,
+   "explore": false
+  },
+  {
+   "job": 964,
+   "task_id": 0,
+   "init": 4,
+   "seed": 25295813,
+   "explore": false
+  },
+  {
+   "job": 965,
+   "task_id": 0,
+   "init": 6,
+   "seed": 57979329,
+   "explore": true
+  },
+  {
+   "job": 966,
+   "task_id": 0,
+   "init": 9,
+   "seed": 74305979,
+   "explore": false
+  },
+  {
+   "job": 967,
+   "task_id": 0,
+   "init": 42,
+   "seed": 15617011,
+   "explore": false
+  },
+  {
+   "job": 968,
+   "task_id": 0,
+   "init": 33,
+   "seed": 45987331,
+   "explore": true
+  },
+  {
+   "job": 969,
+   "task_id": 0,
+   "init": 27,
+   "seed": 65062759,
+   "explore": false
+  },
+  {
+   "job": 970,
+   "task_id": 0,
+   "init": 14,
+   "seed": 31762039,
+   "explore": false
+  },
+  {
+   "job": 971,
+   "task_id": 0,
+   "init": 10,
+   "seed": 21263129,
+   "explore": false
+  },
+  {
+   "job": 972,
+   "task_id": 0,
+   "init": 15,
+   "seed": 84631143,
+   "explore": false
+  },
+  {
+   "job": 973,
+   "task_id": 0,
+   "init": 39,
+   "seed": 84164414,
+   "explore": false
+  },
+  {
+   "job": 974,
+   "task_id": 0,
+   "init": 2,
+   "seed": 71246165,
+   "explore": false
+  },
+  {
+   "job": 975,
+   "task_id": 0,
+   "init": 26,
+   "seed": 76666346,
+   "explore": false
+  },
+  {
+   "job": 976,
+   "task_id": 0,
+   "init": 17,
+   "seed": 51695682,
+   "explore": false
+  },
+  {
+   "job": 977,
+   "task_id": 0,
+   "init": 43,
+   "seed": 13823101,
+   "explore": true
+  },
+  {
+   "job": 978,
+   "task_id": 0,
+   "init": 16,
+   "seed": 73372150,
+   "explore": true
+  },
+  {
+   "job": 979,
+   "task_id": 0,
+   "init": 30,
+   "seed": 35865264,
+   "explore": true
+  },
+  {
+   "job": 980,
+   "task_id": 0,
+   "init": 34,
+   "seed": 85387041,
+   "explore": true
+  },
+  {
+   "job": 981,
+   "task_id": 0,
+   "init": 38,
+   "seed": 34160963,
+   "explore": false
+  },
+  {
+   "job": 982,
+   "task_id": 0,
+   "init": 0,
+   "seed": 61499358,
+   "explore": false
+  },
+  {
+   "job": 983,
+   "task_id": 0,
+   "init": 17,
+   "seed": 17007183,
+   "explore": true
+  },
+  {
+   "job": 984,
+   "task_id": 0,
+   "init": 32,
+   "seed": 74425567,
+   "explore": false
+  },
+  {
+   "job": 985,
+   "task_id": 0,
+   "init": 31,
+   "seed": 90473734,
+   "explore": true
+  },
+  {
+   "job": 986,
+   "task_id": 0,
+   "init": 33,
+   "seed": 55113487,
+   "explore": false
+  },
+  {
+   "job": 987,
+   "task_id": 0,
+   "init": 4,
+   "seed": 24313334,
+   "explore": true
+  },
+  {
+   "job": 988,
+   "task_id": 0,
+   "init": 42,
+   "seed": 29923357,
+   "explore": false
+  },
+  {
+   "job": 989,
+   "task_id": 0,
+   "init": 20,
+   "seed": 13830552,
+   "explore": true
+  },
+  {
+   "job": 990,
+   "task_id": 0,
+   "init": 14,
+   "seed": 82990173,
+   "explore": true
+  },
+  {
+   "job": 991,
+   "task_id": 0,
+   "init": 30,
+   "seed": 96490201,
+   "explore": false
+  },
+  {
+   "job": 992,
+   "task_id": 0,
+   "init": 48,
+   "seed": 43744692,
+   "explore": true
+  },
+  {
+   "job": 993,
+   "task_id": 0,
+   "init": 18,
+   "seed": 28649723,
+   "explore": false
+  },
+  {
+   "job": 994,
+   "task_id": 0,
+   "init": 6,
+   "seed": 30321554,
+   "explore": false
+  },
+  {
+   "job": 995,
+   "task_id": 0,
+   "init": 8,
+   "seed": 11135901,
+   "explore": false
+  },
+  {
+   "job": 996,
+   "task_id": 0,
+   "init": 37,
+   "seed": 73091078,
+   "explore": false
+  },
+  {
+   "job": 997,
+   "task_id": 0,
+   "init": 5,
+   "seed": 9494295,
+   "explore": false
+  },
+  {
+   "job": 998,
+   "task_id": 0,
+   "init": 15,
+   "seed": 8015205,
+   "explore": true
+  },
+  {
+   "job": 999,
+   "task_id": 0,
+   "init": 27,
+   "seed": 15033822,
+   "explore": false
+  }
+ ]
+}

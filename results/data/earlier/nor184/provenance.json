@@ -1,0 +1,15 @@
+{
+ "file_sha1": {
+  "harness.py": "ae012189e72f",
+  "sim_libero.py": "f026c804c242",
+  "reason_exp.py": "c567ea1b5cbc",
+  "eval_t0.py": "d8ab227355a8",
+  "rollout_t0.py": "8f1ea64a9be0",
+  "multiview.py": "08523c4dfc72",
+  "eval_multiview.py": "6d61344a3696",
+  "llm.py": "f80874b24fc8",
+  "water_bottle_obj.py": "40958283c096"
+ },
+ "flags": "--perception gt --no-vla-watch (NOR-181 had neither)",
+ "compare": "runs/nor181/{B,D} jobs 0-19"
+}

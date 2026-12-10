@@ -1,0 +1,82 @@
+[
+ {
+  "tag": "t0_i3_k0",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t0_i3_k70",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t0_i12_k0",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t0_i12_k70",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t0_i13_k0",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t0_i13_k70",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t0_i19_k0",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t0_i19_k70",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t0_i22_k0",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t0_i22_k70",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t100_i3_k0",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t100_i3_k70",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t100_i12_k0",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t100_i12_k70",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t100_i13_k0",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t100_i13_k70",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t100_i19_k0",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t100_i19_k70",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t100_i22_k0",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ },
+ {
+  "tag": "t100_i22_k70",
+  "error": "RuntimeError('HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen2.5-vl-72b-instruct is temporarily rate-limited upstream. Please retry shortly, or add your"
+ }
+]

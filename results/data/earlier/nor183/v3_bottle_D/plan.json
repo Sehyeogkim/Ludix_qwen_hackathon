@@ -1,0 +1,76 @@
+{
+ "exp": "N183_bottle",
+ "n": 10,
+ "jobs": [
+  {
+   "job": 0,
+   "task_id": 100,
+   "init": 3,
+   "seed": 77972702,
+   "rep": 0
+  },
+  {
+   "job": 1,
+   "task_id": 100,
+   "init": 12,
+   "seed": 93788632,
+   "rep": 0
+  },
+  {
+   "job": 2,
+   "task_id": 100,
+   "init": 13,
+   "seed": 14134748,
+   "rep": 0
+  },
+  {
+   "job": 3,
+   "task_id": 100,
+   "init": 19,
+   "seed": 7732614,
+   "rep": 0
+  },
+  {
+   "job": 4,
+   "task_id": 100,
+   "init": 22,
+   "seed": 44931249,
+   "rep": 0
+  },
+  {
+   "job": 5,
+   "task_id": 100,
+   "init": 25,
+   "seed": 45532598,
+   "rep": 0
+  },
+  {
+   "job": 6,
+   "task_id": 100,
+   "init": 28,
+   "seed": 25774662,
+   "rep": 0
+  },
+  {
+   "job": 7,
+   "task_id": 100,
+   "init": 29,
+   "seed": 41723126,
+   "rep": 0
+  },
+  {
+   "job": 8,
+   "task_id": 100,
+   "init": 35,
+   "seed": 44582316,
+   "rep": 0
+  },
+  {
+   "job": 9,
+   "task_id": 100,
+   "init": 36,
+   "seed": 31068877,
+   "rep": 0
+  }
+ ]
+}

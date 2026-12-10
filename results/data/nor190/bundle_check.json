@@ -1,0 +1,222 @@
+[
+ {
+  "rid": "D_j000_i03",
+  "query": "gripper closed fully on nothing at the alphabet soup but it did not lift; alphabet soup 7cm below of gripper; phase grasp",
+  "ft": "grasp_miss",
+  "target": "alphabet_soup_1",
+  "v1": [
+   "eve+",
+   "eve+",
+   "eve+",
+   "eve+",
+   "eve+"
+  ],
+  "v2": [
+   "rec+",
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+"
+  ],
+  "header": "WHAT WORKED HERE (grasp_miss on the alphabet soup, this task, 299/380 past failures recovered):\n- worked x148: grasp(\"alphabet soup\"); place_in(\"basket\")\n- worked x80: grasp(\"alphabet soup\"); place_in(\"basket\", height=0.10)\n- worked x20: grasp(\"alphabet soup\"); place_in(\"basket\"); grasp(\"tomato sauce\"); place_in(\"basket\")",
+  "v2_prompt": "WHAT WORKED HERE (grasp_miss on the alphabet soup, this task, 299/380 past failures recovered):\n- worked x148: grasp(\"alphabet soup\"); place_in(\"basket\")\n- worked x80: grasp(\"alphabet soup\"); place_in(\"basket\", height=0.10)\n- worked x20: grasp(\"alphabet soup\"); place_in(\"basket\"); grasp(\"tomato sauce\"); place_in(\"basket\")\n\nMemory (failure; utility = 0.6 recovered + 0.3 task finished + 0.1 speed, from measured runs):\nCards marked RECOVERY show code that worked after a failure; EVENT cards only describe a failure.\n[orchCVimg_t00_i07_t00_j0458_i07_r00 u=0.82 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the milk carton but it did not lift; milk carton 2cm ahead, 4cm left, 23cm below of gripper; fingers touched it; phase grasp, t=3.8s; recovered later (grasp failure, alphabet soup; task: ... Code that worked (code_skills): ```python\ngrasp('alphabet soup')\nplace_in('basket', height=0.10)\n```\n[orchCVimg_t00_i33_t00_j0721_i33_r00 u=0.82 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 6cm behind, 9cm right, 26cm below of gripper; fingers touched it; phase grasp, t=3.4s; recovered later (grasp failure, alphab ... Code that worked (code_skills): ```python\nplace_in(\"basket\", height=0.10)\ngrasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.10)\n```\n[orchCVimg_t00_i20_t00_j0581_i20_r00 u=0.81 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 9cm behind, 24cm right, 24cm below of gripper; fingers touched it; phase grasp, t=2.6s; recovered later (grasp failure, alpha ... Code that worked (code_skills): ```python\ngrasp(\"alphabet_soup_1\")\nplace_in(\"basket_1\")\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\")\n```\n[orchCVimg_t00_i06_t00_j0559_i06_e00 u=0.90 EVENT] memory_id: orchCVimg_t00_i06_t00_j0559_i06_e00 gripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 8cm behind, 14cm right, 25cm below of gripper; fingers touched it; phase grasp, t=3.0s; recovered later Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Recovery: code_skills (recovered) after the missed grasp, close"
+ },
+ {
+  "rid": "D_j000_i03",
+  "query": "alphabet soup was knocked over by the arm or another object without being grasped; phase place",
+  "ft": "collision",
+  "target": "alphabet_soup_1",
+  "v1": [
+   "rec+",
+   "eve+",
+   "eve+",
+   "eve+",
+   "eve+"
+  ],
+  "v2": [
+   "rec+",
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+"
+  ],
+  "header": "WHAT WORKED HERE (collision on the alphabet soup, this task, 548/609 past failures recovered):\n- worked x155: grasp(\"alphabet soup\"); place_in(\"basket\")\n- worked x134: place_in(\"basket\", height=0.10)\n- worked x75: grasp(\"alphabet soup\"); place_in(\"basket\", height=0.10)",
+  "v2_prompt": "WHAT WORKED HERE (collision on the alphabet soup, this task, 548/609 past failures recovered):\n- worked x155: grasp(\"alphabet soup\"); place_in(\"basket\")\n- worked x134: place_in(\"basket\", height=0.10)\n- worked x75: grasp(\"alphabet soup\"); place_in(\"basket\", height=0.10)\n\nMemory (failure; utility = 0.6 recovered + 0.3 task finished + 0.1 speed, from measured runs):\nCards marked RECOVERY show code that worked after a failure; EVENT cards only describe a failure.\n[orchCVimg_t00_i05_t00_j0491_i05_r00 u=0.94 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: alphabet soup can was knocked over by the arm or another object without being grasped (moved 7cm left, 3cm above); phase approach, t=18.6s; recovered later (collision or push, alphabet soup; task: put both the alphabet soup and the tomato sauce in the basket). How it recovered: none: after bumping it\n[orchCVimg_t00_i20_t00_j0310_i20_r00 u=0.86 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: orange juice carton was knocked over by the arm or another object without being grasped (moved 5cm right) (not a task object); phase approach, t=1.6s; recovered later (collision or push, alphabet soup; task: put both the ... Code that worked (code_skills): ```python\nplace_in(\"basket\", height=0.10)\n```\n[orchCVimg_t00_i20_t00_j0456_i20_r00 u=0.86 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: orange juice carton was knocked over by the arm or another object without being grasped (moved 11cm right, 4cm below) (not a task object); phase approach, t=1.6s; recovered later (collision or push, alphabet soup; task: p ... Code that worked (code_skills): ```python\ngrasp(\"alphabet soup\")\nplace_in(\"basket\")\n```\n[orchCVimg_t00_i14_t00_j0589_i14_e03 u=0.90 EVENT] memory_id: orchCVimg_t00_i14_t00_j0589_i14_e03 alphabet soup can was knocked over by the arm or another object without being grasped (moved 2cm ahead, 9cm right, 1cm above); phase approach, t=16.2s; recovered later Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Recovery: code_skills (recovered) after the missed grasp (3 failures in a row), pushed the alph\n[orchCVimg_t00_i20_t00_j0940_i20_e03 u=0.90 EVENT] memory_id: orchCVimg_t00_i20_t00_j0940_i20_e03 alphabet soup can was knocked over by the arm or another object without being grasped (moved 6cm ahead, 9cm right, 2cm above); phase approach, t=16.4s; recovered later Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Recovery: vla (recovered) after the missed grasp (3 failures in a row), pushed the tomato sauce"
+ },
+ {
+  "rid": "D_j000_i03",
+  "query": "robot stopped moving with gripper open near the tomato sauce; tomato sauce 4cm ahead, 22cm right, 25cm below of gripper; phase stall",
+  "ft": "stall",
+  "target": "tomato_sauce_1",
+  "v1": [
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+",
+   "eve+"
+  ],
+  "v2": [
+   "rec+",
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+"
+  ],
+  "header": "WHAT WORKED HERE (stall on the tomato sauce, this task, 4/8 past failures recovered):\n- worked x1: move_to([...], max_steps=35); open_gripper()\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.06)\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)",
+  "v2_prompt": "WHAT WORKED HERE (stall on the tomato sauce, this task, 4/8 past failures recovered):\n- worked x1: move_to([...], max_steps=35); open_gripper()\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.06)\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)\n\nMemory (failure; utility = 0.6 recovered + 0.3 task finished + 0.1 speed, from measured runs):\nCards marked RECOVERY show code that worked after a failure; EVENT cards only describe a failure.\n[orchCVimg_t00_i45_t00_j0745_i45_r01 u=0.90 RECOVERY] Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes. Failure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce; task: put both the ... Code that worked (code_skills): ```python\ngrasp(\"tomato sauce\")\nplace_in(\"basket\")\n```\n[orchCVimg_t00_i45_t00_j0247_i45_r01 u=0.90 RECOVERY] Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes. Failure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, tomato sauce; task: put ... Code that worked (code_skills): ```python\nmove_to([0.0045, 0.2518, 0.68], max_steps=35)\nopen_gripper()\n```\n[orchCVimg_t00_i24_t00_j0782_i24_r01 u=0.64 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 11cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later (grasp failure, tomat ... Code that worked (code_skills): ```python\ngrasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.10)\n```\n[orchCVimg_t00_i21_t00_j0924_i21_e02 u=0.90 EVENT] memory_id: orchCVimg_t00_i21_t00_j0924_i21_e02 robot stopped moving for 2.0s with gripper open, away from any object; nearest tomato sauce can is 10cm behind, 5cm right, 7cm below of gripper; phase approach, t=12.7s; recovered later Final outcome: success. Readable as mid-task failure: low. Recovered after failure: yes. Recovery: observed, after 4.1s: gripper moved 7cm behind, 2cm right, 1cm below"
+ },
+ {
+  "rid": "D_j001_i12",
+  "query": "robot stopped moving with gripper open near the tomato sauce; tomato sauce 53cm right, 20cm below of gripper; phase stall",
+  "ft": "stall",
+  "target": "tomato_sauce_1",
+  "v1": [
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+",
+   "eve+"
+  ],
+  "v2": [
+   "rec+",
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+"
+  ],
+  "header": "WHAT WORKED HERE (stall on the tomato sauce, this task, 4/8 past failures recovered):\n- worked x1: move_to([...], max_steps=35); open_gripper()\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.06)\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)",
+  "v2_prompt": "WHAT WORKED HERE (stall on the tomato sauce, this task, 4/8 past failures recovered):\n- worked x1: move_to([...], max_steps=35); open_gripper()\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.06)\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)\n\nMemory (failure; utility = 0.6 recovered + 0.3 task finished + 0.1 speed, from measured runs):\nCards marked RECOVERY show code that worked after a failure; EVENT cards only describe a failure.\n[orchCVimg_t00_i45_t00_j0745_i45_r01 u=0.90 RECOVERY] Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes. Failure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce; task: put both the ... Code that worked (code_skills): ```python\ngrasp(\"tomato sauce\")\nplace_in(\"basket\")\n```\n[orchCVimg_t00_i45_t00_j0247_i45_r01 u=0.90 RECOVERY] Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes. Failure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, tomato sauce; task: put ... Code that worked (code_skills): ```python\nmove_to([0.0045, 0.2518, 0.68], max_steps=35)\nopen_gripper()\n```\n[orchCVimg_t00_i24_t00_j0782_i24_r01 u=0.64 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 11cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later (grasp failure, tomat ... Code that worked (code_skills): ```python\ngrasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.10)\n```\n[orchCVimg_t00_i21_t00_j0270_i21_e01 u=0.90 EVENT] memory_id: orchCVimg_t00_i21_t00_j0270_i21_e01 robot stopped moving for 2.1s with gripper open, away from any object; nearest tomato sauce can is 10cm behind, 4cm right, 7cm below of gripper; phase approach, t=12.3s; recovered later Final outcome: success. Readable as mid-task failure: low. Recovered after failure: yes. Recovery: observed, after 4.3s: gripper moved 7cm behind, 1cm right, 2cm below"
+ },
+ {
+  "rid": "D_j001_i12",
+  "query": "tomato sauce was knocked over by the arm or another object without being grasped; phase place",
+  "ft": "collision",
+  "target": "tomato_sauce_1",
+  "v1": [
+   "eve+",
+   "eve+",
+   "eve+",
+   "eve+",
+   "eve+"
+  ],
+  "v2": [
+   "rec+",
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+"
+  ],
+  "header": "WHAT WORKED HERE (collision on the tomato sauce, this task, 57/116 past failures recovered):\n- worked x14: grasp(\"tomato sauce\"); place_in(\"basket\")\n- worked x10: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)\n- worked x7: place_in(\"basket\", height=0.10)",
+  "v2_prompt": "WHAT WORKED HERE (collision on the tomato sauce, this task, 57/116 past failures recovered):\n- worked x14: grasp(\"tomato sauce\"); place_in(\"basket\")\n- worked x10: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)\n- worked x7: place_in(\"basket\", height=0.10)\n\nMemory (failure; utility = 0.6 recovered + 0.3 task finished + 0.1 speed, from measured runs):\nCards marked RECOVERY show code that worked after a failure; EVENT cards only describe a failure.\n[orchCVimg_t00_i01_t00_j0360_i01_r01 u=0.83 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: tomato sauce can was knocked over by the arm or another object without being grasped (moved 7cm behind); phase approach, t=12.2s; recovered later (collision or push, tomato sauce; task: put both the alphabet soup and the ... Code that worked (code_skills): ```python\ngrasp('tomato sauce')\nplace_in('basket', height=0.10)\n```\n[orchCVimg_t00_i15_t00_j0364_i15_r01 u=0.73 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: tomato sauce can was knocked over by the arm or another object without being grasped (moved 9cm behind, 2cm left); phase approach, t=12.1s; recovered later (collision or push, tomato sauce; task: put both the alphabet sou ... Code that worked (code_skills): ```python\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\")\n```\n[orchCVimg_t00_i20_t00_j0456_i20_r01 u=0.73 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: tomato sauce can was knocked over by the arm or another object without being grasped (moved 5cm ahead); phase grasp, t=9.6s; recovered later (collision or push, tomato sauce; task: put both the alphabet soup and the tomat ... Code that worked (code_skills): ```python\nplace_in(\"basket\", height=0.10)\n```\n[orchCVimg_t00_i15_t00_j0294_i15_e03 u=0.90 EVENT] memory_id: orchCVimg_t00_i15_t00_j0294_i15_e03 tomato sauce can was knocked over by the arm or another object without being grasped (moved 4cm ahead, 1cm above); phase approach, t=13.5s; recovered later Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Recovery: vla (recovered) after bumping it (3 failures in a row), closed again but missed, moved 4cm behind"
+ },
+ {
+  "rid": "D_j001_i12",
+  "query": "gripper closed fully on nothing at the tomato sauce but it did not lift; tomato sauce 14cm ahead, 29cm left, 3cm below of gripper; phase grasp",
+  "ft": "grasp_miss",
+  "target": "tomato_sauce_1",
+  "v1": [
+   "eve+",
+   "eve+",
+   "eve+",
+   "eve+",
+   "eve+"
+  ],
+  "v2": [
+   "rec+",
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+"
+  ],
+  "header": "WHAT WORKED HERE (grasp_miss on the tomato sauce, this task, 108/279 past failures recovered):\n- worked x28: grasp(\"tomato sauce\"); place_in(\"basket\")\n- worked x21: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)\n- worked x12: place_in(\"basket\", height=0.10)",
+  "v2_prompt": "WHAT WORKED HERE (grasp_miss on the tomato sauce, this task, 108/279 past failures recovered):\n- worked x28: grasp(\"tomato sauce\"); place_in(\"basket\")\n- worked x21: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)\n- worked x12: place_in(\"basket\", height=0.10)\n\nMemory (failure; utility = 0.6 recovered + 0.3 task finished + 0.1 speed, from measured runs):\nCards marked RECOVERY show code that worked after a failure; EVENT cards only describe a failure.\n[orchCVimg_t00_i07_t00_j0552_i07_r01 u=0.67 RECOVERY] Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes. Failure: gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 5cm behind, 7cm below of gripper; no finger contact; phase grasp, t=14.7s; recovered later (grasp failure, tomato sauce; task ... Code that worked (code_skills): ```python\ngrasp('tomato sauce')\nplace_in('basket')\n```\n[orchCVimg_t00_i27_t00_j0260_i27_r01 u=0.67 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 5cm behind, 3cm right, 8cm below of gripper; fingers touched it; phase grasp, t=14.6s; recovered later (grasp failure, tomato s ... Code that worked (code_skills): ```python\ngrasp('tomato_sauce_1')\nplace_in('basket_1')\n```\n[orchCVimg_t00_i27_t00_j0105_i27_r01 u=0.52 RECOVERY] Final outcome: failure. Readable as mid-task failure: medium. Recovered after failure: yes. Failure: gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 6cm behind, 2cm right, 8cm below of gripper; no finger contact; phase grasp, t=14.6s; recovered later (grasp failure, tomato ... Code that worked (vla): ```python\nvla('pick up the tomato sauce and place it in the basket', 150)\n```\n[orchCVimg_t00_i15_t00_j0294_i15_e04 u=0.90 EVENT] memory_id: orchCVimg_t00_i15_t00_j0294_i15_e04 gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 4cm behind, 18cm right, 17cm below of gripper; fingers touched it; phase grasp, t=14.7s; recovered later Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Recovery: vla (recovered) after bumping it (3 failures in a row)"
+ },
+ {
+  "rid": "D_j002_i13",
+  "query": "robot stopped moving with gripper open near the tomato sauce; tomato sauce 2cm ahead, 23cm right, 27cm below of gripper; phase stall",
+  "ft": "stall",
+  "target": "tomato_sauce_1",
+  "v1": [
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+",
+   "eve+"
+  ],
+  "v2": [
+   "rec+",
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+"
+  ],
+  "header": "WHAT WORKED HERE (stall on the tomato sauce, this task, 4/8 past failures recovered):\n- worked x1: move_to([...], max_steps=35); open_gripper()\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.06)\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)",
+  "v2_prompt": "WHAT WORKED HERE (stall on the tomato sauce, this task, 4/8 past failures recovered):\n- worked x1: move_to([...], max_steps=35); open_gripper()\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.06)\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)\n\nMemory (failure; utility = 0.6 recovered + 0.3 task finished + 0.1 speed, from measured runs):\nCards marked RECOVERY show code that worked after a failure; EVENT cards only describe a failure.\n[orchCVimg_t00_i45_t00_j0745_i45_r01 u=0.90 RECOVERY] Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes. Failure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce; task: put both the ... Code that worked (code_skills): ```python\ngrasp(\"tomato sauce\")\nplace_in(\"basket\")\n```\n[orchCVimg_t00_i45_t00_j0247_i45_r01 u=0.90 RECOVERY] Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes. Failure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, tomato sauce; task: put ... Code that worked (code_skills): ```python\nmove_to([0.0045, 0.2518, 0.68], max_steps=35)\nopen_gripper()\n```\n[orchCVimg_t00_i24_t00_j0782_i24_r01 u=0.64 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 12cm behind, 11cm right, 24cm below of gripper; fingers touched it; phase grasp, t=13.2s; recovered later (grasp failure, tomat ... Code that worked (code_skills): ```python\ngrasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.10)\n```\n[orchCVimg_t00_i21_t00_j0270_i21_e01 u=0.90 EVENT] memory_id: orchCVimg_t00_i21_t00_j0270_i21_e01 robot stopped moving for 2.1s with gripper open, away from any object; nearest tomato sauce can is 10cm behind, 4cm right, 7cm below of gripper; phase approach, t=12.3s; recovered later Final outcome: success. Readable as mid-task failure: low. Recovered after failure: yes. Recovery: observed, after 4.3s: gripper moved 7cm behind, 1cm right, 2cm below"
+ },
+ {
+  "rid": "D_j002_i13",
+  "query": "gripper closed fully on nothing at the basket but it did not lift; basket 5cm right, 3cm below of gripper; phase grasp",
+  "ft": "grasp_miss",
+  "target": "basket_1",
+  "v1": [
+   "eve+",
+   "eve+",
+   "eve+",
+   "rec+",
+   "eve+"
+  ],
+  "v2": [
+   "rec+",
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+"
+  ],
+  "header": "WHAT WORKED HERE (grasp_miss (any object), this task, 409/667 past failures recovered):\n- worked x148: grasp(\"alphabet soup\"); place_in(\"basket\")\n- worked x80: grasp(\"alphabet soup\"); place_in(\"basket\", height=0.10)\n- worked x33: grasp(\"tomato sauce\"); place_in(\"basket\")",
+  "v2_prompt": "WHAT WORKED HERE (grasp_miss (any object), this task, 409/667 past failures recovered):\n- worked x148: grasp(\"alphabet soup\"); place_in(\"basket\")\n- worked x80: grasp(\"alphabet soup\"); place_in(\"basket\", height=0.10)\n- worked x33: grasp(\"tomato sauce\"); place_in(\"basket\")\n\nMemory (failure; utility = 0.6 recovered + 0.3 task finished + 0.1 speed, from measured runs):\nCards marked RECOVERY show code that worked after a failure; EVENT cards only describe a failure.\n[orchCVimg_t00_i38_t00_j0009_i38_r00 u=0.67 RECOVERY] Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the basket but it did not lift; basket 6cm ahead, 7cm left, 20cm below of gripper; fingers touched it; phase grasp, t=10.2s; recovered later (grasp failure, basket; task: put both the al ... Code that worked (code_skills): ```python\ngrasp('tomato_sauce_1')\nplace_in('basket_1')\n```\n[orchCVimg_t00_i30_t00_j0679_i30_r00 u=0.82 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the milk carton but it did not lift; milk carton 9cm right, 23cm below of gripper; fingers touched it; phase grasp, t=3.4s; recovered later (grasp failure, alphabet soup; task: put both ... Code that worked (code_skills): ```python\ngrasp(\"alphabet_soup_1\")\nplace_in(\"basket_1\")\n```\n[orchCVimg_t00_i30_t00_j0979_i30_r00 u=0.82 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the milk carton but it did not lift; milk carton 9cm right, 23cm below of gripper; fingers touched it; phase grasp, t=3.4s; recovered later (grasp failure, alphabet soup; task: put both ... Code that worked (code_skills): ```python\ngrasp(\"alphabet soup\")\nplace_in(\"basket\", height=0.10)\n```\n[orchCVimg_t00_i38_t00_j0851_i38_e01 u=0.90 EVENT] memory_id: orchCVimg_t00_i38_t00_j0851_i38_e01 gripper closed fully on nothing at the basket but it did not lift; basket 9cm ahead, 5cm right, 15cm below of gripper; fingers touched it; phase grasp, t=9.9s; recovered later Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Recovery: code_skills (recovered) after bumping it (3 failures in a row), closed again"
+ },
+ {
+  "rid": "D_j003_i19",
+  "query": "gripper closed fully on nothing at the alphabet soup but it did not lift; alphabet soup 1cm ahead, 2cm right, 2cm below of gripper; phase grasp",
+  "ft": "grasp_miss",
+  "target": "alphabet_soup_1",
+  "v1": [
+   "eve+",
+   "eve+",
+   "eve+",
+   "eve+",
+   "eve+"
+  ],
+  "v2": [
+   "rec+",
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+"
+  ],
+  "header": "WHAT WORKED HERE (grasp_miss on the alphabet soup, this task, 299/380 past failures recovered):\n- worked x148: grasp(\"alphabet soup\"); place_in(\"basket\")\n- worked x80: grasp(\"alphabet soup\"); place_in(\"basket\", height=0.10)\n- worked x20: grasp(\"alphabet soup\"); place_in(\"basket\"); grasp(\"tomato sauce\"); place_in(\"basket\")",
+  "v2_prompt": "WHAT WORKED HERE (grasp_miss on the alphabet soup, this task, 299/380 past failures recovered):\n- worked x148: grasp(\"alphabet soup\"); place_in(\"basket\")\n- worked x80: grasp(\"alphabet soup\"); place_in(\"basket\", height=0.10)\n- worked x20: grasp(\"alphabet soup\"); place_in(\"basket\"); grasp(\"tomato sauce\"); place_in(\"basket\")\n\nMemory (failure; utility = 0.6 recovered + 0.3 task finished + 0.1 speed, from measured runs):\nCards marked RECOVERY show code that worked after a failure; EVENT cards only describe a failure.\n[orchCVimg_t00_i33_t00_j0721_i33_r00 u=0.82 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 6cm behind, 9cm right, 26cm below of gripper; fingers touched it; phase grasp, t=3.4s; recovered later (grasp failure, alphab ... Code that worked (code_skills): ```python\nplace_in(\"basket\", height=0.10)\ngrasp(\"tomato sauce\")\nplace_in(\"basket\", height=0.10)\n```\n[orchCVimg_t00_i21_t00_j0061_i21_r00 u=0.82 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the milk carton but it did not lift; milk carton 2cm ahead, 3cm right, 24cm below of gripper; fingers touched it; phase grasp, t=3.6s; recovered later (grasp failure, alphabet soup; task ... Code that worked (code_skills): ```python\ngrasp('alphabet soup')\nplace_in('basket', height=0.10)\n```\n[orchCVimg_t00_i20_t00_j0581_i20_r00 u=0.81 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 9cm behind, 24cm right, 24cm below of gripper; fingers touched it; phase grasp, t=2.6s; recovered later (grasp failure, alpha ... Code that worked (code_skills): ```python\ngrasp(\"alphabet_soup_1\")\nplace_in(\"basket_1\")\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\")\n```\n[orchCVimg_t00_i20_t00_j0542_i20_e00 u=0.90 EVENT] memory_id: orchCVimg_t00_i20_t00_j0542_i20_e00 gripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 9cm behind, 20cm right, 23cm below of gripper; fingers touched it; phase grasp, t=2.6s; recovered later Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Recovery: code_skills (recovered) after the missed grasp, close"
+ },
+ {
+  "rid": "D_j003_i19",
+  "query": "robot stopped moving with gripper open near the tomato sauce; tomato sauce 8cm behind, 23cm right, 19cm below of gripper; phase stall",
+  "ft": "stall",
+  "target": "tomato_sauce_1",
+  "v1": [
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+",
+   "eve+"
+  ],
+  "v2": [
+   "rec+",
+   "rec+",
+   "rec+",
+   "eve+",
+   "eve+"
+  ],
+  "header": "WHAT WORKED HERE (stall on the tomato sauce, this task, 4/8 past failures recovered):\n- worked x1: move_to([...], max_steps=35); open_gripper()\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.06)\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)",
+  "v2_prompt": "WHAT WORKED HERE (stall on the tomato sauce, this task, 4/8 past failures recovered):\n- worked x1: move_to([...], max_steps=35); open_gripper()\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.06)\n- worked x1: grasp(\"tomato sauce\"); place_in(\"basket\", height=0.10)\n\nMemory (failure; utility = 0.6 recovered + 0.3 task finished + 0.1 speed, from measured runs):\nCards marked RECOVERY show code that worked after a failure; EVENT cards only describe a failure.\n[orchCVimg_t00_i45_t00_j0745_i45_r01 u=0.90 RECOVERY] Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes. Failure: robot stopped moving for 4.2s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 1cm left, 9cm below of gripper; phase approach, t=16.4s; recovered later (stalled, tomato sauce; task: put both the ... Code that worked (code_skills): ```python\ngrasp(\"tomato sauce\")\nplace_in(\"basket\")\n```\n[orchCVimg_t00_i45_t00_j0247_i45_r01 u=0.90 RECOVERY] Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes. Failure: robot stopped moving for 4.2s with gripper open, away from any object; nearest tomato sauce can is 9cm behind, 2cm left, 10cm below of gripper; phase approach, t=16.9s; recovered later (stalled, tomato sauce; task: put ... Code that worked (code_skills): ```python\nmove_to([0.0045, 0.2518, 0.68], max_steps=35)\nopen_gripper()\n```\n[orchCVimg_t00_i32_t00_j0984_i32_r01 u=0.70 RECOVERY] Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes. Failure: gripper closed fully on nothing at the tomato sauce can but it did not lift; tomato sauce can 8cm behind, 23cm right, 16cm below of gripper; fingers touched it; phase grasp, t=12.9s; recovered later (grasp failure, tomato ... Code that worked (code_skills): ```python\ngrasp(\"tomato_sauce_1\")\nplace_in(\"basket_1\")\n```\n[orchCVimg_t00_i21_t00_j0061_i21_e01 u=0.90 EVENT] memory_id: orchCVimg_t00_i21_t00_j0061_i21_e01 robot stopped moving for 2.0s with gripper open near the tomato sauce can; tomato sauce can 8cm behind, 3cm right, 7cm below of gripper; phase approach, t=12.4s; recovered later Final outcome: success. Readable as mid-task failure: low. Recovered after failure: yes. Recovery: observed, after 4.3s: gripper moved 5cm behind, 2cm below; 1 grasp attempt(s"
+ }
+]
