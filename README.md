@@ -1,97 +1,120 @@
 # Ludix: robots that remember how they recovered
 
-A Qwen orchestrator drives a LIBERO robot arm. It sees the scene through cameras, writes Python against a small
-skill API, and when code detects a failure it searches an AutoRAG memory of past failures and recoveries for
-advice. The memory grows while learning and is frozen for evaluation.
+Build with Qwen: AutoRAG Hackathon 2026 · Team WEMINE
 
-```
-camera images -> perception (Grounding DINO + SAM 2 + depth) -> qwen4-max writes code -> skills / SmolVLA
-                                                                        ^                       |
-                                   AutoRAG memory + qwen3.8-flash advice <---- failure detected -
+## What we did
+
+- A robot arm in simulation tries to put two cans in a basket, and sometimes fails partway (a missed grasp, a dropped can).
+- A Qwen model watches through cameras, writes code to recover, and can consult a memory of 1,000 past attempts.
+- We compared two ways of giving it that memory. **memory.md** hands it the whole memory as one note in every call. **AutoRAG** fetches only the past failures that match the current one.
+- On the same 20 test episodes, AutoRAG did best: **11/20**, versus 7/20 with memory.md and 9/20 with no memory.
+
+## Result
+
+LIBERO-10 task 0 ("put both the alphabet soup and the tomato sauce in the basket"). Every condition ran the same 20 evaluation episodes, on start states never used to build the memory. Details: [final_result/README.md](final_result/README.md).
+
+| Condition | Success | Per episode (O = success) | Cost |
+|---|---|---|---|
+| B. Qwen orchestrator, no memory | 9/20 | `O...O...OO...OO.OOO.` | $1.09 |
+| C. + memory.md (whole file in every call) | 7/20 | `O.OO.O..OO...O......` | $1.35 |
+| D. + AutoRAG (retrieved per failure) | **11/20** | `O.OOOO..O.O.OOO..O..` | $1.15 |
+| D, replicate run (same 20 episodes) | **11/20** | `O.O..O..OO..O.OO.OOO` | $1.26 |
+
+- **Takeaway:** retrieving only the experience that fits the current failure helped. Pasting the whole memory into every call did worse than no memory at all.
+- **Caveat 1 (not significant):** with 20 episodes per condition these gaps are within noise. Fisher exact test: D vs C p = 0.34, D vs B p = 0.75.
+- **Caveat 2 (single runs are noisy):** the D replicate repeated 11/20, but only 12 of the 20 episodes came out the same way.
+- **Caveat 3 (memory mismatch):** the memory was collected by a robot that knew exact object positions. The evaluated robot sees through a camera. That mismatch is one likely reason memory.md hurt.
+
+## Demo
+
+[![memory.md vs AutoRAG on the same start state](final_result/videos/recover_side_by_side_v3_contact.jpg)](final_result/videos/recover_side_by_side_v3.mp4)
+
+Same start state, side by side. With memory.md, the robot repeats a generic recipe and fails. With AutoRAG, it retrieves a card for the same failure, re-grasps and succeeds. All clips replay recorded simulator states. What each clip shows: [final_result/videos/README.md](final_result/videos/README.md).
+
+Web UI (recorded episodes, the experience library, a failure/recovery comparison): https://ludix-qwen-hackathon.vercel.app. To run it locally:
+
+```sh
+cd ui && npm ci && npm run dev      # http://127.0.0.1:5181
 ```
 
-## Layout
+## How it works
+
+```mermaid
+flowchart LR
+  CAM[Camera images] --> PER[Perception<br/>Grounding DINO + SAM 2.1 + depth]
+  PER --> ORC[qwen4-max orchestrator<br/>writes Python]
+  ORC --> SK[Code skills<br/>move_above / grasp / place_in]
+  ORC --> VLA[SmolVLA policy]
+  SK --> DET{Failure detected in code?<br/>gripper width, stall, re-perceived pose}
+  VLA --> DET
+  DET -- no --> DONE[Next step / success]
+  DET -- yes --> RAG[AutoRAG: 300 candidates<br/>Qwen3-Embedding-0.6B]
+  RAG --> RR[Rerank: failure type, then object, then utility<br/>0.6 recovered + 0.3 success + 0.1 speed]
+  RR --> ADV[Top 5 + lesson + contrast pair<br/>qwen3.8-flash advisor]
+  ADV --> ORC
+```
+
+The memory holds 6,935 cards built from 1,000 earlier rollouts of the same task, in four kinds: event, recovery, lesson and pair (S8ko schema). memory.md and AutoRAG were built from exactly the same rollouts, and both were frozen during evaluation.
+
+## Models
+
+| Model | Used for |
+|---|---|
+| qwen4-max (thinking on, budget 1,500 tokens) | Orchestrator: reads images, perception output and memory; writes and rewrites the robot program |
+| qwen3.8-flash | Memory advisor: turns retrieved cards into 1-4 lines of advice |
+| Qwen3-Embedding-0.6B (via AutoRAG) | Embeds memory cards and queries |
+| SmolVLA (`lerobot/smolvla_libero`) | Robot action policy behind the `vla()` skill |
+| Grounding DINO tiny, SAM 2.1 hiera-small, depth | Object boxes, masks and 3D positions from the cameras |
+| gpt-6-luna (**not Qwen**) | Used **only to collect the 1,000 memory rollouts**, not in any evaluated condition |
+
+## Generalization (early runs only; not part of the headline result)
+
+- **New objects:** we tried objects the robot never handled: a water bottle, plus the props in `assets/objects`. These are early runs, made with an older setup: the gpt-6-luna orchestrator and exact object positions. See [final_result/generalization_water_bottle](final_result/generalization_water_bottle/README.md).
+- **Re-run with the final setup (2026-12-10):** AutoRAG went 10/10 on the water bottle, with zero failures, so the memory was never used. This test therefore does not separate the conditions.
+
+## Repo layout
 
 | Path | What |
-| --- | --- |
-| `robomem/llm` | Qwen client (OpenAI-compatible endpoint), JSON extraction, cost ledger |
-| `robomem/perception` | Object positions from RGB-D: DINO boxes, SAM 2 masks, depth, corrections |
-| `robomem/memory` | Experience cards, AutoRAG lite store (incremental), utility rerank, advisor, memory.md |
-| `robomem/orchestrator` | The control loop, skill API, failure guard |
-| `robomem/sim` | LIBERO-10 + SmolVLA arm, RGB-D camera views |
-| `robomem/eval` | Learn (memory grows) / eval (memory frozen) runner for conditions B, C, D |
-| `ui/` | Web UI (separate teammate) |
+|---|---|
+| `robomem/` | The code: Qwen client and cost ledger, perception, memory (cards, AutoRAG store, rerank, advisor, memory.md), orchestrator loop and skills, LIBERO + SmolVLA sim, eval runner |
+| `final_result/` | Final numbers, per-episode logs, the exact memory used by C and D, and the videos |
+| `ui/` | Web UI (Vite) |
+| `assets/` | New object models used for generalization |
+| `tests/` | Offline unit tests (no API calls) |
+| `media/` | Earlier side-by-side videos and contact sheets |
 
-## How to reproduce
+## Reproduce
 
-### Hardware and time (what we used)
-- Mac mini, Apple M6, 24 GB RAM, PyTorch on MPS. One simulator process at a time (each loads SmolVLA,
-  Grounding DINO and SAM 2); keep at least 20 % RAM free. Peak memory per process: not measured yet.
-- Wall time per episode in our smoke runs: 19-35 s when the first program succeeds, up to 160 s when the episode
-  goes through several failures (LIBERO limit 520 control steps). A 20-episode run: roughly 10-50 min.
-- Cost per episode in our smoke runs: $0.004-0.07 (qwen4-max calls dominate; see `runs/cost_ledger.jsonl`).
+Python 3.12, torch, mujoco 3.2.6, robosuite 1.4.0, LeRobot 0.7.0 (LIBERO), AutoRAG 2.17.2.
 
-### Software
-Python 3.12, torch 2.15, transformers 5.22, mujoco 3.2.6, robosuite 1.4.0, LeRobot 0.7.0 with its LIBERO
-integration, scipy, pillow, pytest; AutoRAG 2.17.2 (`autorag` CLI on PATH, `~/.bun/bin`).
-Models (Hugging Face): `lerobot/smolvla_libero` (revision a24f1f38), `IDEA-Research/grounding-dino-tiny`,
-`facebook/sam2.1-hiera-small`; AutoRAG downloads `Qwen/Qwen3-Embedding-0.6B` on first index.
-
-### Key and environment
 ```sh
-export QWEN_API_KEY=...            # or QWEN_API_KEY=... in ~/.config/qwen_hackathon/qwen.env (never committed)
+export QWEN_API_KEY=...   # your own key, from the environment; never commit it
 export PYTHONPATH=. MUJOCO_GL=cgl HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export LIBERO_CONFIG_PATH=<dir with LIBERO config.yaml> SMOLVLA_DIR=<local smolvla_libero snapshot>
-export ROBOMEM_BUDGET_USD=20       # hard cap: calls are refused once runs/cost_ledger.jsonl reaches it
-```
-Run python with stdin closed (`< /dev/null`): LIBERO asks a question on first import otherwise.
+export ROBOMEM_BUDGET_USD=20   # calls are refused once the cost ledger reaches this
 
-### Checks (cheap)
-```sh
-python -m pytest -q tests                                       # offline, no API calls
-python -m robomem.llm.smoke advisor orchestrator_nothink        # one tiny Qwen call each (< $0.001)
-python -m robomem.perception.check_libero --task 0 --inits 0-19 # perception error vs simulator (no API calls)
-python -m robomem.memory.check_store --records <dir> --n 10     # incremental AutoRAG store on recorded episodes
-```
-
-### The experiment
-Conditions: **B** no memory, **C** memory.md (the whole summary in every call), **D** AutoRAG cards +
-qwen3.8-flash advice. Task: LIBERO-10 task 0 ("put both the alphabet soup and the tomato sauce in the basket").
-Learning uses start states 0-19, evaluation 30-49 (never seen while learning).
-
-```sh
-# learn: memory starts empty and grows after every episode; snapshots after 5, 10, 15, 20 episodes
-python -m robomem.eval.run --condition C --mode learn --task 0 --inits 0-19 --store runs/memC --out runs/C_learn
-python -m robomem.eval.run --condition D --mode learn --task 0 --inits 0-19 --store runs/memD --out runs/D_learn
-# eval: memory frozen at 20 episodes
-python -m robomem.eval.run --condition C --mode eval --task 0 --inits 30-49 --store runs/memC_ep20 --out runs/C_eval
-python -m robomem.eval.run --condition D --mode eval --task 0 --inits 30-49 --store runs/memD_ep20 --out runs/D_eval
-# baseline without memory
+python -m pytest -q tests                                      # offline checks
 python -m robomem.eval.run --condition B --mode eval --task 0 --inits 30-49 --out runs/B_eval
-# numbers to paste: n/N, cost, time, learning curve per 5 episodes
-python -m robomem.eval.report runs/C_learn runs/D_learn
+python -m robomem.eval.run --condition C --mode eval --task 0 --inits 30-49 --store <memory.md store> --out runs/C_eval
+python -m robomem.eval.run --condition D --mode eval --task 0 --inits 30-49 --store <AutoRAG store> --out runs/D_eval
 python -m robomem.eval.report runs/B_eval runs/C_eval runs/D_eval --md
 ```
-Each run writes `episodes.jsonl`, `events.jsonl`, `recoveries.jsonl`, `calls.jsonl` (every orchestrator call: images
-described, code, memory cards and advice used) and `summary.json`. Finished episodes are skipped on restart.
-Episodes that end on an API error are marked `infra_error`, excluded from the counts and not added to memory.
 
-What the agent sees: camera images (front and wrist), perception output, gripper position and width. The simulator's
-goal check is used only to score an episode and to end it on success.
+- **Stdin:** run Python with stdin closed (`< /dev/null`); otherwise LIBERO asks a question on first import.
+- **Rebuild the search index:** the AutoRAG index is not committed (775 MB). Rebuild it from `final_result/memory/autorag_lib_1000/cards/` with `autorag lite refresh`.
+- **Coding rules:** this code was written under the rules in `AGENTS.md`.
 
-## Models (what each is used for)
+## 한국어 요약
 
-| Model | Where | Use |
-| --- | --- | --- |
-| qwen4-max (thinking on, budget 1,500 tokens) | Qwen API | Orchestrator: reads the camera images, perception output and memory, writes the Python program for the robot, and rewrites it after each failure |
-| qwen3.8-flash (thinking off) | Qwen API | Memory advisor: reads the retrieved experience cards and writes 1-4 lines of advice for the orchestrator |
-| Qwen3-Embedding-0.6B | local, via AutoRAG lite | Embeds experience cards and queries for retrieval |
-| SmolVLA (`lerobot/smolvla_libero`) | local | Robot action policy behind the `vla()` skill |
-| Grounding DINO tiny | local | Finds object boxes from their names in the camera images |
-| SAM 2.1 hiera-small | local | Turns each box into an object mask; with depth this gives the 3D position |
+로봇 팔이 캔 두 개를 바구니에 넣다가 실패하면, Qwen이 카메라로 보고 복구 코드를 짜요. 이때 과거 1,000번의 시도에서 모은 기억을 참고해요.
 
-## Results
+기억을 주는 방법 두 가지를 비교했어요.
+- memory.md: 기억 전체를 메모 한 장으로 통째로 넣어요.
+- AutoRAG: 지금 실패와 비슷한 과거 실패만 찾아서 넣어요.
 
-See [RESULTS.md](RESULTS.md). Numbers there come only from finished runs, with their condition labels.
+같은 평가 20판 결과예요.
+- AutoRAG: 11/20 (다시 돌려도 11/20)
+- 기억 없음: 9/20
+- memory.md: 7/20
 
-See `AGENTS.md` for the rules this code was written under.
+다만 20판이라 통계적으로 유의하지 않아요(p ≥ 0.34). 물병 같은 새 물체는 초기 실험만 했어요.
