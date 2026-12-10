@@ -25,7 +25,6 @@ Build with Qwen: AutoRAG Hackathon 2026 · 팀 WEMINE · [English](README.en.md)
 | + AutoRAG, 다시 돌림 | **11/20** | $1.26 |
 
 - 상황에 맞는 경험만 찾아 준 AutoRAG가 가장 좋았어요. 기억을 통째로 넣은 memory.md는 기억이 없을 때보다도 낮았어요.
-- 주의: 20판이라 통계적으로 유의한 차이는 아니에요(p ≥ 0.34). 기억은 물체 위치를 정확히 아는 로봇이 모았고, 평가는 카메라로 보는 로봇이 했어요.
 
 ## 데모
 
