@@ -131,6 +131,33 @@ function geomBox(model, data, g) {
   return new THREE.Box3(lo, hi);
 }
 
+// Basket dressing is authored in lifted world coordinates. Track the recorded
+// rigid-body delta from that exact build pose, including when reusing a scene.
+function bodyMatrix(data, body, lift) {
+  const R = data.xmat,
+    P = data.xpos,
+    r = body * 9,
+    p = body * 3;
+  return new THREE.Matrix4().set(
+    R[r],
+    R[r + 1],
+    R[r + 2],
+    P[p],
+    R[r + 3],
+    R[r + 4],
+    R[r + 5],
+    P[p + 1],
+    R[r + 6],
+    R[r + 7],
+    R[r + 8],
+    P[p + 2] + lift,
+    0,
+    0,
+    0,
+    1,
+  );
+}
+
 export class Stage {
   constructor(container, { onStatus = () => {} } = {}) {
     this.container = container;
@@ -406,13 +433,16 @@ export class Stage {
     this.world.position.z = WORK_TOP - tableTop;
     const lift = this.world.position.z,
       supply = new THREE.Box3();
-    let basket = null;
+    let basket = null,
+      basketBody = -1;
     this.roots = new Map();
     for (const [r, bx] of frame0) {
       const nm = name(OBJ.mjOBJ_BODY.value, r),
         lb = bx.clone().translate(new THREE.Vector3(0, 0, lift));
-      if (/^basket/.test(nm)) basket = lb;
-      else supply.union(lb);
+      if (/^basket/.test(nm)) {
+        basket = lb;
+        basketBody = r;
+      } else supply.union(lb);
       this.roots.set(r, {
         name: nm,
         basket: /^basket/.test(nm),
@@ -431,6 +461,9 @@ export class Stage {
       mujoco,
       rollout,
       rootOf,
+      basketBody,
+      basketInverse:
+        basketBody >= 0 ? bodyMatrix(data, basketBody, lift).invert() : null,
     };
     this.prepareRollout();
     this.seek(0);
@@ -516,6 +549,13 @@ export class Stage {
       }
       o.matrix.copy(m);
       o.matrixWorldNeedsUpdate = true;
+    }
+    if (c.basketInverse && this.cell?.userData.targetBin) {
+      const bin = this.cell.userData.targetBin;
+      bin.matrix
+        .copy(bodyMatrix(c.data, c.basketBody, this.world.position.z))
+        .multiply(c.basketInverse);
+      bin.matrixWorldNeedsUpdate = true;
     }
   }
 

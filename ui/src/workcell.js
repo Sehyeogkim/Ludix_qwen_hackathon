@@ -147,6 +147,7 @@ export function buildWorkcell(L) {
   // Bin A is the small target basket itself: no wicker basket or extra red tray.
   const a = new THREE.Group();
   a.name = "target-bin-A";
+  a.matrixAutoUpdate = false;
   root.add(a);
   box(A.w, A.d, 0.008, A.x, A.y, A.z0 + 0.004, red, a);
   for (const s of [-1, 1]) {
@@ -231,7 +232,7 @@ export function buildWorkcell(L) {
     pusher,
   );
   pusher.position.x = P.park;
-  root.userData = { tex, pusher, layout: L };
+  root.userData = { tex, pusher, targetBin: a, layout: L };
   return root;
 }
 
