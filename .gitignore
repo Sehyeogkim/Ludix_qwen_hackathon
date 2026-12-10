@@ -1,0 +1,12 @@
+# secrets
+.env
+.env.*
+*.key
+# run outputs, cost ledger, large binaries
+runs/
+*.npz
+*.mp4
+__pycache__/
+.pytest_cache/
+.DS_Store
+node_modules/
