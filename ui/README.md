@@ -24,6 +24,18 @@ optional `public/data/learning.json` enables the chart only when actual episodes
 Production build includes approximately 65 MB of static assets, including the MuJoCo runtime and factory splat.
 The first 3D load downloads large assets; WebGL is required for replay. Without WebGL the results remain readable.
 
-Vercel: deploy this `ui/` directory as Vite (`npm ci`, `npm run build`, output `dist`). Deploy via the linked local
-CLI project with `npx vercel --prod --scope wemine1`; no Git push is required to upload a reviewed build.
+Vercel project: `wemine1/ludix-qwen-hackathon`, connected to
+`Sehyeogkim/Ludix_qwen_hackathon` on GitHub. Production branch: `main`.
+
+- Push UI changes to `main` to trigger a production build and update
+  https://ludix-qwen-hackathon.vercel.app.
+- Root Directory: `ui`; framework: Vite; install: `npm ci`; build: `npm run build`; output: `dist`.
+- Other branches use Vercel preview deployments, subject to the project's deployment permissions.
+- Local development only needs repository access and Node.js. No Vercel credentials belong in client code.
+- Build failures leave the previous successful production deployment serving traffic. Check the Vercel
+  status on the GitHub commit and its build logs before assuming a push is live.
+
+The earlier CLI deployment from the `ui/` subdirectory was replaced by this Git-connected configuration on
+2026-12-10. Use the repository root when preparing a manual source deployment: Vercel now resolves `ui/`
+relative to the uploaded repository root.
 See `PROVENANCE.md` and `DATA_SHA256.txt` for code/data sources and recorded conditions.
