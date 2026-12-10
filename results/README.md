@@ -16,8 +16,8 @@ The code lives in the team's WEMINE repository, branch `qwen-hackathon`:
 | Shared learning pool (lock, rebuild, snapshots) | `prototype/nor191_learn.py` | 5df61ad8 |
 | memory.md from the first N pool episodes | `prototype/nor191_memory_md.py` | 5df61ad8 |
 | Merge eval parts | `prototype/nor191_merge_eval.py` | 5df61ad8 |
-| Collect this folder + every number in `summary_1210.json` (success counts, curves, cost, mean time, Fisher exact two-sided p) | `prototype/nor191_results.py` | 27d9b526 |
-| Write RESULTS.md from the summary | `prototype/nor191_results_md.py` | 27d9b526 |
+| Collect this folder + every number in `summary_1210.json` (success counts, curves, cost, mean time, Fisher exact two-sided p) | `prototype/nor191_results.py` | 27d9b526, efda31c9 |
+| Write RESULTS.md from the summary | `prototype/nor191_results_md.py` | 27d9b526, efda31c9 |
 | Failure analysis of D lib_1000 | `prototype/nor190_fail_analysis.py` | dea10935 |
 
 - Success = `success` field of each `index.jsonl` row. Cost = sum of `cost_usd` (orchestrator + advisor calls of that episode). Episode time = `wall_s`.

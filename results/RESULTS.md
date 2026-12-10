@@ -1,6 +1,6 @@
 # Results (2026-12-10, Build with Qwen: AutoRAG Hackathon)
 
-Generated 2026-12-10 16:00 KST from `data/summary_1210.json` (`nor191_results.py`, `nor191_results_md.py`). Runs still in progress are marked **partial**; this branch will be updated.
+Generated 2026-12-10 16:10 KST from `data/summary_1210.json` (`nor191_results.py`, `nor191_results_md.py`). Runs still in progress are marked **partial**; this branch will be updated.
 Earlier experiments (GT coordinates, model trials, null results, perception accuracy, models, cost): see [EARLIER.md](EARLIER.md). File map: [README.md](README.md).
 
 ## Setup common to every row below
@@ -15,20 +15,23 @@ Earlier experiments (GT coordinates, model trials, null results, perception accu
 
 | Condition | Memory | jobs 0-9 | jobs 0-19 | curve (jobs 0-19) | cost (0-19) | mean episode time | p vs B | p vs D ep50 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| B no memory | none | 4/10 | 7/17 (partial, 3 to go) | `O...O...OO...OO.O???` | $0.93 | 188 s | - | 0.330 |
-| C memory.md lib_1000 (mini) | memory.md of lib_1000 (1000 earlier rollouts) | 6/10 | 7/20 | `O.OO.O..OO...O......` | $1.35 | 124 s | 0.745 | 0.205 |
-| C memory.md lib_1000 (sangmin nor187, orchestrator thinking OFF) | same memory.md; orchestrator qwen4-max thinking OFF | 3/10 | 5/20 | `O.O.....O........O.O` | $1.48 | 128 s | 0.482 | 0.054 |
-| D AutoRAG lib_1000 k300 | AutoRAG over lib_1000 (6935 cards), k=300, advisor qwen3.8-flash | 6/10 | 11/20 | `O.OOOO..O.O.OOO..O..` | $1.15 | 107 s | 0.515 | 1.000 |
-| C memory_md_ep50 (frozen) | memory.md built after the fact from the 50 episodes of the D learning pool | 8/10 | 12/14 (partial, 6 to go) | `OOOOOO..OOOOOO??????` | $0.71 | 99 s | 0.024 | 0.141 |
-| D AutoRAG ep50 (learned from empty, frozen) | AutoRAG library grown from empty over 50 learning episodes (221 cards), k=300, advisor qwen3.8-flash | 6/10 | 12/20 | `..OOOO..OOO.O..O.OOO` | $1.11 | 114 s | 0.330 | - |
-| C memory50.md (sangmin; eval-batch experience included, NOT fair) | memory.md from 50 nor187 episodes that include the eval starts | 9/10 | 9/10 (only jobs 0-9 were run) | `O.OOOOOOOO??????????` | $0.60 | 256 s | 0.018 | 0.204 |
+| B no memory | none | 4/10 | 9/20 | `O...O...OO...OO.OOO.` | $1.09 | 178 s | - | 0.527 |
+| C memory.md lib_1000 (mini) | memory.md of lib_1000 (1000 earlier rollouts) | 6/10 | 7/20 | `O.OO.O..OO...O......` | $1.35 | 124 s | 0.748 | 0.205 |
+| C memory.md lib_1000 (sangmin nor187, orchestrator thinking OFF) | same memory.md; orchestrator qwen4-max thinking OFF | 3/10 | 5/20 | `O.O.....O........O.O` | $1.48 | 128 s | 0.320 | 0.054 |
+| D AutoRAG lib_1000 k300 | AutoRAG over lib_1000 (6935 cards), k=300, advisor qwen3.8-flash | 6/10 | 11/20 | `O.OOOO..O.O.OOO..O..` | $1.15 | 107 s | 0.752 | 1.000 |
+| C memory_md_ep50 (frozen) | memory.md built after the fact from the 50 episodes of the D learning pool | 8/10 | 17/20 | `OOOOOO..OOOOOOOO.OOO` | $1.05 | 101 s | 0.019 | 0.155 |
+| D AutoRAG ep50 (learned from empty, frozen) | AutoRAG library grown from empty over 50 learning episodes (221 cards), k=300, advisor qwen3.8-flash | 6/10 | 12/20 | `..OOOO..OOO.O..O.OOO` | $1.11 | 114 s | 0.527 | - |
+| C memory50.md (sangmin; eval-batch experience included, NOT fair) | memory.md from 50 nor187 episodes that include the eval starts | 9/10 | 9/10 (only jobs 0-9 were run) | `O.OOOOOOOO??????????` | $0.60 | 256 s | 0.024 | 0.204 |
 
 Where each run happened: B no memory: 박상민 Mac (jobs 0-9) + Mac mini (10-19); C memory.md lib_1000 (mini): Mac mini, NOR-190; C memory.md lib_1000 (sangmin nor187, orchestrator thinking OFF): 박상민 Mac, NOR-187 (own 50-job plan, matched to plan_eval by init+seed); D AutoRAG lib_1000 k300: Mac mini, NOR-190; C memory_md_ep50 (frozen): Mac mini, NOR-191; D AutoRAG ep50 (learned from empty, frozen): Mac mini, NOR-191; C memory50.md (sangmin; eval-batch experience included, NOT fair): 박상민 Mac.
 
 Caveats, honestly:
-- Pairs with p < 0.05: C memory_md_ep50 (frozen) vs B no memory on jobs 0-19: 12/14, p=0.024 (partial); C memory50.md (sangmin; eval-batch experience included, NOT fair) vs B no memory on jobs 0-19: 9/10, p=0.018 (only jobs 0-9 run). Every other difference has p >= 0.05. 박상민's memory50.md is not a fair condition (its memory includes experience from the evaluation start states). With partial rows, p will change when the runs finish.
+- Pairs with p < 0.05: C memory_md_ep50 (frozen) vs B no memory on jobs 0-19: 17/20, p=0.019; C memory50.md (sangmin; eval-batch experience included, NOT fair) vs B no memory on jobs 0-19: 9/10, p=0.024 (only jobs 0-9 run). Every other difference has p >= 0.05. 박상민's memory50.md is not a fair condition (its memory includes experience from the evaluation start states). With partial rows, p will change when the runs finish.
 - `C memory_md_ep50` is not an independent learner. It is the memory.md built, after learning, from the same 50 episodes the AutoRAG pool learned from (same builder as lib_1000/memory.md). It isolates the memory *format* (summary file vs retrieval + advice) on identical experience.
 - 박상민's NOR-187 C ran with the orchestrator thinking OFF (qwen4-max then often breaks the JSON format; see EARLIER.md), so it is a weaker setting than the mini's C.
+- Many pairs are compared here and the p-values are not corrected for multiple comparisons; treat a single p near 0.02 as a hint, not proof.
+- B combines two machines and code versions: jobs 0-9 ran on 박상민's Mac, jobs 10-19 on the Mac mini with the current code.
+- The mini's C lib_1000 got 1/10 on jobs 10-19. That run (NOR-190, 12:25) used older code under heavy memory pressure, with memory-guard pauses. A rerun with the current code was planned and then cancelled, so this is unresolved.
 - Jobs 0-9 were the headline for part of the day (Jeff cut the eval to 10, then extended it back to 20); both columns are shown.
 - Episode time is the sum of simulation + model calls for one episode; machines differ (박상민's Mac is slower).
 
@@ -59,7 +62,7 @@ Other learning runs:
 
 ## Cost
 
-Ledger total on the Mac mini (all API calls today incl. earlier experiments): **$18.58** (12072 calls). Runs on 박상민's Mac and CBML are billed on the same key but are not in this ledger.
+Ledger total on the Mac mini (all API calls today incl. earlier experiments): **$19.01** (12112 calls). Runs on 박상민's Mac and CBML are billed on the same key but are not in this ledger.
 
 ## 한국어 요약
 

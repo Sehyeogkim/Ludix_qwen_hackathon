@@ -12,13 +12,13 @@
     "fisher_p_vs_B": null
    },
    "jobs_0_19": {
-    "n": 17,
+    "n": 20,
     "of": 20,
-    "success": 7,
-    "curve": "O...O...OO...OO.O???",
-    "cost_usd": 0.9275,
-    "mean_wall_s": 188.4,
-    "fisher_p_vs_D_ep50": 0.33,
+    "success": 9,
+    "curve": "O...O...OO...OO.OOO.",
+    "cost_usd": 1.0853,
+    "mean_wall_s": 178.1,
+    "fisher_p_vs_D_ep50": 0.527,
     "fisher_p_vs_B": null
    }
   },
@@ -41,7 +41,7 @@
     "cost_usd": 1.3514,
     "mean_wall_s": 124.2,
     "fisher_p_vs_D_ep50": 0.205,
-    "fisher_p_vs_B": 0.745
+    "fisher_p_vs_B": 0.748
    }
   },
   "C memory.md lib_1000 (sangmin nor187, orchestrator thinking OFF)": {
@@ -63,7 +63,7 @@
     "cost_usd": 1.4775,
     "mean_wall_s": 128.0,
     "fisher_p_vs_D_ep50": 0.054,
-    "fisher_p_vs_B": 0.482
+    "fisher_p_vs_B": 0.32
    }
   },
   "D AutoRAG lib_1000 k300": {
@@ -85,7 +85,7 @@
     "cost_usd": 1.1457,
     "mean_wall_s": 106.7,
     "fisher_p_vs_D_ep50": 1.0,
-    "fisher_p_vs_B": 0.515
+    "fisher_p_vs_B": 0.752
    }
   },
   "C memory_md_ep50 (frozen)": {
@@ -100,14 +100,14 @@
     "fisher_p_vs_B": 0.17
    },
    "jobs_0_19": {
-    "n": 14,
+    "n": 20,
     "of": 20,
-    "success": 12,
-    "curve": "OOOOOO..OOOOOO??????",
-    "cost_usd": 0.7131,
-    "mean_wall_s": 99.4,
-    "fisher_p_vs_D_ep50": 0.141,
-    "fisher_p_vs_B": 0.024
+    "success": 17,
+    "curve": "OOOOOO..OOOOOOOO.OOO",
+    "cost_usd": 1.055,
+    "mean_wall_s": 101.2,
+    "fisher_p_vs_D_ep50": 0.155,
+    "fisher_p_vs_B": 0.019
    }
   },
   "D AutoRAG ep50 (learned from empty, frozen)": {
@@ -127,7 +127,7 @@
     "curve": "..OOOO..OOO.O..O.OOO",
     "cost_usd": 1.1071,
     "mean_wall_s": 114.2,
-    "fisher_p_vs_B": 0.33
+    "fisher_p_vs_B": 0.527
    }
   },
   "C memory50.md (sangmin; eval-batch experience included, NOT fair)": {
@@ -149,7 +149,7 @@
     "cost_usd": 0.6017,
     "mean_wall_s": 255.8,
     "fisher_p_vs_D_ep50": 0.204,
-    "fisher_p_vs_B": 0.018
+    "fisher_p_vs_B": 0.024
    }
   }
  },
@@ -1273,6 +1273,6 @@
   "cost_usd": 0.4855
  },
  "sangmin_commit": "952ebda5",
- "ledger_total_usd": 18.5821,
- "ledger_rows": 12072
+ "ledger_total_usd": 19.0076,
+ "ledger_rows": 12112
 }
