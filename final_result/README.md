@@ -29,6 +29,8 @@ Fisher exact test (two-sided, 20 vs 20): D vs C p = 0.34, B vs C p = 0.75, D vs 
 With the same can-only memory, on a never-seen water bottle (50 episodes each): orchestrator only 9/50, + memory.md 5/50, + AutoRAG **15/50** (AutoRAG vs memory.md p = 0.023). That run used gpt-6-luna and ground-truth object positions. See `generalization_water_bottle/README.md`.
 
 ## Files
+- `videos/`: side-by-side and per-side replays where memory.md fails and AutoRAG recovers (see `videos/README.md`).
+- `generalization_water_bottle/`: the unseen-object result above.
 - `memory/memory_md/memory.md`: the exact memory.md used by condition C.
 - `memory/autorag_lib_1000/`: the exact AutoRAG library used by condition D. `cards/` (event, recovery, lesson, pair; S8ko schema), `memory.sqlite` (details and utility tables), `build.json`, `autorag-config.json`. The AutoRAG search index (`workspace/`, 775 MB) is not included. Rebuild it from `cards/` with the AutoRAG CLI (`autorag lite refresh`).
 - `runs/<condition>/index.jsonl`: one line per episode (success, steps, calls, failures, recoveries, cost). `runs/<condition>/episodes/<id>/`: `llm.jsonl` (every orchestrator call: images summary, prompt incl. memory, code it wrote), `events.jsonl` (detected failures), `attempts.jsonl`, `meta.json`.
