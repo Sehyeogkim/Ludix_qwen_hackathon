@@ -1,120 +1,86 @@
-# Ludix: robots that remember how they recovered
+# Ludix: 실패한 경험을 기억하는 로봇
 
-Build with Qwen: AutoRAG Hackathon 2026 · Team WEMINE
+Build with Qwen: AutoRAG Hackathon 2026 · 팀 WEMINE · [English](README.en.md)
 
-## What we did
+## 무엇을 했나
 
-- A robot arm in simulation tries to put two cans in a basket, and sometimes fails partway (a missed grasp, a dropped can).
-- A Qwen model watches through cameras, writes code to recover, and can consult a memory of 1,000 past attempts.
-- We compared two ways of giving it that memory. **memory.md** hands it the whole memory as one note in every call. **AutoRAG** fetches only the past failures that match the current one.
-- On the same 20 test episodes, AutoRAG did best: **11/20**, versus 7/20 with memory.md and 9/20 with no memory.
+- 시뮬레이션 속 로봇 팔이 캔 두 개를 바구니에 넣다가 가끔 실패해요(헛손질, 떨어뜨림).
+- Qwen 오케스트레이터가 카메라로 보고, 복구 코드를 짜서 다시 시도해요.
+- 이때 과거 1,000번의 시도에서 모은 실패·복구 기억을 참고해요.
+- 기억을 주는 방법 두 가지를 비교했어요.
+  - **memory.md:** 기억 전체를 메모 한 장으로 매번 통째로 넣어요.
+  - **AutoRAG:** 지금 실패와 비슷한 과거 경험만 찾아서 넣어요.
 
-## Result
+## 결과
 
-LIBERO-10 task 0 ("put both the alphabet soup and the tomato sauce in the basket"). Every condition ran the same 20 evaluation episodes, on start states never used to build the memory. Details: [final_result/README.md](final_result/README.md).
+같은 평가 20판(기억을 만들 때 안 쓴 시작 상태), LIBERO-10 과제 0. 자세한 내용: [final_result/](final_result/README.md)
 
-| Condition | Success | Per episode (O = success) | Cost |
-|---|---|---|---|
-| B. Qwen orchestrator, no memory | 9/20 | `O...O...OO...OO.OOO.` | $1.09 |
-| C. + memory.md (whole file in every call) | 7/20 | `O.OO.O..OO...O......` | $1.35 |
-| D. + AutoRAG (retrieved per failure) | **11/20** | `O.OOOO..O.O.OOO..O..` | $1.15 |
-| D, replicate run (same 20 episodes) | **11/20** | `O.O..O..OO..O.OO.OOO` | $1.26 |
+| 조건 | 성공 | 비용 |
+|---|---|---|
+| 기억 없음 (오케스트레이터만) | 9/20 | $1.09 |
+| + memory.md | 7/20 | $1.35 |
+| **+ AutoRAG** | **11/20** | $1.15 |
+| + AutoRAG, 다시 돌림 | **11/20** | $1.26 |
 
-- **Takeaway:** retrieving only the experience that fits the current failure helped. Pasting the whole memory into every call did worse than no memory at all.
-- **Caveat 1 (not significant):** with 20 episodes per condition these gaps are within noise. Fisher exact test: D vs C p = 0.34, D vs B p = 0.75.
-- **Caveat 2 (single runs are noisy):** the D replicate repeated 11/20, but only 12 of the 20 episodes came out the same way.
-- **Caveat 3 (memory mismatch):** the memory was collected by a robot that knew exact object positions. The evaluated robot sees through a camera. That mismatch is one likely reason memory.md hurt.
+- 상황에 맞는 경험만 찾아 준 AutoRAG가 가장 좋았어요. 기억을 통째로 넣은 memory.md는 기억이 없을 때보다도 낮았어요.
+- 주의: 20판이라 통계적으로 유의한 차이는 아니에요(p ≥ 0.34). 기억은 물체 위치를 정확히 아는 로봇이 모았고, 평가는 카메라로 보는 로봇이 했어요.
 
-## Demo
+## 데모
 
-[![memory.md vs AutoRAG on the same start state](final_result/videos/recover_side_by_side_v3_contact.jpg)](final_result/videos/recover_side_by_side_v3.mp4)
+[![memory.md vs AutoRAG](final_result/videos/recover_side_by_side_v3_contact.jpg)](final_result/videos/recover_side_by_side_v3.mp4)
 
-Same start state, side by side. With memory.md, the robot repeats a generic recipe and fails. With AutoRAG, it retrieves a card for the same failure, re-grasps and succeeds. All clips replay recorded simulator states. What each clip shows: [final_result/videos/README.md](final_result/videos/README.md).
+같은 시작 상태에서 memory.md는 일반적인 요령만 반복하다 실패하고, AutoRAG는 같은 실패를 겪은 카드를 찾아 다시 잡아 성공해요. 모든 영상은 기록된 시뮬레이터 상태를 재생한 거예요.
 
-Web UI (recorded episodes, the experience library, a failure/recovery comparison): https://ludix-qwen-hackathon.vercel.app. To run it locally:
+웹 UI: https://ludix-qwen-hackathon.vercel.app
 
-```sh
-cd ui && npm ci && npm run dev      # http://127.0.0.1:5181
-```
-
-## How it works
+## 작동 방식
 
 ```mermaid
 flowchart LR
-  CAM[Camera images] --> PER[Perception<br/>Grounding DINO + SAM 2.1 + depth]
-  PER --> ORC[qwen4-max orchestrator<br/>writes Python]
-  ORC --> SK[Code skills<br/>move_above / grasp / place_in]
-  ORC --> VLA[SmolVLA policy]
-  SK --> DET{Failure detected in code?<br/>gripper width, stall, re-perceived pose}
+  CAM[카메라] --> PER[지각<br/>Grounding DINO + SAM 2.1 + 깊이]
+  PER --> ORC[Qwen 오케스트레이터<br/>qwen4-max]
+  ORC --> SK[코드 스킬]
+  ORC --> VLA[SmolVLA]
+  SK --> DET{실패 감지}
   VLA --> DET
-  DET -- no --> DONE[Next step / success]
-  DET -- yes --> RAG[AutoRAG: 300 candidates<br/>Qwen3-Embedding-0.6B]
-  RAG --> RR[Rerank: failure type, then object, then utility<br/>0.6 recovered + 0.3 success + 0.1 speed]
-  RR --> ADV[Top 5 + lesson + contrast pair<br/>qwen3.8-flash advisor]
+  DET -- 아니요 --> DONE[다음 단계]
+  DET -- 예 --> RAG[AutoRAG Agent<br/>비슷한 경험 300개 검색]
+  RAG --> RR[실패 종류·물체·성공률로 상위 5장]
+  RR --> ADV[qwen3.8-flash 조언]
   ADV --> ORC
 ```
 
-The memory holds 6,935 cards built from 1,000 earlier rollouts of the same task, in four kinds: event, recovery, lesson and pair (S8ko schema). memory.md and AutoRAG were built from exactly the same rollouts, and both were frozen during evaluation.
+- **기억 쌓기:** 과거 1,000판의 실패·복구 기록을 카드 6,935장으로 만들어 AutoRAG Agent에 색인했어요.
+- **검색:** 실패할 때마다 비슷한 경험을 찾아, 골라서, 조언으로 요약해 오케스트레이터에게 줘요.
+- memory.md와 AutoRAG는 같은 1,000판에서 만들었고, 평가 중에는 기억을 고정했어요.
 
-## Models
+## 사용 모델
 
-| Model | Used for |
+| 모델 | 용도 |
 |---|---|
-| qwen4-max (thinking on, budget 1,500 tokens) | Orchestrator: reads images, perception output and memory; writes and rewrites the robot program |
-| qwen3.8-flash | Memory advisor: turns retrieved cards into 1-4 lines of advice |
-| Qwen3-Embedding-0.6B (via AutoRAG) | Embeds memory cards and queries |
-| SmolVLA (`lerobot/smolvla_libero`) | Robot action policy behind the `vla()` skill |
-| Grounding DINO tiny, SAM 2.1 hiera-small, depth | Object boxes, masks and 3D positions from the cameras |
-| gpt-6-luna (**not Qwen**) | Used **only to collect the 1,000 memory rollouts**, not in any evaluated condition |
+| qwen4-max (생각 켬) | 오케스트레이터: 상황을 보고 로봇 코드를 짜고 고침 |
+| qwen3.8-flash | 찾은 경험 카드를 조언으로 요약 |
+| Qwen3-Embedding-0.6B (AutoRAG) | 기억 카드와 질의 임베딩 |
+| SmolVLA (`lerobot/smolvla_libero`) | 로봇 기본 동작 정책 |
+| Grounding DINO tiny, SAM 2.1 | 카메라에서 물체 찾기, 3D 위치 계산 |
+| gpt-6-luna (Qwen 아님) | 기억용 1,000판 수집에만 사용, 평가에는 안 씀 |
 
-## Generalization (early runs only; not part of the headline result)
+## 폴더
 
-- **New objects:** we tried objects the robot never handled: a water bottle, plus the props in `assets/objects`. These are early runs, made with an older setup: the gpt-6-luna orchestrator and exact object positions. See [final_result/generalization_water_bottle](final_result/generalization_water_bottle/README.md).
-- **Re-run with the final setup (2026-12-10):** AutoRAG went 10/10 on the water bottle, with zero failures, so the memory was never used. This test therefore does not separate the conditions.
-
-## Repo layout
-
-| Path | What |
+| 경로 | 내용 |
 |---|---|
-| `robomem/` | The code: Qwen client and cost ledger, perception, memory (cards, AutoRAG store, rerank, advisor, memory.md), orchestrator loop and skills, LIBERO + SmolVLA sim, eval runner |
-| `final_result/` | Final numbers, per-episode logs, the exact memory used by C and D, and the videos |
-| `ui/` | Web UI (Vite) |
-| `assets/` | New object models used for generalization |
-| `tests/` | Offline unit tests (no API calls) |
-| `media/` | Earlier side-by-side videos and contact sheets |
+| `robomem/` | 코드: Qwen 호출, 지각, 기억(AutoRAG, memory.md), 오케스트레이터, 시뮬레이터, 평가 |
+| `final_result/` | 최종 결과, 판별 기록, 평가에 쓴 기억, 영상 |
+| `ui/` | 웹 UI |
+| `assets/` | 새 물체 모델 |
+| `tests/` | 오프라인 테스트 |
 
-## Reproduce
-
-Python 3.12, torch, mujoco 3.2.6, robosuite 1.4.0, LeRobot 0.7.0 (LIBERO), AutoRAG 2.17.2.
+## 재현
 
 ```sh
-export QWEN_API_KEY=...   # your own key, from the environment; never commit it
-export PYTHONPATH=. MUJOCO_GL=cgl HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-export LIBERO_CONFIG_PATH=<dir with LIBERO config.yaml> SMOLVLA_DIR=<local smolvla_libero snapshot>
-export ROBOMEM_BUDGET_USD=20   # calls are refused once the cost ledger reaches this
-
-python -m pytest -q tests                                      # offline checks
-python -m robomem.eval.run --condition B --mode eval --task 0 --inits 30-49 --out runs/B_eval
-python -m robomem.eval.run --condition C --mode eval --task 0 --inits 30-49 --store <memory.md store> --out runs/C_eval
+export QWEN_API_KEY=...   # 본인 키, 커밋 금지
+python -m pytest -q tests
 python -m robomem.eval.run --condition D --mode eval --task 0 --inits 30-49 --store <AutoRAG store> --out runs/D_eval
-python -m robomem.eval.report runs/B_eval runs/C_eval runs/D_eval --md
 ```
 
-- **Stdin:** run Python with stdin closed (`< /dev/null`); otherwise LIBERO asks a question on first import.
-- **Rebuild the search index:** the AutoRAG index is not committed (775 MB). Rebuild it from `final_result/memory/autorag_lib_1000/cards/` with `autorag lite refresh`.
-- **Coding rules:** this code was written under the rules in `AGENTS.md`.
-
-## 한국어 요약
-
-로봇 팔이 캔 두 개를 바구니에 넣다가 실패하면, Qwen이 카메라로 보고 복구 코드를 짜요. 이때 과거 1,000번의 시도에서 모은 기억을 참고해요.
-
-기억을 주는 방법 두 가지를 비교했어요.
-- memory.md: 기억 전체를 메모 한 장으로 통째로 넣어요.
-- AutoRAG: 지금 실패와 비슷한 과거 실패만 찾아서 넣어요.
-
-같은 평가 20판 결과예요.
-- AutoRAG: 11/20 (다시 돌려도 11/20)
-- 기억 없음: 9/20
-- memory.md: 7/20
-
-다만 20판이라 통계적으로 유의하지 않아요(p ≥ 0.34). 물병 같은 새 물체는 초기 실험만 했어요.
+설치 버전, 다른 조건, 색인 다시 만들기는 [README.en.md](README.en.md#reproduce)에 있어요.
