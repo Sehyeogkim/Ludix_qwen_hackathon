@@ -1,36 +1,159 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RoboMem · Robots fail. But they don't have to forget.</title>
-  <link rel="stylesheet" href="/src/style.css" />
-</head>
-<body>
-  <header class="top">
-    <div class="brand"><b>RoboMem</b><span>Robots fail. But they don't have to forget.</span></div>
-    <nav class="steps" id="steps">
-      <button data-step="library"><i>1</i>Library</button>
-      <button data-step="recover"><i>2</i>Recover</button>
-      <button data-step="generalize"><i>3</i>Generalize</button>
-      <button data-step="learning"><i>4</i>Learning</button>
-    </nav>
-    <div class="tag">Qwen orchestrator · AutoRAG memory · LIBERO sim</div>
-  </header>
-  <main class="layout">
-    <section class="stage-wrap">
-      <div id="stage" class="stage"></div>
-      <div id="status" class="status"></div>
-      <div class="overlay-top" id="overlay"></div>
-      <div class="player" id="player">
-        <button id="play" title="Play / pause (space)">▶</button>
-        <div class="track" id="track"><input id="scrub" type="range" min="0" max="0" value="0" /><div class="marks" id="marks"></div></div>
-        <span id="phase" class="phase"></span><span id="time" class="time">0.0 s</span>
-        <button id="viewBtn" class="reset" title="Reset to the default view (V)">⟲ View</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151918" />
+    <meta
+      name="description"
+      content="Ludix — a robot memory lab. Explore recorded robot failures, retrieved experiences, and the next attempt."
+    />
+    <title>Ludix — The next attempt starts with memory.</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#panel">Skip to experiment</a>
+    <header class="top">
+      <a class="brand" href="#recover" aria-label="Ludix home"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M6 5h7v15h13v7H6z" fill="currentColor" />
+          <path d="M19 5h7v7h-7z" fill="currentColor" /></svg
+        ><b>ludix<span>®</span></b
+        ><span class="brand-divider"></span
+        ><span class="brand-sub">ROBOT MEMORY LAB</span></a
+      >
+      <div class="event">
+        <span class="dot"></span> BUILD WITH QWEN
+        <span class="event-date">/ SEOUL 2026</span>
       </div>
+      <a
+        class="source-link"
+        href="https://github.com/Sehyeogkim/Ludix_qwen_hackathon"
+        target="_blank"
+        rel="noreferrer"
+        >View source <span aria-hidden="true">↗</span></a
+      >
+    </header>
+    <section class="intro" aria-label="Workspace introduction">
+      <div>
+        <div class="eyebrow">FROM FAILURE TO EXPERIENCE</div>
+        <h1>
+          The next attempt<br class="mobile-break" />
+          starts with memory<span>.</span>
+        </h1>
+      </div>
+      <p>
+        One robot. A growing library of experience.<br />Explore what happens
+        when it remembers.
+      </p>
     </section>
-    <aside class="panel" id="panel"></aside>
-  </main>
-  <script type="module" src="/src/main.js"></script>
-</body>
+    <nav class="steps" id="steps" aria-label="Explore the experiment">
+      <button data-step="library">
+        <span class="step-no">01</span> Experience library
+        <span class="step-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button data-step="recover">
+        <span class="step-no">02</span> Failure & recovery
+        <span class="step-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button data-step="generalize">
+        <span class="step-no">03</span> New objects
+        <span class="step-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button data-step="learning">
+        <span class="step-no">04</span> Continual learning
+        <span class="step-arrow" aria-hidden="true">↗</span>
+      </button>
+    </nav>
+    <main class="layout">
+      <section class="stage-wrap" aria-label="Recorded robot replay">
+        <div class="viewport-head">
+          <span><span class="dot"></span> WORKCELL / 01</span
+          ><span class="record-label">RECORDED REPLAY</span>
+        </div>
+        <div id="stage" class="stage"></div>
+        <div id="status" class="status" role="status">
+          Preparing the workcell…
+        </div>
+        <div class="overlay-top" id="overlay"></div>
+        <div class="stage-tools">
+          <button id="viewBtn" title="Reset camera (V)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0-5 5M4 16v4m0 0h4m-4 0 5-5m11 1v4m0 0h-4m4 0-5-5"
+              /></svg
+            >Reset view</button
+          ><button
+            id="fullscreen"
+            aria-label="Enter fullscreen"
+            title="Fullscreen"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
+            </svg>
+          </button>
+        </div>
+        <div class="stage-caption">
+          <span id="phase">Ready to explore</span
+          ><span>Drag to orbit · scroll to zoom</span>
+        </div>
+        <div class="player" id="player">
+          <button id="play" class="play" aria-label="Play replay" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <div class="track">
+            <label class="sr-only" for="scrub">Replay position</label
+            ><input
+              id="scrub"
+              type="range"
+              min="0"
+              max="0"
+              value="0"
+              disabled
+            />
+            <div class="marks" id="marks" aria-hidden="true"></div>
+          </div>
+          <span id="time" class="time">00:00 / 00:00</span>
+          <label class="speed-label"
+            ><span class="sr-only">Playback speed</span
+            ><select id="speed" aria-label="Playback speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select></label
+          >
+        </div>
+        <div class="viewport-foot">
+          <span
+            ><i class="legend-call"></i> Model call
+            <i class="legend-fail"></i> Failure
+            <i class="legend-win"></i> Success</span
+          ><label
+            ><input id="effects" type="checkbox" checked /> Illustrative belt &
+            pusher</label
+          >
+        </div>
+      </section>
+      <aside
+        class="panel"
+        id="panel"
+        tabindex="-1"
+        aria-label="Experiment details"
+      >
+        <div class="muted">Loading experiment data…</div>
+      </aside>
+    </main>
+    <footer class="footer">
+      <span>WEMINE <span class="footer-slash">/</span> LUDIX</span
+      ><span
+        >Qwen + AutoRAG <span class="footer-slash">/</span> Build with Qwen · 10
+        Dec 2026</span
+      ><span>Experience compounds.</span>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

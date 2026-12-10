@@ -17,7 +17,7 @@ Written on 2026-12-10 during the event (13:30–14:10 KST), by the hackathon wor
 ## Data reused (made before or during the event; see `DATA_SHA256.txt` for every file)
 - `public/data/rollouts/*`, `public/data/results.json`: exported by `tools/export_data.py` from recorded runs
   - `~/project/Qwen_hackathon/runs/nor190_q4max_think/{C,D_k300}` (Qwen4-max orchestrator, Grounding DINO perception,
-    20 inits of LIBERO-10 task 0; C = memory.md 7/20, D = AutoRAG agent k=300 11/20)
+    20 paired episodes (15 unique init IDs) of LIBERO-10 task 0; C = memory.md 7/20, D = AutoRAG agent k=300 11/20)
   - `~/project/Qwen_hackathon/runs/nor181/{B,C,D}` (water bottle, gpt-6-luna orchestrator, simulator coordinates,
     50 episodes each; B 9/50, C 5/50, D 15/50)
   - Joint states only (qpos every 2nd control step). The UI replays them; nothing is simulated in the browser.
@@ -29,3 +29,18 @@ Written on 2026-12-10 during the event (13:30–14:10 KST), by the hackathon wor
   `world.json` keeps only the recorded `rawToWorld` calibration.
 - `public/objects/*`: renders and Tripo previews of the three objects made today (NOR-187: cola can, AutoRAG bag,
   burger bag), from `GAES_Loop/hackathon/docs/artifacts/NOR-187`. Placement/rest checks only; no robot runs on them yet.
+
+## UI continuation — Codex, 2026-12-10
+- Rewrote the presentation shell, styling and playback/panel controller today in this repository. Read this
+  repository's same-day UI as the implementation reference; no pre-event prototype code was copied.
+- Added Ludix branding, responsive layouts, accessible controls, speed selection, fullscreen, local card search,
+  retry handling and serialized replay loading. Empty learning state contains no invented curve.
+- Disposes shared Three.js resources when switching scenes.
+- Per Jeff's request, replaced the small wicker basket visually with a red bin marked A at the original basket
+  bounds; removed the surrounding red tray. Recorded poses, scoring bodies and exported results are unchanged.
+- The factory background and feed/pusher phases are authored illustration. Only the robot/object joint-state
+  phase is recorded replay. Existing asset source paths and checksums remain in DATA_SHA256.txt.
+- Recovery data contains 20 paired episodes per condition, using 15 unique init IDs. The export does not state
+  memory update/freeze status, so the UI explicitly leaves that unverified.
+- `public/favicon.svg` is an original geometric Ludix mark created today; no external image used.
+- Guidance read: installed ui-ux-pro-max and Vercel deployments-cicd skills. No new research data was imported.
