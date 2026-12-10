@@ -81,3 +81,19 @@ def test_last_seen_when_nothing_detects():
     det.front = {}
     s = p.perceive({"front": front}, ["basket"], step=5)["basket"]
     assert s.source == "last_seen" and s.stale and not s.found and s.age_steps == 5
+
+
+def test_box_points_outside_image_is_empty():
+    v = look_down_view()                                   # 100 x 100
+    assert v.box_points([40, 102, 60, 110]).shape == (0, 3)   # table band fully below the image
+    assert v.box_points([40, 95, 60, 110]).shape == (5 * 21, 3)  # partly below: clipped to rows 95-99
+    assert v.box_points([-30, 10, -5, 20]).shape == (0, 3)    # left of the image
+    assert v.box_points([120, 10, 140, 20]).shape == (0, 3)   # right of the image
+    assert v.box_points([60, 20, 40, 10]).shape == (11 * 21, 3)  # reversed corners are ordered
+
+
+def test_perceive_box_at_bottom_edge():
+    front = look_down_view(); front.rgb = FRONT_RGB
+    det = FakeDetector({"tomato sauce": Detection([45, 90, 55, 100], 0.9, "can")}, {})
+    s = Perceiver(det).perceive({"front": front}, ["tomato sauce"], step=0)["tomato sauce"]
+    assert s.found and s.pos is not None                   # no error; the table band is simply empty
