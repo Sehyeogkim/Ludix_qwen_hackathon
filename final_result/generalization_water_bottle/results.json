@@ -1,0 +1,75 @@
+{
+ "task": "pick up the water bottle and put it in the basket",
+ "task_id": 100,
+ "object": "Jeju Samdasoo 500ml (unseen, Tripo mesh, real proportion)",
+ "eval_inits": [
+  3,
+  12,
+  13,
+  19,
+  22,
+  25,
+  28,
+  29,
+  35,
+  36,
+  40,
+  44,
+  46,
+  47,
+  49
+ ],
+ "n_per_cond": 50,
+ "memory": "lib_1000 (task-0 can memories only)",
+ "conditions": {
+  "B": {
+   "label": "No memory",
+   "success": 9,
+   "n": 50,
+   "rate": 0.18,
+   "recovery_attempts": 96,
+   "recovered": 7,
+   "cost_usd": 0.1344,
+   "fail_modes": {
+    "lifted, ended standing/leaning outside goal": 3,
+    "lifted, then tipped over (rim collision / release) and lying": 32,
+    "never lifted (grasp failed / pushed over at grasp)": 6
+   }
+  },
+  "C": {
+   "label": "memory.md",
+   "success": 5,
+   "n": 50,
+   "rate": 0.1,
+   "recovery_attempts": 94,
+   "recovered": 3,
+   "cost_usd": 0.1666,
+   "fail_modes": {
+    "lifted, then tipped over (rim collision / release) and lying": 40,
+    "never lifted (grasp failed / pushed over at grasp)": 3,
+    "lifted, ended standing/leaning outside goal": 2
+   }
+  },
+  "D": {
+   "label": "AutoRAG",
+   "success": 15,
+   "n": 50,
+   "rate": 0.3,
+   "recovery_attempts": 84,
+   "recovered": 10,
+   "cost_usd": 0.1899,
+   "fail_modes": {
+    "lifted, then tipped over (rim collision / release) and lying": 31,
+    "lifted, ended standing/leaning outside goal": 3,
+    "never lifted (grasp failed / pushed over at grasp)": 1
+   }
+  }
+ },
+ "fisher_p": {
+  "D_vs_C": 0.023,
+  "D_vs_B": 0.241,
+  "C_vs_B": 0.388
+ },
+ "cost_ledger_delta_usd": 0.467,
+ "raw": "runs/nor181/{B,C,D}/raw/"
+}

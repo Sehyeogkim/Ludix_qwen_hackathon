@@ -1,0 +1,375 @@
+{
+ "exp": "N181",
+ "seed": 181,
+ "eval_inits": [
+  3,
+  12,
+  13,
+  19,
+  22,
+  25,
+  28,
+  29,
+  35,
+  36,
+  40,
+  44,
+  46,
+  47,
+  49
+ ],
+ "n": 50,
+ "jobs": [
+  {
+   "job": 0,
+   "task_id": 100,
+   "init": 3,
+   "seed": 77972702,
+   "rep": 0
+  },
+  {
+   "job": 1,
+   "task_id": 100,
+   "init": 12,
+   "seed": 93788632,
+   "rep": 0
+  },
+  {
+   "job": 2,
+   "task_id": 100,
+   "init": 13,
+   "seed": 14134748,
+   "rep": 0
+  },
+  {
+   "job": 3,
+   "task_id": 100,
+   "init": 19,
+   "seed": 7732614,
+   "rep": 0
+  },
+  {
+   "job": 4,
+   "task_id": 100,
+   "init": 22,
+   "seed": 44931249,
+   "rep": 0
+  },
+  {
+   "job": 5,
+   "task_id": 100,
+   "init": 25,
+   "seed": 45532598,
+   "rep": 0
+  },
+  {
+   "job": 6,
+   "task_id": 100,
+   "init": 28,
+   "seed": 25774662,
+   "rep": 0
+  },
+  {
+   "job": 7,
+   "task_id": 100,
+   "init": 29,
+   "seed": 41723126,
+   "rep": 0
+  },
+  {
+   "job": 8,
+   "task_id": 100,
+   "init": 35,
+   "seed": 44582316,
+   "rep": 0
+  },
+  {
+   "job": 9,
+   "task_id": 100,
+   "init": 36,
+   "seed": 31068877,
+   "rep": 0
+  },
+  {
+   "job": 10,
+   "task_id": 100,
+   "init": 40,
+   "seed": 66963481,
+   "rep": 0
+  },
+  {
+   "job": 11,
+   "task_id": 100,
+   "init": 44,
+   "seed": 9269107,
+   "rep": 0
+  },
+  {
+   "job": 12,
+   "task_id": 100,
+   "init": 46,
+   "seed": 40569661,
+   "rep": 0
+  },
+  {
+   "job": 13,
+   "task_id": 100,
+   "init": 47,
+   "seed": 32247757,
+   "rep": 0
+  },
+  {
+   "job": 14,
+   "task_id": 100,
+   "init": 49,
+   "seed": 46541618,
+   "rep": 0
+  },
+  {
+   "job": 15,
+   "task_id": 100,
+   "init": 3,
+   "seed": 24712592,
+   "rep": 1
+  },
+  {
+   "job": 16,
+   "task_id": 100,
+   "init": 12,
+   "seed": 72301376,
+   "rep": 1
+  },
+  {
+   "job": 17,
+   "task_id": 100,
+   "init": 13,
+   "seed": 67241402,
+   "rep": 1
+  },
+  {
+   "job": 18,
+   "task_id": 100,
+   "init": 19,
+   "seed": 88241421,
+   "rep": 1
+  },
+  {
+   "job": 19,
+   "task_id": 100,
+   "init": 22,
+   "seed": 83611143,
+   "rep": 1
+  },
+  {
+   "job": 20,
+   "task_id": 100,
+   "init": 25,
+   "seed": 94619741,
+   "rep": 1
+  },
+  {
+   "job": 21,
+   "task_id": 100,
+   "init": 28,
+   "seed": 73117260,
+   "rep": 1
+  },
+  {
+   "job": 22,
+   "task_id": 100,
+   "init": 29,
+   "seed": 81686703,
+   "rep": 1
+  },
+  {
+   "job": 23,
+   "task_id": 100,
+   "init": 35,
+   "seed": 64882995,
+   "rep": 1
+  },
+  {
+   "job": 24,
+   "task_id": 100,
+   "init": 36,
+   "seed": 16030173,
+   "rep": 1
+  },
+  {
+   "job": 25,
+   "task_id": 100,
+   "init": 40,
+   "seed": 51838057,
+   "rep": 1
+  },
+  {
+   "job": 26,
+   "task_id": 100,
+   "init": 44,
+   "seed": 62307639,
+   "rep": 1
+  },
+  {
+   "job": 27,
+   "task_id": 100,
+   "init": 46,
+   "seed": 29265300,
+   "rep": 1
+  },
+  {
+   "job": 28,
+   "task_id": 100,
+   "init": 47,
+   "seed": 97303570,
+   "rep": 1
+  },
+  {
+   "job": 29,
+   "task_id": 100,
+   "init": 49,
+   "seed": 32152262,
+   "rep": 1
+  },
+  {
+   "job": 30,
+   "task_id": 100,
+   "init": 3,
+   "seed": 61450658,
+   "rep": 2
+  },
+  {
+   "job": 31,
+   "task_id": 100,
+   "init": 12,
+   "seed": 92268515,
+   "rep": 2
+  },
+  {
+   "job": 32,
+   "task_id": 100,
+   "init": 13,
+   "seed": 40893120,
+   "rep": 2
+  },
+  {
+   "job": 33,
+   "task_id": 100,
+   "init": 19,
+   "seed": 5178663,
+   "rep": 2
+  },
+  {
+   "job": 34,
+   "task_id": 100,
+   "init": 22,
+   "seed": 79955497,
+   "rep": 2
+  },
+  {
+   "job": 35,
+   "task_id": 100,
+   "init": 25,
+   "seed": 16232102,
+   "rep": 2
+  },
+  {
+   "job": 36,
+   "task_id": 100,
+   "init": 28,
+   "seed": 24117920,
+   "rep": 2
+  },
+  {
+   "job": 37,
+   "task_id": 100,
+   "init": 29,
+   "seed": 33986174,
+   "rep": 2
+  },
+  {
+   "job": 38,
+   "task_id": 100,
+   "init": 35,
+   "seed": 1312254,
+   "rep": 2
+  },
+  {
+   "job": 39,
+   "task_id": 100,
+   "init": 36,
+   "seed": 20008829,
+   "rep": 2
+  },
+  {
+   "job": 40,
+   "task_id": 100,
+   "init": 40,
+   "seed": 45026137,
+   "rep": 2
+  },
+  {
+   "job": 41,
+   "task_id": 100,
+   "init": 44,
+   "seed": 28882863,
+   "rep": 2
+  },
+  {
+   "job": 42,
+   "task_id": 100,
+   "init": 46,
+   "seed": 38956332,
+   "rep": 2
+  },
+  {
+   "job": 43,
+   "task_id": 100,
+   "init": 47,
+   "seed": 7682858,
+   "rep": 2
+  },
+  {
+   "job": 44,
+   "task_id": 100,
+   "init": 49,
+   "seed": 45211131,
+   "rep": 2
+  },
+  {
+   "job": 45,
+   "task_id": 100,
+   "init": 3,
+   "seed": 88810220,
+   "rep": 3
+  },
+  {
+   "job": 46,
+   "task_id": 100,
+   "init": 12,
+   "seed": 3127861,
+   "rep": 3
+  },
+  {
+   "job": 47,
+   "task_id": 100,
+   "init": 13,
+   "seed": 86838863,
+   "rep": 3
+  },
+  {
+   "job": 48,
+   "task_id": 100,
+   "init": 19,
+   "seed": 14814462,
+   "rep": 3
+  },
+  {
+   "job": 49,
+   "task_id": 100,
+   "init": 22,
+   "seed": 46521429,
+   "rep": 3
+  }
+ ],
+ "note": "jobs 0-9 = the 10-episode run; 10-49 added for 50 (rng 18150)"
+}

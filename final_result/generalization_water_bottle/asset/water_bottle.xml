@@ -1,0 +1,27 @@
+<mujoco model="water_bottle">
+  <!-- NOR-181 v2 Jeju Samdasoo 500ml PET bottle. Visual = Tripo v3.1 mesh scaled to real proportion vs the LIBERO cans:
+       k = sim can 0.0833 m / real can 0.105 m = 0.793; real bottle 0.21 x 0.065 m -> 0.1666 x 0.052 m.
+       Collision = body cylinder r 0.0259 + shoulder r 0.0212 + neck/cap r 0.0150 (from the mesh radius profile).
+       Mass 0.12 kg. Friction/solref like the LIBERO cans. (v1: height 0.083 m, see ../water_bottle_v1_h083) -->
+  <asset>
+    <texture file="texture.png" name="tex-water_bottle" type="2d" />
+    <material name="water_bottle" reflectance="0.3" texrepeat="1 1" texture="tex-water_bottle" texuniform="false" />
+    <mesh file="water_bottle_vis.obj" name="water_bottle_vis" />
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="water_bottle_vis" material="water_bottle" conaffinity="0" contype="0" group="1" mass="0.0001" />
+        <geom name="body_col" type="cylinder" pos="0 0 -0.0208" size="0.0259 0.0625" mass="0.11"
+              solimp="0.998 0.998 0.001" solref="0.001 1" friction="0.95 0.3 0.1" group="0" rgba="0.8 0.8 0.8 0.3" />
+        <geom name="shoulder_col" type="cylinder" pos="0 0 0.0500" size="0.0212 0.0083" mass="0.007"
+              solimp="0.998 0.998 0.001" solref="0.001 1" friction="0.95 0.3 0.1" group="0" rgba="0.8 0.8 0.8 0.3" />
+        <geom name="cap_col" type="cylinder" pos="0 0 0.0708" size="0.0150 0.0125" mass="0.003"
+              solimp="0.998 0.998 0.001" solref="0.001 1" friction="0.95 0.3 0.1" group="0" rgba="0.8 0.8 0.8 0.3" />
+      </body>
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 -0.0833" name="bottom_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 0.0833" name="top_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0.026 0.026 0" name="horizontal_radius_site" />
+    </body>
+  </worldbody>
+</mujoco>

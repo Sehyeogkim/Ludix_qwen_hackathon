@@ -25,6 +25,9 @@ Fisher exact test (two-sided, 20 vs 20): D vs C p = 0.34, B vs C p = 0.75, D vs 
 2. Takeaway: putting a whole summary file into every call can hurt when the memory does not match the current situation. Here the summary was learned by a robot with perfect object positions, while the evaluated robot perceives with a camera. Retrieving only the experience that fits the current failure (AutoRAG) avoided that.
 3. Caveat: with 20 episodes per condition these differences are within noise (p ≥ 0.34). The same memory.md condition, re-run on another machine, gave 5/20. B combines two runs: jobs 0-9 on a teammate's Mac and jobs 10-19 on the Mac mini, with the same settings.
 
+## Generalization: unseen water bottle
+With the same can-only memory, on a never-seen water bottle (50 episodes each): orchestrator only 9/50, + memory.md 5/50, + AutoRAG **15/50** (AutoRAG vs memory.md p = 0.023). That run used gpt-6-luna and ground-truth object positions. See `generalization_water_bottle/README.md`.
+
 ## Files
 - `memory/memory_md/memory.md`: the exact memory.md used by condition C.
 - `memory/autorag_lib_1000/`: the exact AutoRAG library used by condition D. `cards/` (event, recovery, lesson, pair; S8ko schema), `memory.sqlite` (details and utility tables), `build.json`, `autorag-config.json`. The AutoRAG search index (`workspace/`, 775 MB) is not included. Rebuild it from `cards/` with the AutoRAG CLI (`autorag lite refresh`).
