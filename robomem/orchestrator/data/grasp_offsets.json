@@ -1,0 +1,60 @@
+{
+ "note": "median (end-effector minus object centre) at the closing moment over 400 successful SmolVLA rollouts, metres: dx, dy, dz",
+ "offsets": {
+  "akita_black_bowl": [
+   -0.032,
+   -0.019,
+   0.05
+  ],
+  "alphabet_soup": [
+   0.008,
+   -0.007,
+   0.009
+  ],
+  "black_book": [
+   -0.005,
+   0.001,
+   0.11
+  ],
+  "butter": [
+   0.007,
+   -0.001,
+   0.005
+  ],
+  "chocolate_pudding": [
+   -0.029,
+   0.01,
+   -0.003
+  ],
+  "cream_cheese": [
+   0.003,
+   -0.006,
+   0.002
+  ],
+  "moka_pot": [
+   -0.001,
+   -0.036,
+   0.046
+  ],
+  "porcelain_mug": [
+   -0.015,
+   0.026,
+   0.098
+  ],
+  "tomato_sauce": [
+   0.005,
+   -0.01,
+   0.017
+  ],
+  "white_yellow_mug": [
+   -0.012,
+   -0.037,
+   0.075
+  ],
+  "_default": [
+   0.0,
+   0.0,
+   0.02
+  ]
+ }
+}
