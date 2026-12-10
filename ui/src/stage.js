@@ -11,10 +11,10 @@ import {
   setPusher,
 } from "./workcell.js";
 
-// Jeff's default camera from the earlier demo (display frame: factory floor z = 0, work surface z = 0.87).
+// Near-side viewing direction from the earlier factory UI, re-framed for this workcell.
 export const DEFAULT_VIEW = {
-  position: [1.85, 1.05, 1.85],
-  target: [-0.15, -0.3, 0.95],
+  position: [1.35, -2.0, 2.5],
+  target: [0.15, -0.25, 0.9],
   fov: 40,
 };
 const HIDE_BODY = /^(floor|wall|living_room|wall_decoration)|table/;

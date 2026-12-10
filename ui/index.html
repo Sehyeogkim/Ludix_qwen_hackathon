@@ -1,111 +1,129 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#151918" />
+    <meta name="theme-color" content="#081a2b" />
     <meta
       name="description"
-      content="Ludix — a robot memory lab. Explore recorded robot failures, retrieved experiences, and the next attempt."
+      content="Ludix 공장 재생 콘솔 — 로봇 실행 기록, 실패 복구와 AutoRAG 경험 탐색"
     />
-    <title>Ludix — The next attempt starts with memory.</title>
+    <title>Ludix 공장 · 로봇 기록 재생</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <a class="skip" href="#panel">Skip to experiment</a>
-    <header class="top">
-      <a class="brand" href="#recover" aria-label="Ludix home"
-        ><svg viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M6 5h7v15h13v7H6z" fill="currentColor" />
-          <path d="M19 5h7v7h-7z" fill="currentColor" /></svg
-        ><b>ludix<span>®</span></b
-        ><span class="brand-divider"></span
-        ><span class="brand-sub">ROBOT MEMORY LAB</span></a
-      >
-      <div class="event">
-        <span class="dot"></span> BUILD WITH QWEN
-        <span class="event-date">/ SEOUL 2026</span>
-      </div>
-      <a
-        class="source-link"
-        href="https://github.com/Sehyeogkim/Ludix_qwen_hackathon"
-        target="_blank"
-        rel="noreferrer"
-        >View source <span aria-hidden="true">↗</span></a
+    <a class="skip" href="#inspector">조작 패널로 이동</a>
+    <header class="console-header">
+      <h1>Ludix 분리수거 공장</h1>
+      <span class="header-mode">단일 벨트 · 정지 작업 · 밀대 배출</span>
+      <span class="header-note"
+        >배치 흐름 시연 · 로봇 동작은 LIBERO 기록 재생</span
       >
     </header>
-    <section class="intro" aria-label="Workspace introduction">
-      <div>
-        <div class="eyebrow">FROM FAILURE TO EXPERIENCE</div>
-        <h1>
-          The next attempt<br class="mobile-break" />
-          starts with memory<span>.</span>
-        </h1>
-      </div>
-      <p>
-        One robot. A growing library of experience.<br />Explore what happens
-        when it remembers.
-      </p>
-    </section>
-    <nav class="steps" id="steps" aria-label="Explore the experiment">
-      <button data-step="library">
-        <span class="step-no">01</span> Experience library
-        <span class="step-arrow" aria-hidden="true">↗</span>
-      </button>
-      <button data-step="recover">
-        <span class="step-no">02</span> Failure & recovery
-        <span class="step-arrow" aria-hidden="true">↗</span>
-      </button>
-      <button data-step="generalize">
-        <span class="step-no">03</span> New objects
-        <span class="step-arrow" aria-hidden="true">↗</span>
-      </button>
-      <button data-step="learning">
-        <span class="step-no">04</span> Continual learning
-        <span class="step-arrow" aria-hidden="true">↗</span>
-      </button>
-    </nav>
-    <main class="layout">
-      <section class="stage-wrap" aria-label="Recorded robot replay">
-        <div class="viewport-head">
-          <span><span class="dot"></span> WORKCELL / 01</span
-          ><span class="record-label">RECORDED REPLAY</span>
-        </div>
+    <main class="console-layout">
+      <section class="stage-wrap" aria-label="3D 공장 기록 재생">
         <div id="stage" class="stage"></div>
         <div id="status" class="status" role="status">
-          Preparing the workcell…
+          공장 장면을 준비하고 있습니다…
         </div>
-        <div class="overlay-top" id="overlay"></div>
-        <div class="stage-tools">
-          <button id="viewBtn" title="Reset camera (V)">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0-5 5M4 16v4m0 0h4m-4 0 5-5m11 1v4m0 0h-4m4 0-5-5"
-              /></svg
-            >Reset view</button
-          ><button
-            id="fullscreen"
-            aria-label="Enter fullscreen"
-            title="Fullscreen"
+        <div id="overlay" class="overlay-top"></div>
+        <div class="scene-bottom">
+          <span id="phase" class="phase">공급 대기</span>
+        </div>
+        <details class="background-badge">
+          <summary>
+            <span class="background-dot"></span> Factory · AI background
+          </summary>
+          <p>
+            World Labs로 생성한 공장 배경입니다. 로봇 동작은 저장된 관절 상태를
+            재생하며, 공급과 밀대 배출은 별도 연출입니다.
+          </p>
+        </details>
+      </section>
+      <aside
+        id="inspector"
+        class="inspector"
+        tabindex="-1"
+        aria-label="공장 조작 패널"
+      >
+        <section class="block source-block">
+          <div class="section-title">
+            <strong>실험 기록 선택</strong
+            ><a
+              href="https://github.com/Sehyeogkim/Ludix_qwen_hackathon"
+              target="_blank"
+              rel="noreferrer"
+              >GitHub ↗</a
+            >
+          </div>
+          <nav id="steps" class="mode-tabs" aria-label="실험 화면 선택">
+            <button data-step="recover">실패·복구</button>
+            <button data-step="generalize">새 물체</button>
+            <button data-step="library">경험 라이브러리</button>
+            <button data-step="learning">지속 학습</button>
+          </nav>
+          <label class="sr-only" for="recordSelect">예시 기록 불러오기</label>
+          <select id="recordSelect" aria-label="예시 기록 불러오기">
+            <option>기록을 불러오는 중…</option>
+          </select>
+          <label class="toggle"
+            ><input id="effects" type="checkbox" checked /> 배치 공급·B 배출
+            연출 표시</label
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
-            </svg>
-          </button>
-        </div>
-        <div class="stage-caption">
-          <span id="phase">Ready to explore</span
-          ><span>Drag to orbit · scroll to zoom</span>
-        </div>
-        <div class="player" id="player">
-          <button id="play" class="play" aria-label="Play replay" disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none" />
-            </svg>
-          </button>
+        </section>
+        <section class="block batch-block" aria-label="배치 컨베이어">
+          <div class="section-title">
+            <strong>배치 컨베이어</strong><span id="batchCycle">묶음 1</span>
+          </div>
+          <ol id="batchSteps" class="batch-steps" aria-label="배치 진행 단계">
+            <li data-batch="0"><b>1</b><span>공급</span></li>
+            <li data-batch="1"><b>2</b><span>정지 작업</span></li>
+            <li data-batch="2"><b>3</b><span>밀대 배출</span></li>
+            <li data-batch="3"><b>4</b><span>다음 묶음</span></li>
+          </ol>
+          <div id="batchPhase" class="batch-phase" role="status">공급 대기</div>
+          <div class="row">
+            <button id="batchAction" class="primary" disabled>
+              한 묶음 공급
+            </button>
+          </div>
+          <p id="batchHint" class="hint">
+            공급 버튼을 누르면 한 묶음이 작업 구역으로 들어옵니다.
+          </p>
+        </section>
+        <section
+          id="episodeInfo"
+          class="block episode-info"
+          aria-label="현재 작업 기록"
+        >
+          <div class="muted">작업 기록을 불러오는 중입니다…</div>
+        </section>
+        <section
+          id="player"
+          class="block playback-block"
+          aria-label="기록 재생 제어"
+        >
+          <div class="row">
+            <button id="play" class="primary" aria-label="기록 재생" disabled>
+              기록 재생
+            </button>
+            <button id="restart" disabled>처음</button>
+            <label class="speed-label"
+              ><span class="sr-only">재생 속도</span
+              ><select id="speed" aria-label="재생 속도">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select></label
+            >
+          </div>
+          <div class="clock-row">
+            <span id="time" class="time">00:00 / 00:00</span>
+          </div>
           <div class="track">
-            <label class="sr-only" for="scrub">Replay position</label
+            <label class="sr-only" for="scrub">작업 기록 타임라인</label
             ><input
               id="scrub"
               type="range"
@@ -114,46 +132,37 @@
               value="0"
               disabled
             />
-            <div class="marks" id="marks" aria-hidden="true"></div>
+            <div id="marks" class="marks" aria-hidden="true"></div>
           </div>
-          <span id="time" class="time">00:00 / 00:00</span>
-          <label class="speed-label"
-            ><span class="sr-only">Playback speed</span
-            ><select id="speed" aria-label="Playback speed">
-              <option value="0.5">0.5×</option>
-              <option value="1" selected>1×</option>
-              <option value="2">2×</option>
-              <option value="4">4×</option>
-            </select></label
-          >
+          <div class="view-actions">
+            <button id="viewBtn" title="기본 시점 (V)">기본 시점</button
+            ><button id="fullscreen" aria-label="공장 전체화면">전체화면</button
+            ><span>드래그: 회전 · 휠: 확대</span>
+          </div>
+        </section>
+        <section class="block events-block" aria-label="기록 이벤트">
+          <div class="section-title">
+            <strong>기록 이벤트</strong
+            ><label class="event-filter"
+              ><input id="failuresOnly" type="checkbox" /> 실패만</label
+            >
+          </div>
+          <div id="events" class="events">
+            <p class="muted">기록을 선택하면 이벤트가 표시됩니다.</p>
+          </div>
+        </section>
+        <details id="experimentDetails" class="block experiment-details" open>
+          <summary>실험 비교 · 기억 근거</summary>
+          <div id="panel" class="panel" aria-label="실험 비교 및 기억 근거">
+            <p class="muted">실험 데이터를 불러오는 중입니다…</p>
+          </div>
+        </details>
+        <div class="console-foot">
+          공급·밀대 배출은 시연 · 실제 로봇 제어 연결 전<br />성공 판정은 원래
+          LIBERO 기록 기준<br />스페이스: 현재 단계 재생/정지 · V: 기본 시점
         </div>
-        <div class="viewport-foot">
-          <span
-            ><i class="legend-call"></i> Model call
-            <i class="legend-fail"></i> Failure
-            <i class="legend-win"></i> Success</span
-          ><label
-            ><input id="effects" type="checkbox" checked /> Illustrative belt &
-            pusher</label
-          >
-        </div>
-      </section>
-      <aside
-        class="panel"
-        id="panel"
-        tabindex="-1"
-        aria-label="Experiment details"
-      >
-        <div class="muted">Loading experiment data…</div>
       </aside>
     </main>
-    <footer class="footer">
-      <span>WEMINE <span class="footer-slash">/</span> LUDIX</span
-      ><span
-        >Qwen + AutoRAG <span class="footer-slash">/</span> Build with Qwen · 10
-        Dec 2026</span
-      ><span>Experience compounds.</span>
-    </footer>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

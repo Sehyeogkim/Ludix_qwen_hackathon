@@ -12,7 +12,12 @@ npm run build
 npm run preview
 ```
 
-Controls: play/pause, scrubber, 0.5–4× speed, camera reset (V), fullscreen, orbit/zoom. Space toggles playback
+Factory console: full-height 3D viewport with a light control inspector, matching the earlier GAES UI.
+Use feed → recorded playback → manual illustrative discharge → next batch. Feed/pusher transport supports
+pause/resume. The original success/failure verdict is preserved after discharge.
+
+Controls: recorded episode selector, seekable events/failure filter, play/pause, scrubber, 0.5–4× speed,
+camera reset (V), fullscreen, orbit/zoom. Space toggles playback
 when focus is outside interactive controls. Illustrative belt/pusher phases can be disabled; they default off
 for reduced-motion preferences. The small target basket is rendered as red bin A; the original scoring model
 and recordings are unchanged.

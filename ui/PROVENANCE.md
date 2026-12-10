@@ -44,3 +44,17 @@ Written on 2026-12-10 during the event (13:30–14:10 KST), by the hackathon wor
   memory update/freeze status, so the UI explicitly leaves that unverified.
 - `public/favicon.svg` is an original geometric Ludix mark created today; no external image used.
 - Guidance read: installed ui-ux-pro-max and Vercel deployments-cicd skills. No new research data was imported.
+
+## Factory console visual restoration — Codex, 2026-12-10
+- Jeff requested the older GAES factory-console appearance and supplied a reference screenshot at 14:39 KST.
+  Read `/Users/jeff/project/Qwen_hackathon/replay_ui/src/{App.tsx,styles.css,factory-badge.css}` and the near-camera
+  description in `src/sim/NativeScene.tsx` as visual/behavior references only. No earlier source was copied or
+  ported line by line; the current HTML, CSS and manual-phase controller were authored anew in this repository.
+- Rebuilt a compact navy header, full-height factory viewport, 380px light inspector, white control cards and blue
+  actions. Removed the large introductory/marketing shell. Kept experiment comparison and memory evidence in
+  inspector views, plus the red A basket that follows the original recorded body.
+- Added explicit feed → stop → recorded playback → manual illustrative discharge → next batch controls,
+  record selector, original recorded-result metadata, seekable events and a failure filter. Discharge does not
+  change the stored success verdict. These controls do not establish physical conveyor or collision validation.
+- Camera framing was re-authored using the earlier near-side view direction and Jeff's screenshot. No source
+  recordings, qpos, scoring bodies, model inputs or data assets were modified/reused anew for this design change.
