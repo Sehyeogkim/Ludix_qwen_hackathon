@@ -1,5 +1,7 @@
 // Written 2026-12-10. Recorded robot motion, with optional illustrative factory effects.
 import { Stage, DEFAULT_VIEW } from "./stage.js";
+import { createTracePanel } from "./trace-panel.js";
+import { createMemoryBrowser } from "./memory-browser.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) =>
@@ -26,6 +28,8 @@ const state = {
   effects: !matchMedia("(prefers-reduced-motion: reduce)").matches,
 };
 let stage = null;
+let tracePanel = null;
+let memoryBrowser = null;
 function status(s) {
   $("#status").textContent = s;
   $("#status").hidden = !s;
@@ -71,6 +75,70 @@ const phaseNames = {
   done: "배출 완료",
 };
 state.cycle = 1;
+function agentModels(r) {
+  if (!r) return { orchestrator: "기록 대기", advisor: "기록 대기" };
+  const orchestrator =
+    r.calls?.find((c) => c.model)?.model ||
+    (r.set.startsWith("q4") ? "qwen4-max" : "gpt-6-luna");
+  const cfg = state.results?.sets[r.set]?.config;
+  const advisor =
+    r.cond === "C"
+      ? "미사용 · memory.md"
+      : r.cond === "B"
+        ? "미사용 · no memory"
+        : cfg?.advisor === "agent_qwen_flash"
+          ? "qwen3.8-flash"
+          : "모델 미기록";
+  return { orchestrator, advisor };
+}
+function syncTrace() {
+  const r = state.rollout;
+  if (r) r.agentModels = agentModels(r);
+  tracePanel?.update({
+    rollout: r,
+    frame: stage?.frame || 0,
+    phase: state.phase,
+    playing: state.playing,
+    loading: state.loading,
+  });
+  const ready = !!(r && stage?.current && !state.loading);
+  const step = (stage?.frame || 0) * (r?.stride || 1);
+  const points = (r?.calls || []).map((c) => c.step || 0);
+  $("#tracePrev").disabled = !ready || !points.some((x) => x < step);
+  $("#traceNext").disabled = !ready || !points.some((x) => x > step);
+  if (r) {
+    const m = r.agentModels;
+    $("#headerModels").textContent = `${m.orchestrator} · ${m.advisor}`;
+  }
+}
+function seekTrace(step) {
+  if (!state.rollout || !stage?.current || state.loading) return;
+  setPlaying(false);
+  stage.rest();
+  setPhase("play");
+  stage.seek(Math.round(step / state.rollout.stride));
+  if (stage.frame === state.rollout.qpos.length - 1) setPhase("finished");
+  syncPlayer();
+}
+$("#tracePrev").onclick = () => {
+  const at = (stage?.frame || 0) * (state.rollout?.stride || 1);
+  seekTrace(
+    Math.max(
+      0,
+      ...(state.rollout?.calls || [])
+        .map((c) => c.step || 0)
+        .filter((x) => x < at),
+    ),
+  );
+};
+$("#traceNext").onclick = () => {
+  const at = (stage?.frame || 0) * (state.rollout?.stride || 1);
+  const next = (state.rollout?.calls || [])
+    .map((c) => c.step || 0)
+    .filter((x) => x > at)
+    .sort((a, b) => a - b)[0];
+  if (next != null) seekTrace(next);
+};
 function setPhase(p) {
   state.phase = p;
   state.phaseT = 0;
@@ -80,6 +148,7 @@ function setPhase(p) {
   controls();
 }
 function controls() {
+  syncTrace();
   const ready = !!(stage?.current && state.rollout && !state.loading);
   const robotPhase = ["play", "finished"].includes(state.phase);
   $("#play").disabled = $("#scrub").disabled = !ready || !robotPhase;
@@ -247,7 +316,10 @@ document.addEventListener("fullscreenchange", () =>
 );
 window.addEventListener("keydown", (e) => {
   if (
-    e.target.closest("input,button,select,textarea,a,summary,[contenteditable]")
+    document.querySelector("dialog[open]") ||
+    e.target.closest(
+      "input,button,select,textarea,a,summary,[contenteditable],.trace-terminal",
+    )
   )
     return;
   if (e.key.toLowerCase() === "v") stage?.view(DEFAULT_VIEW);
@@ -258,6 +330,7 @@ window.addEventListener("keydown", (e) => {
   }
 });
 function syncPlayer() {
+  syncTrace();
   const r = state.rollout;
   if (!r || !stage?.current) return;
   const step = stage.frame * (r.stride || 1),
@@ -715,6 +788,8 @@ function go(step) {
   }
   $("#inspector").dataset.mode = step;
   $("#experimentDetails").open = ["library", "learning"].includes(step);
+  if (["library", "learning"].includes(step))
+    $("#advancedSettings").open = true;
   $("#inspector").scrollTop = 0;
   if (location.hash !== `#${step}`) history.pushState(null, "", `#${step}`);
 }
@@ -736,5 +811,15 @@ async function start() {
     $("#retry").onclick = start;
   }
 }
+memoryBrowser = createMemoryBrowser({
+  button: $("#memoryOpen"),
+  loadCards: () => getJSON("data/memory-library.json"),
+  onOpen: () => setPlaying(false),
+});
+tracePanel = createTracePanel($("#traceHost"), {
+  onSeek: seekTrace,
+  onMemory: ({ cardId } = {}) => memoryBrowser.open(cardId ? { cardId } : {}),
+});
+syncTrace();
 start();
 window.__demo = { stage, state, setPhase, setPlaying };

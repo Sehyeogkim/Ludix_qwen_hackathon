@@ -1114,3 +1114,232 @@ pre {
   height: 100dvh;
   background: #0f2029;
 }
+/* Keep the existing navy / blue / light panel palette for the explanatory trace view. */
+.qwen-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: 14px;
+  color: #e6f2ff;
+}
+.qwen-brand img {
+  padding: 3px;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+}
+.mailbox-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  min-height: 30px;
+  background: #14314a;
+  border-color: #3a5e7b;
+  color: #e2f1fb;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.mailbox-open span {
+  font:
+    9px ui-monospace,
+    monospace;
+  color: #9ad3f5;
+  background: #22435f;
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+.console-header .mailbox-open:hover {
+  background: #214866;
+  border-color: #79b5df;
+}
+.runtime-layout {
+  grid-template-columns: minmax(0, 1fr) 500px;
+}
+.trace-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+}
+.runtime-controls {
+  margin: 0;
+  flex: none;
+  padding: 9px 10px 5px;
+}
+.runtime-controls .section-title {
+  margin-bottom: 5px;
+}
+.runtime-controls #recordSelect {
+  margin: 0 0 7px;
+  min-height: 30px;
+}
+.runtime-controls .playback-block {
+  margin: 0;
+}
+.runtime-controls .row {
+  gap: 5px;
+}
+.runtime-controls .row button {
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+.runtime-controls .speed-label {
+  margin-left: auto;
+}
+.runtime-controls select {
+  min-height: 30px;
+  padding: 4px;
+}
+.runtime-controls .clock-row {
+  margin: 5px 0 0;
+  justify-content: space-between;
+  gap: 8px;
+}
+.runtime-phase {
+  font-size: 10px;
+  color: #547181;
+}
+.runtime-controls .track {
+  padding: 0 0 3px;
+}
+.runtime-controls .track input {
+  height: 21px;
+}
+.runtime-controls .marks {
+  height: 5px;
+}
+.runtime-controls .m {
+  height: 5px;
+}
+.runtime-controls .view-actions {
+  padding-top: 5px;
+  gap: 5px;
+}
+.runtime-controls .view-actions button {
+  min-height: 26px;
+  padding: 2px 5px;
+  font-size: 10px;
+}
+.toolbar-spacer {
+  flex: 1;
+}
+.trace-host {
+  flex: 1 0 480px;
+  min-height: 480px;
+}
+.trace-host .agent-trace {
+  min-height: 480px;
+}
+.advanced-settings {
+  flex: none;
+  border: 1px solid #d9e2e7;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11px;
+}
+.advanced-settings > summary {
+  min-height: 29px;
+  padding: 6px 9px;
+  color: #466676;
+}
+.advanced-settings[open] {
+  padding-bottom: 8px;
+}
+.advanced-settings > .block {
+  margin: 6px 8px;
+}
+.advanced-settings .console-foot {
+  padding: 2px 10px;
+}
+.trace-inspector[data-mode="library"] .trace-host,
+.trace-inspector[data-mode="learning"] .trace-host {
+  display: none;
+}
+.runtime-layout:fullscreen {
+  overflow: auto;
+}
+@media (min-height: 850px) and (min-width: 761px) {
+  .trace-host {
+    flex: 1 1 480px;
+  }
+  .trace-inspector {
+    overflow: auto;
+  }
+}
+@media (max-width: 1150px) and (min-width: 761px) {
+  .runtime-layout {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+  .header-mode {
+    font-size: 9px;
+  }
+  .console-header {
+    gap: 11px;
+  }
+  .runtime-controls .view-actions button {
+    font-size: 9px;
+  }
+}
+@media (max-width: 760px) {
+  .runtime-layout {
+    display: flex;
+  }
+  .trace-inspector {
+    overflow: visible;
+    gap: 9px;
+  }
+  .trace-host {
+    flex: none;
+    height: 650px;
+  }
+  .header-mode {
+    display: none;
+  }
+  .console-header .header-note {
+    display: none;
+  }
+  .mailbox-open {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 3px 7px;
+  }
+  .qwen-brand {
+    font-size: 12px;
+  }
+  .qwen-brand img {
+    width: 20px;
+    height: 20px;
+  }
+  .console-header {
+    gap: 10px;
+  }
+  .runtime-controls .row button {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+  .runtime-controls .speed-label select {
+    font-size: 10px;
+    min-width: 50px;
+  }
+}
+@media (max-width: 420px) {
+  .qwen-brand b {
+    display: none;
+  }
+  .mailbox-open {
+    gap: 5px;
+  }
+  .console-header h1 {
+    font-size: 12px;
+  }
+  .console-header {
+    gap: 7px;
+    padding: 0 9px;
+  }
+  .trace-host {
+    height: 640px;
+  }
+}
