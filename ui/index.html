@@ -15,7 +15,7 @@
   <body>
     <a class="skip" href="#inspector">조작 패널로 이동</a>
     <header class="console-header">
-      <h1>Ludix 분리수거 공장</h1>
+      <h1><img class="qwen-mark" src="brand/qwen-logo.svg" alt="Qwen" />Ludix 분리수거 공장</h1>
       <nav id="steps" class="mode-tabs" aria-label="실험 화면 선택">
         <button data-step="recover">실패·복구</button>
         <button data-step="generalize">새 물체</button>
@@ -26,9 +26,7 @@
       <select id="recordSelect" aria-label="예시 기록 불러오기">
         <option>기록을 불러오는 중…</option>
       </select>
-      <span class="header-note"
-        >배치 흐름 시연 · 로봇 동작은 LIBERO 기록 재생</span
-      >
+      <button id="memoryOpen" class="memory-open">기억 사서함 <small>SQL</small></button>
       <a
         class="header-link"
         href="https://github.com/Sehyeogkim/Ludix_qwen_hackathon"
@@ -108,6 +106,7 @@
       >
         <div id="splitV" class="split split-v" role="separator" aria-orientation="vertical" aria-label="로봇 화면과 오른쪽 칸 너비 조절 (더블클릭: 처음 크기)" tabindex="0"></div>
         <section id="generalizeOverview" class="block" aria-label="새 물체 작업 상태" hidden></section>
+        <div id="agentIdentity" class="agent-identity" aria-label="기록에 사용된 에이전트 모델"></div>
         <section id="schema" class="schema" data-stage="idle">
           <svg id="schMap" class="sch-map" viewBox="2 6 496 424" role="img" aria-label="시스템 지도: 지금 단계가 밝게 표시됩니다"></svg>
         </section>

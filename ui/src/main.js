@@ -1,5 +1,6 @@
 // Written 2026-12-10. Recorded robot motion, with optional illustrative factory effects.
 import { Stage, DEFAULT_VIEW } from "./stage.js";
+import { createMemoryBrowser } from "./memory-browser.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) =>
@@ -314,6 +315,7 @@ document.addEventListener("fullscreenchange", () =>
 );
 window.addEventListener("keydown", (e) => {
   if (
+    document.querySelector("dialog[open]") ||
     e.target.closest("input,button,select,textarea,a,summary,[contenteditable]")
   )
     return;
@@ -543,6 +545,8 @@ function mapStage(c, st, mem) {
   }[st] || { b: [], e: [] };
 }
 function renderSchema(r, sst) {
+  const advisor = r?.cond === "B" ? "미사용" : r?.cond === "C" ? "미사용 · memory.md" : r?.conditions?.advisor_model || r?.advisor_model || (r?.set === "q4_D" ? "qwen3.8-flash" : "모델 미기록");
+  $("#agentIdentity").innerHTML = `<span><b>Agent 01</b> ${esc(r ? recordedModel(r) : "기록 대기")}</span><span><b>Agent 02</b> ${esc(r ? advisor : "기록 대기")}</span>`;
   const box = $("#schema"),
     h = state.hold,
     c = r?.calls[h ? h.i : Math.max(0, state.nextCall - 1)],
@@ -1080,5 +1084,10 @@ async function start() {
     $("#retry").onclick = start;
   }
 }
+createMemoryBrowser({
+  button: $("#memoryOpen"),
+  loadCards: () => getJSON("data/memory-library.json"),
+  onOpen: () => setPlaying(false),
+});
 start();
 window.__demo = { stage, state, setPhase, setPlaying };

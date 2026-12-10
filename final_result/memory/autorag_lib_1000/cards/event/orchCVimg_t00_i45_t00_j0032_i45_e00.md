@@ -1,0 +1,18 @@
+---
+memory_id: "orchCVimg_t00_i45_t00_j0032_i45_e00"
+hash: "b5c3f3c59ad4"
+layer: "event"
+schema: "S5short"
+task_id: 0
+failure_type: "collision"
+target_object: "orange_juice_1"
+situation_key: "t00|collision|orange_juice_1|right_far"
+recovered: true
+final_success: true
+utility: 0.9
+---
+layer: event
+memory_id: orchCVimg_t00_i45_t00_j0032_i45_e00
+orange juice carton was bumped by the arm or another object and tilted 38 degrees without being grasped (moved 3cm right, 4cm below) (not a task object); phase approach, t=0.2s; recovered later
+Final outcome: success. Readable as mid-task failure: medium. Recovered after failure: yes.
+Recovery: code_skills (recovered) after bumping it, moved 6cm behind, 6cm right, 20cm below toward the alphabet soup can, regrasped and lifted the alphabet soup can, recovered in 4.7s

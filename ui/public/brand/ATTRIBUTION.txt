@@ -1,0 +1,5 @@
+Qwen mark, unchanged official SVG from QwenLM/qwen-code:
+https://raw.githubusercontent.com/QwenLM/qwen-code/main/packages/desktop/bootstrap/qwen-code-logo.svg
+Fetched 2026-12-10 for identifying Qwen model usage in the WEMINE hackathon demonstration.
+Original fill and shape preserved. Qwen is the respective brand owner's mark.
+SHA-256: 24156c849c9124505e13b38c6583a9d5d85a1f57d996c324d967f480a4d88696

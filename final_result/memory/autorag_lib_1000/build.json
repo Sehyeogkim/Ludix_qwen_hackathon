@@ -1,0 +1,62 @@
+{
+ "built": "2026-12-10 03:19:52",
+ "run": "../prototype/runs/t0_roll1000",
+ "n_episodes": 1000,
+ "n_memory_episodes": 1000,
+ "n_events": 5159,
+ "n_recoveries": 1711,
+ "cards": {
+  "event": 5159,
+  "recovery": 1711,
+  "lesson": 29,
+  "pair": 36
+ },
+ "pairs_total": 629,
+ "lessons_total": 39,
+ "failure_types_events": {
+  "collision": 2936,
+  "grasp_miss": 1887,
+  "drop": 233,
+  "timeout": 48,
+  "stall": 55
+ },
+ "recoveries_by_method": {
+  "code_skills": [
+   874,
+   1226
+  ],
+  "none": [
+   9,
+   9
+  ],
+  "vla": [
+   159,
+   452
+  ],
+  "vla+code_skills": [
+   13,
+   24
+  ]
+ },
+ "final_success_rate": 0.391,
+ "weights": [
+  0.6,
+  0.3,
+  0.1
+ ],
+ "speed_cap_s": 10.0,
+ "utility_source": "measured (derived recoveries); no LLM scores",
+ "memory_md_chars": 2854,
+ "build_sec": 0.98,
+ "index": {
+  "sec": 967.1,
+  "exit": 0,
+  "counts": {
+   "scanned": 6935,
+   "written": 6935,
+   "deleted": 0,
+   "skipped": 0
+  },
+  "ok": true
+ }
+}
