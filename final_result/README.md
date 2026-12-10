@@ -10,6 +10,7 @@ Evaluation: the same 20 episodes for every condition (`runs/plan_eval.json`, job
 | B. Orchestrator only | none | **9/20** | `O...O...OO...OO.OOO.` | 11/54 | $1.09 |
 | C. Orchestrator + memory.md | `memory/memory_md/memory.md` (2,854 chars, whole file in every call) | **7/20** | `O.OO.O..OO...O......` | 14/55 | $1.35 |
 | D. Orchestrator + AutoRAG | `memory/autorag_lib_1000/` (6,935 cards, retrieved per situation) | **11/20** | `O.OOOO..O.O.OOO..O..` | 14/40 | $1.15 |
+| D replicate (same settings, re-run) | same | **11/20** | `O.O..O..OO..O.OO.OOO` | | $1.26 |
 
 Fisher exact test (two-sided, 20 vs 20): D vs C p = 0.34, B vs C p = 0.75, D vs B p = 0.75. None of the differences is statistically significant at n = 20.
 
@@ -25,7 +26,7 @@ Fisher exact test (two-sided, 20 vs 20): D vs C p = 0.34, B vs C p = 0.75, D vs 
 2. Takeaway: putting a whole summary file into every call can hurt when the memory does not match the current situation. Here the summary was learned by a robot with perfect object positions, while the evaluated robot perceives with a camera. Retrieving only the experience that fits the current failure (AutoRAG) avoided that.
 3. Caveat: with 20 episodes per condition these differences are within noise (p ≥ 0.34). The same memory.md condition, re-run on another machine, gave 5/20. B combines two runs: jobs 0-9 on a teammate's Mac and jobs 10-19 on the Mac mini, with the same settings.
 
-## Generalization: unseen water bottle
+## Generalization: unseen water bottle (early setup)
 With the same can-only memory, on a never-seen water bottle (50 episodes each): orchestrator only 9/50, + memory.md 5/50, + AutoRAG **15/50** (AutoRAG vs memory.md p = 0.023). That run used gpt-6-luna and ground-truth object positions. See `generalization_water_bottle/README.md`.
 
 ## Files
@@ -34,7 +35,7 @@ With the same can-only memory, on a never-seen water bottle (50 episodes each): 
 - `memory/memory_md/memory.md`: the exact memory.md used by condition C.
 - `memory/autorag_lib_1000/`: the exact AutoRAG library used by condition D. `cards/` (event, recovery, lesson, pair; S8ko schema), `memory.sqlite` (details and utility tables), `build.json`, `autorag-config.json`. The AutoRAG search index (`workspace/`, 775 MB) is not included. Rebuild it from `cards/` with the AutoRAG CLI (`autorag lite refresh`).
 - `runs/<condition>/index.jsonl`: one line per episode (success, steps, calls, failures, recoveries, cost). `runs/<condition>/episodes/<id>/`: `llm.jsonl` (every orchestrator call: images summary, prompt incl. memory, code it wrote), `events.jsonl` (detected failures), `attempts.jsonl`, `meta.json`.
-  - `B_no_memory_jobs00-09_sangmin/` + `B_no_memory_jobs10-19/`, `C_memory_md/`, `D_autorag/`
+  - `B_no_memory_jobs00-09_sangmin/` + `B_no_memory_jobs10-19/`, `C_memory_md/`, `D_autorag/`, `D_autorag_replicate/`
 - More results (learning from an empty memory, generalization, earlier runs): branch `results-1210`, folder `results/`.
 
 ## 한국어 요약

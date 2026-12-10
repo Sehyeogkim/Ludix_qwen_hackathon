@@ -1,9 +1,9 @@
 {
   "searchPaths": [
-    "/Users/jeff/project/Qwen_hackathon/autorag_lib/libs/t0/lib_1000/cards"
+    "autorag_lib/libs/t0/lib_1000/cards"
   ],
-  "workspacePath": "/Users/jeff/project/Qwen_hackathon/autorag_lib/libs/t0/lib_1000/workspace",
-  "memoryPath": "/Users/jeff/project/Qwen_hackathon/autorag_lib/libs/t0/lib_1000/workspace/memory.json",
+  "workspacePath": "autorag_lib/libs/t0/lib_1000/workspace",
+  "memoryPath": "autorag_lib/libs/t0/lib_1000/workspace/memory.json",
   "languages": [
     "en",
     "ko"
