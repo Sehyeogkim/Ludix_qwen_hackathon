@@ -59,34 +59,6 @@ Written on 2026-12-10 during the event (13:30–14:10 KST), by the hackathon wor
 - Camera framing was re-authored using the earlier near-side view direction and Jeff's screenshot. No source
   recordings, qpos, scoring bodies, model inputs or data assets were modified/reused anew for this design change.
 
-## Agentic trace and SQL memory browser — Codex team, 2026-12-10
-- Authored `src/trace-panel.{js,css}` and `src/memory-browser.{js,css}` anew today, and integrated them through
-  `src/main.js` / `index.html`. Earlier mailbox code in
-  `/Users/jeff/project/Qwen_hackathon/delivery/web/src/library.js` was read for navigation/reference only;
-  no code was copied. New dependency: sql.js 1.13.0 (MIT), running local in-memory read-only SQLite.
-- Visual references: `delivery/slides/vla-vs-agentic/agentic_loop.gif` and
-  https://claude.ai/artifact/D6ojHmBKXjuLRP8ARoaV1W (read the artifact's rendered architecture directly).
-  The map retains the two agents, code/VLA branches, code-based failure detection and memory-advice loop.
-- Agent 01 model identity uses exported call model IDs; Agent 02 uses the experiment's exported advisor
-  setting (`agent_qwen_flash` → qwen3.8-flash). C/B show the advisor as unused; bottle runs keep their actual
-  gpt-6-luna condition and mark unexported advisor identity as unknown. No model/API requests run in the UI.
-- Terminal/map are synchronized to recorded control steps. They show recorded observations, decisions,
-  Python code, retrieval queries/cards and advisor text. They do not invent token streaming, individual skill
-  call timestamps or unrecorded skill outputs. Animated edges illustrate the current call's recorded route.
-- `public/data/memory-library.json` is a transformed data export of the prior 6,935-card library at
-  `/Users/jeff/project/Qwen_hackathon/delivery/web/public/demo/library.json`.
-  Source SHA-256: 90e4636df1f8883e61fdd83687082ca82797a921a95b30958883af33afb1912b.
-  Retained id/layer/failure/target/method/recovered/utility/key/Markdown; omitted raw/hash/time fields.
-  Output SHA-256: e9e778f0c720b0a601603c77c03d52b32cf6b3abb7160d553ecd4f4275c184ea.
-  Source conditions: 1,000 collected can episodes, gpt-6-luna with simulator coordinates; these library counts
-  are separate from current Qwen evaluation results. All 53 cards exported in Qwen D traces exist in this library.
-- `public/brand/qwen-logo.svg` is the unchanged official Qwen mark from
-  https://raw.githubusercontent.com/QwenLM/qwen-code/main/packages/desktop/bootstrap/qwen-code-logo.svg.
-  SHA-256: 24156c849c9124505e13b38c6583a9d5d85a1f57d996c324d967f480a4d88696.
-  Attribution is kept beside the file. No GIF, screenshot or audio is included in the deployed assets.
-- Slack audio F0CQS5MED2B was requested as context, but connector reads provided metadata only. A related
-  website-plan.md note (F0CR9AF4FJ5) was read as context; implementation scope follows Jeff's explicit requests.
-
 ## Recording layout — 상민 (UIPM session with Claude), 2026-12-10
 - Written today on branch `ui/sangmin`; no pre-event code copied. Recorded data (`public/data`) unchanged.
 - Header holds the experiment tabs and the record selector; a thin transport bar sits under the robot view.
@@ -100,11 +72,3 @@ Written on 2026-12-10 during the event (13:30–14:10 KST), by the hackathon wor
 - 새 물체 tab: optional visual swap of the water bottle for a Tripo model (`public/objects/*.glb`, copied unchanged
   from `assets/objects/` at commit 199a69a, checksums in DATA_SHA256.txt). Appearance only: the motion, task text
   and scoring are the water-bottle recording, and the view says so. No robot run on these objects exists.
-
-## Merge of ui/sangmin + mailbox on final data (2026-12-10)
-
-- Main screen: 상민's recording layout (b94871b). Jeff's SQL mailbox (0575d04) opens from the top-right 사서함 button.
-- Mailbox data: `public/data/final-memory.json`, exported by `scripts/export_final_memory.py` from
-  `final_result/memory/memory_md/memory.md` and `final_result/memory/autorag_lib_1000/memory.sqlite`
-  (6,935 cards; card text shortened; card_utility, situation_methods, lessons tables; sqlite table row counts).
-- The agent trace panel (`src/trace-panel.js`) stays in the repo but is not mounted; the main screen uses 상민's API call terminal.

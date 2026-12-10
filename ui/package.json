@@ -11,7 +11,6 @@
   "dependencies": {
     "@sparkjsdev/spark": "2.4.0",
     "mujoco-js": "0.0.7",
-    "sql.js": "1.13.0",
     "three": "0.181.0"
   },
   "devDependencies": {

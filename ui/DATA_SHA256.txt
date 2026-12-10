@@ -147,6 +147,3 @@ e9134fb503aee6944030816eb6081af3b542196f701bb92cb0a0b913a1a4b810  ./objects/scen
 7b392e7e89a785b9742e8eea913da5aad482c63d4c2cd83abeec6f388fc912c0  ./worlds/factory/factory-500k.spz
 51829693e5dccd9ca1daa093991faac3aaa93238eb8fd5f5cb4130af85791d64  ./worlds/factory/SPARK_LICENSE.txt
 b0594dd32affd5a62b7f30099706081bfcd18719fe83a8a002e5ea4155b00b2c  ./worlds/factory/world.json
-
-e9e778f0c720b0a601603c77c03d52b32cf6b3abb7160d553ecd4f4275c184ea  ./data/memory-library.json
-24156c849c9124505e13b38c6583a9d5d85a1f57d996c324d967f480a4d88696  ./brand/qwen-logo.svg

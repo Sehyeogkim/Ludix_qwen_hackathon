@@ -1,6 +1,5 @@
 // Written 2026-12-10. Recorded robot motion, with optional illustrative factory effects.
 import { Stage, DEFAULT_VIEW } from "./stage.js";
-import { createMemoryBrowser } from "./memory-browser.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) =>
@@ -1019,10 +1018,5 @@ async function start() {
     $("#retry").onclick = start;
   }
 }
-const memoryBrowser = createMemoryBrowser({
-  button: $("#memoryOpen"),
-  loadCards: () => getJSON("data/final-memory.json"),
-  onOpen: () => setPlaying(false),
-});
 start();
-window.__demo = { stage, state, setPhase, setPlaying, memoryBrowser };
+window.__demo = { stage, state, setPhase, setPlaying };
