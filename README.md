@@ -16,9 +16,10 @@ camera images -> perception (Grounding DINO + SAM 2 + depth) -> qwen4-max writes
 | --- | --- |
 | `robomem/llm` | Qwen client (OpenAI-compatible endpoint), JSON extraction, cost ledger |
 | `robomem/perception` | Object positions from RGB-D: DINO boxes, SAM 2 masks, depth, corrections |
-| `robomem/memory` | Experience cards, retrieval and advice (in progress) |
-| `robomem/orchestrator` | The control loop and skill API (in progress) |
-| `robomem/eval` | Learn / evaluate runner (in progress) |
+| `robomem/memory` | Experience cards, AutoRAG lite store (incremental), utility rerank, advisor, memory.md |
+| `robomem/orchestrator` | The control loop, skill API, failure guard |
+| `robomem/sim` | LIBERO-10 + SmolVLA arm, RGB-D camera views |
+| `robomem/eval` | Learn (memory grows) / eval (memory frozen) runner for conditions B, C, D |
 | `ui/` | Web UI (separate teammate) |
 
 ## Setup
@@ -33,6 +34,22 @@ python -m robomem.llm.smoke advisor orchestrator_nothink   # one tiny live call 
 ```
 
 Costs are written to `runs/cost_ledger.jsonl`; calls stop at `ROBOMEM_BUDGET_USD` (default $50).
+
+## Running the comparison
+
+```sh
+export PYTHONPATH=. MUJOCO_GL=cgl LIBERO_CONFIG_PATH=<libero config dir> SMOLVLA_DIR=<smolvla_libero snapshot>
+# learn: memory starts empty and grows after every episode (snapshots after 5, 10, 15, 20)
+python -m robomem.eval.run --condition D --mode learn --task 0 --inits 0-19 --store runs/memD --out runs/D_learn
+python -m robomem.eval.run --condition C --mode learn --task 0 --inits 0-19 --store runs/memC --out runs/C_learn
+# eval: memory frozen at 20 episodes, start states not used for learning
+python -m robomem.eval.run --condition D --mode eval --task 0 --inits 30-49 --store runs/memD_ep20 --out runs/D_eval
+python -m robomem.eval.run --condition C --mode eval --task 0 --inits 30-49 --store runs/memC_ep20 --out runs/C_eval
+```
+
+Conditions: B no memory, C memory.md (whole summary every call), D AutoRAG cards + qwen3.8-flash advice.
+The simulator's goal check is used only to score an episode (and to end it on success); the agent sees camera images,
+perception output and proprioception.
 
 ## Models
 

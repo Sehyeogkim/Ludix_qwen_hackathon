@@ -28,7 +28,8 @@ def test_grasp_miss_then_drop():
     g.reset()
     arm.width = 0.04                     # holding
     g.held_name = "tomato sauce"
-    g.on_step()
+    for _ in range(6):
+        g.on_step()
     arm.width = 0.005                    # slipped out
     with pytest.raises(Failure) as e:
         for _ in range(10):
@@ -73,3 +74,14 @@ def test_resolve_names():
     assert api.resolve("the tomato sauce can") == "tomato sauce" and api.resolve("Basket") == "basket"
     with pytest.raises(KeyError):
         api.resolve("milk")
+
+
+def test_closing_through_band_is_grasp_miss():
+    arm = FakeArm()
+    g = FailureGuard(arm)
+    arm.grip_cmd = 1.0
+    with pytest.raises(Failure) as e:
+        for w in [0.06, 0.04, 0.02] + [0.005] * 10:   # fingers pass the holding band while closing on nothing
+            arm.width = w
+            g.on_step()
+    assert e.value.event["failure_type"] == "grasp_miss"

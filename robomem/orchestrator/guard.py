@@ -14,6 +14,7 @@ import numpy as np
 
 W_EMPTY, W_OPEN = 0.01, 0.07
 EMPTY_STEPS = 8
+HOLD_STEPS = 6            # width must stay in the holding band this long (closing passes through it on the way to empty)
 STALL_STEPS, STALL_M = 80, 0.015
 
 
@@ -34,6 +35,7 @@ class FailureGuard:
         self.held_name = None        # what we believe is in the gripper (set by grasp)
         self.was_holding = False
         self.empty_run = 0
+        self.hold_run = 0
         self.vla_track = []
         self.armed = True
 
@@ -58,6 +60,7 @@ class FailureGuard:
             self.empty_run += 1
             if self.empty_run == EMPTY_STEPS:
                 kind = "drop" if self.was_holding else "grasp_miss"
+                self.hold_run = 0
                 tgt = self.held_name
                 self.was_holding, self.held_name = False, None
                 raise Failure(self.event(kind, tgt, f"gripper closed to {w * 100:.1f} cm: nothing between the fingers",
@@ -65,8 +68,11 @@ class FailureGuard:
         else:
             self.empty_run = 0
             if closed and W_EMPTY < w < W_OPEN:
-                self.was_holding = True
+                self.hold_run += 1
+                if self.hold_run >= HOLD_STEPS:
+                    self.was_holding = True
             elif not closed:
+                self.hold_run = 0
                 self.was_holding = False
         if in_vla:
             self.vla_track.append(self.arm.eef().copy())
@@ -87,8 +93,10 @@ class FailureGuard:
                 continue
             h0, h1 = 2 * (s0.top_z - s0.pos[2]), 2 * (s.top_z - s.pos[2])
             moved = float(np.linalg.norm(np.asarray(s.pos[:2]) - np.asarray(s0.pos[:2])))
+            if in_container(name):
+                continue                       # lying in its container is fine (the goal only needs "in")
             if h0 > 0.05 and h1 < 0.6 * h0:
                 out.append(self.event("knock_over", name, f"perceived height of {name} fell from {h0:.2f} to {h1:.2f} m", "place"))
-            elif moved > 0.04 and not in_container(name):
+            elif moved > 0.04:
                 out.append(self.event("collision", name, f"{name} moved {moved * 100:.0f} cm without being grasped", "place"))
         return out

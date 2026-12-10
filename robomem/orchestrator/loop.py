@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from robomem.llm import MODELS, QwenClient, image_part
+from robomem.perception import CONTAINERS
 from robomem.memory import Advisor, memory_md, pattern_of, query_failure, query_start, to_prompt
 from robomem.sim.libero_arm import HorizonReached
 
@@ -144,6 +145,11 @@ class Orchestrator:
             if failure is not None:
                 ev_id = f"{ep_id}_e{len(res.events):02d}"
                 tgt = failure.get("target")
+                if not tgt:                    # e.g. a SmolVLA miss: the goal object nearest to the gripper
+                    near = [(float(np.linalg.norm(np.asarray(s.pos) - self.arm.eef())), n) for n, s in seen.items()
+                            if s.pos is not None and n not in CONTAINERS]
+                    if near:
+                        tgt = failure["target"] = min(near)[1]
                 rel = None
                 if tgt and tgt in seen and seen[tgt].pos is not None:
                     rel = np.round(np.asarray(seen[tgt].pos) - self.arm.eef(), 4).tolist()
@@ -184,6 +190,11 @@ class Orchestrator:
             if run["status"] == "horizon":
                 break
         ok = self.arm.success()
+        if ok and res.recoveries and res.events and res.recoveries[-1]["event_id"] == res.events[-1]["event_id"]:
+            last = res.recoveries[-1]          # the task succeeded after the last recovery: it recovered
+            last["recovered"] = True
+            end = self.arm.success_step or self.arm.steps
+            last["seconds_to_recover"] = round((end - last["failure_k"]) / 20.0, 2)
         for r in res.recoveries:
             if r["recovered"] is None:
                 r["recovered"] = False
