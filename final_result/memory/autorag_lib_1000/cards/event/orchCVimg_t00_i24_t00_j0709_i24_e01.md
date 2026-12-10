@@ -1,0 +1,18 @@
+---
+memory_id: "orchCVimg_t00_i24_t00_j0709_i24_e01"
+hash: "486bdb2da290"
+layer: "event"
+schema: "S5short"
+task_id: 0
+failure_type: "drop"
+target_object: "tomato_sauce_1"
+situation_key: "t00|drop|tomato_sauce_1|behind_mid"
+recovered: true
+final_success: true
+utility: 0.9
+---
+layer: event
+memory_id: orchCVimg_t00_i24_t00_j0709_i24_e01
+tomato sauce can slipped out of the closed gripper while carrying and fell 19cm; tomato sauce can 5cm behind, 2cm left, 4cm below of gripper when it fell; phase transport, t=15.4s; recovered later
+Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.
+Recovery: code_skills (recovered) after dropping it, moved 17cm behind, 5cm left, 18cm below toward the tomato sauce can, regrasped and lifted the tomato sauce can, recovered in 3.0s

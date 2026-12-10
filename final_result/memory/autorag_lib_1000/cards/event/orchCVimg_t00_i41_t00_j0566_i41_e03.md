@@ -1,0 +1,18 @@
+---
+memory_id: "orchCVimg_t00_i41_t00_j0566_i41_e03"
+hash: "a76b7bfee88c"
+layer: "event"
+schema: "S5short"
+task_id: 0
+failure_type: "grasp_miss"
+target_object: "tomato_sauce_1"
+situation_key: "t00|grasp_miss|tomato_sauce_1|below_far"
+recovered: true
+final_success: true
+utility: 0.9
+---
+layer: event
+memory_id: orchCVimg_t00_i41_t00_j0566_i41_e03
+gripper closed in mid-air 15cm away from the tomato sauce can; nothing was grasped; tomato sauce can 8cm behind, 3cm right, 12cm below of gripper; phase grasp, t=15.1s; recovered later
+Final outcome: success. Readable as mid-task failure: low. Recovered after failure: yes.
+Recovery: observed, after 2.6s: gripper moved 5cm behind, 7cm below; 1 grasp attempt(s); a task object was lifted

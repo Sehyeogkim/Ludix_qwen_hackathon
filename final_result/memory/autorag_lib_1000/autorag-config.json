@@ -1,0 +1,22 @@
+{
+  "searchPaths": [
+    "/Users/jeff/project/Qwen_hackathon/autorag_lib/libs/t0/lib_1000/cards"
+  ],
+  "workspacePath": "/Users/jeff/project/Qwen_hackathon/autorag_lib/libs/t0/lib_1000/workspace",
+  "memoryPath": "/Users/jeff/project/Qwen_hackathon/autorag_lib/libs/t0/lib_1000/workspace/memory.json",
+  "languages": [
+    "en",
+    "ko"
+  ],
+  "minSync": {
+    "enabled": true,
+    "autoInstall": true,
+    "embedder": {
+      "id": "native:Qwen/Qwen3-Embedding-0.6B"
+    }
+  },
+  "dupey": {
+    "enabled": false
+  },
+  "excludeExactDuplicates": false
+}

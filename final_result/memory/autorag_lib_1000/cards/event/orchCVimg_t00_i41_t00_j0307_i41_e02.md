@@ -1,0 +1,18 @@
+---
+memory_id: "orchCVimg_t00_i41_t00_j0307_i41_e02"
+hash: "73d6800c9a32"
+layer: "event"
+schema: "S5short"
+task_id: 0
+failure_type: "grasp_miss"
+target_object: "milk_1"
+situation_key: "t00|grasp_miss|milk_1|below_far"
+recovered: true
+final_success: true
+utility: 0.9
+---
+layer: event
+memory_id: orchCVimg_t00_i41_t00_j0307_i41_e02
+gripper closed fully on nothing at the milk carton but it did not lift; milk carton 5cm right, 28cm below of gripper; fingers touched it; phase grasp, t=3.6s; recovered later
+Final outcome: success. Readable as mid-task failure: high. Recovered after failure: yes.
+Recovery: code_skills (recovered) after bumping it (4 failures in a row), regrasped and lifted the alphabet soup can, recovered in 5.9s

@@ -1,0 +1,18 @@
+---
+memory_id: "orchCVimg_t00_i33_t00_j0573_i33_e05"
+hash: "e47db0669766"
+layer: "event"
+schema: "S5short"
+task_id: 0
+failure_type: "collision"
+target_object: "tomato_sauce_1"
+situation_key: "t00|collision|tomato_sauce_1|below_near"
+recovered: false
+final_success: false
+utility: 0.0
+---
+layer: event
+memory_id: orchCVimg_t00_i33_t00_j0573_i33_e05
+tomato sauce can was knocked over by the fingers without being grasped (moved 3cm ahead, 3cm left, 2cm below); phase grasp, t=17.6s
+Final outcome: failure. Readable as mid-task failure: high. Recovered after failure: no.
+Recovery: vla (not recovered) after the missed grasp (4 failures in a row), not recovered before the episode ended
