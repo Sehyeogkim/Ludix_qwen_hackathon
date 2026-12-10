@@ -32,7 +32,11 @@ Build with Qwen: AutoRAG Hackathon 2026 · 팀 WEMINE · [English](README.en.md)
 
 같은 시작 상태에서 memory.md는 일반적인 요령만 반복하다 실패하고, AutoRAG는 같은 실패를 겪은 카드를 찾아 다시 잡아 성공해요. 모든 영상은 기록된 시뮬레이터 상태를 재생한 거예요.
 
-웹 UI: https://ludix-qwen-hackathon.vercel.app
+## Demo UI (꼭 직접 써 보세요)
+
+**https://ludix-qwen-hackathon.vercel.app**
+
+> 📌 심사위원께: 이 웹 UI에서 실제 평가 판을 직접 재생해 볼 수 있어요. 로봇이 실패하는 순간, 오케스트레이터가 AutoRAG Agent에서 찾아온 과거 경험, 복구 코드, 성공 여부가 기록 그대로 순서대로 나와요. 설치 없이 브라우저에서 바로 열려요.
 
 ## 작동 방식
 
@@ -47,13 +51,14 @@ flowchart LR
   ROBOT --> DET{실패 감지}
   DET -- 아니요 --> DONE[다음 단계 / 성공]
   DET -- 예 --> RAG[AutoRAG Agent<br/>비슷한 경험 300개 검색]
+  ORC -. 작업·하위 작업 시작 때도 .-> RAG
   RAG --> RR[실패 종류·물체·성공률로 상위 5장]
   RR --> ADV[qwen3.8-flash 조언]
   ADV --> ORC
 ```
 
 - **기억 쌓기:** 과거 1,000판의 실패·복구 기록을 카드 6,935장으로 만들어 AutoRAG Agent에 색인했어요.
-- **검색:** 실패할 때마다 비슷한 경험을 찾아, 골라서, 조언으로 요약해 오케스트레이터에게 줘요.
+- **검색:** 작업을 시작할 때, 하위 작업(예: 캔 하나 옮기기)을 시작할 때, 실패를 감지할 때마다 AutoRAG Agent가 비슷한 경험을 찾아 골라서 조언으로 요약해 오케스트레이터에게 줘요.
 - memory.md와 AutoRAG는 같은 1,000판에서 만들었고, 평가 중에는 기억을 고정했어요.
 
 ## 사용 모델
