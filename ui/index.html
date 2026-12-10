@@ -16,150 +16,145 @@
     <a class="skip" href="#inspector">조작 패널로 이동</a>
     <header class="console-header">
       <h1>Ludix 분리수거 공장</h1>
-      <span class="header-mode">단일 벨트 · 정지 작업 · 밀대 배출</span>
+      <nav id="steps" class="mode-tabs" aria-label="실험 화면 선택">
+        <button data-step="recover">실패·복구</button>
+        <button data-step="generalize">새 물체</button>
+        <button data-step="library">경험 라이브러리</button>
+        <button data-step="learning">지속 학습</button>
+      </nav>
+      <label class="sr-only" for="recordSelect">예시 기록 불러오기</label>
+      <select id="recordSelect" aria-label="예시 기록 불러오기">
+        <option>기록을 불러오는 중…</option>
+      </select>
       <span class="header-note"
         >배치 흐름 시연 · 로봇 동작은 LIBERO 기록 재생</span
       >
+      <a
+        class="header-link"
+        href="https://github.com/Sehyeogkim/Ludix_qwen_hackathon"
+        target="_blank"
+        rel="noreferrer"
+        >GitHub ↗</a
+      >
     </header>
     <main class="console-layout">
-      <section class="stage-wrap" aria-label="3D 공장 기록 재생">
-        <div id="stage" class="stage"></div>
-        <div id="status" class="status" role="status">
-          공장 장면을 준비하고 있습니다…
-        </div>
-        <div id="overlay" class="overlay-top"></div>
-        <div class="scene-bottom">
-          <span id="phase" class="phase">공급 대기</span>
-        </div>
-        <details class="background-badge">
-          <summary>
-            <span class="background-dot"></span> Factory · AI background
-          </summary>
-          <p>
-            World Labs로 생성한 공장 배경입니다. 로봇 동작은 저장된 관절 상태를
-            재생하며, 공급과 밀대 배출은 별도 연출입니다.
-          </p>
-        </details>
-      </section>
-      <aside
-        id="inspector"
-        class="inspector"
-        tabindex="-1"
-        aria-label="공장 조작 패널"
-      >
-        <section class="block source-block">
-          <div class="section-title">
-            <strong>실험 기록 선택</strong
-            ><a
-              href="https://github.com/Sehyeogkim/Ludix_qwen_hackathon"
-              target="_blank"
-              rel="noreferrer"
-              >GitHub ↗</a
-            >
+      <div class="left-col">
+        <section class="stage-wrap" aria-label="3D 공장 기록 재생">
+          <div id="stage" class="stage"></div>
+          <div id="status" class="status" role="status">
+            공장 장면을 준비하고 있습니다…
           </div>
-          <nav id="steps" class="mode-tabs" aria-label="실험 화면 선택">
-            <button data-step="recover">실패·복구</button>
-            <button data-step="generalize">새 물체</button>
-            <button data-step="library">경험 라이브러리</button>
-            <button data-step="learning">지속 학습</button>
-          </nav>
-          <label class="sr-only" for="recordSelect">예시 기록 불러오기</label>
-          <select id="recordSelect" aria-label="예시 기록 불러오기">
-            <option>기록을 불러오는 중…</option>
-          </select>
-          <label class="toggle"
-            ><input id="effects" type="checkbox" checked /> 배치 공급·B 배출
-            연출 표시</label
-          >
+          <div id="overlay" class="overlay-top"></div>
+          <div class="scene-bottom">
+            <span id="phase" class="phase">공급 대기</span>
+          </div>
+          <details class="background-badge">
+            <summary>
+              <span class="background-dot"></span> Factory · AI background
+            </summary>
+            <p>
+              World Labs로 생성한 공장 배경입니다. 로봇 동작은 저장된 관절 상태를
+              재생하며, 공급과 밀대 배출은 별도 연출입니다.
+            </p>
+          </details>
         </section>
-        <section class="block batch-block" aria-label="배치 컨베이어">
-          <div class="section-title">
-            <strong>배치 컨베이어</strong><span id="batchCycle">묶음 1</span>
-          </div>
+        <div id="player" class="transport" role="group" aria-label="기록 재생 제어">
+          <button id="batchAction" class="primary" disabled>한 묶음 공급</button>
           <ol id="batchSteps" class="batch-steps" aria-label="배치 진행 단계">
             <li data-batch="0"><b>1</b><span>공급</span></li>
             <li data-batch="1"><b>2</b><span>정지 작업</span></li>
             <li data-batch="2"><b>3</b><span>밀대 배출</span></li>
             <li data-batch="3"><b>4</b><span>다음 묶음</span></li>
           </ol>
-          <div id="batchPhase" class="batch-phase" role="status">공급 대기</div>
-          <div class="row">
-            <button id="batchAction" class="primary" disabled>
-              한 묶음 공급
-            </button>
-          </div>
-          <p id="batchHint" class="hint">
+          <span id="batchCycle" class="sr-only">묶음 1</span>
+          <span id="batchPhase" class="sr-only" role="status">공급 대기</span>
+          <span id="batchHint" class="sr-only">
             공급 버튼을 누르면 한 묶음이 작업 구역으로 들어옵니다.
-          </p>
-        </section>
-        <section
-          id="episodeInfo"
-          class="block episode-info"
-          aria-label="현재 작업 기록"
-        >
-          <div class="muted">작업 기록을 불러오는 중입니다…</div>
-        </section>
-        <section
-          id="player"
-          class="block playback-block"
-          aria-label="기록 재생 제어"
-        >
-          <div class="row">
-            <button id="play" class="primary" aria-label="기록 재생" disabled>
-              기록 재생
-            </button>
-            <button id="restart" disabled>처음</button>
-            <label class="speed-label"
-              ><span class="sr-only">재생 속도</span
-              ><select id="speed" aria-label="재생 속도">
-                <option value="0.5">0.5×</option>
-                <option value="1" selected>1×</option>
-                <option value="2">2×</option>
-                <option value="4">4×</option>
-              </select></label
-            >
-          </div>
-          <div class="clock-row">
-            <span id="time" class="time">00:00 / 00:00</span>
-          </div>
+          </span>
+          <span class="bar-sep" aria-hidden="true"></span>
+          <button id="play" class="primary" aria-label="기록 재생" disabled>
+            기록 재생
+          </button>
+          <button id="restart" disabled>처음</button>
+          <label class="speed-label"
+            ><span class="sr-only">재생 속도</span
+            ><select id="speed" aria-label="재생 속도">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select></label
+          >
           <div class="track">
             <label class="sr-only" for="scrub">작업 기록 타임라인</label
-            ><input
-              id="scrub"
-              type="range"
-              min="0"
-              max="0"
-              value="0"
-              disabled
-            />
+            ><input id="scrub" type="range" min="0" max="0" value="0" disabled />
             <div id="marks" class="marks" aria-hidden="true"></div>
           </div>
-          <div class="view-actions">
-            <button id="viewBtn" title="기본 시점 (V)">기본 시점</button
-            ><button id="fullscreen" aria-label="공장 전체화면">전체화면</button
-            ><span>드래그: 회전 · 휠: 확대</span>
-          </div>
+          <span id="time" class="time">00:00 / 00:00</span>
+          <span class="bar-sep" aria-hidden="true"></span>
+          <button id="viewBtn" title="기본 시점 (V) · 드래그: 회전 · 휠: 확대">기본 시점</button>
+          <button id="fullscreen" aria-label="공장 전체화면">전체화면</button>
+          <label class="toggle" title="배치 공급·B 배출 연출 표시"
+            ><input id="effects" type="checkbox" checked /> 연출</label
+          >
+          <label class="swap-pick" title="로봇이 옮기는 물체의 겉모양만 바꿉니다. 로봇 동작은 생수병 기록입니다."
+            >물체
+            <select id="swapSel" aria-label="옮길 물체 선택">
+              <option value="">생수병 (원래)</option>
+              <option value="cola_can">콜라 캔</option>
+              <option value="autorag_bag">AutoRAG 쇼핑백</option>
+              <option value="burger_bag">버거 봉투</option>
+            </select></label
+          >
+        </div>
+      </div>
+      <aside
+        id="inspector"
+        class="inspector"
+        tabindex="-1"
+        aria-label="공장 조작 패널"
+      >
+        <div id="splitV" class="split split-v" role="separator" aria-orientation="vertical" aria-label="로봇 화면과 오른쪽 칸 너비 조절 (더블클릭: 처음 크기)" tabindex="0"></div>
+        <section id="schema" class="schema" data-stage="idle">
+          <svg id="schMap" class="sch-map" viewBox="2 6 496 424" role="img" aria-label="시스템 지도: 지금 단계가 밝게 표시됩니다"></svg>
         </section>
-        <section class="block events-block" aria-label="기록 이벤트">
-          <div class="section-title">
-            <strong>기록 이벤트</strong
-            ><label class="event-filter"
-              ><input id="failuresOnly" type="checkbox" /> 실패만</label
+        <div id="splitH" class="split split-h" role="separator" aria-orientation="horizontal" aria-label="스키마와 터미널 높이 조절 (더블클릭: 처음 크기)" tabindex="0"></div>
+        <section class="terminal" aria-label="API 호출 로그">
+          <div class="term-head">
+            <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <strong>robomem · API 호출 로그</strong>
+            <span
+              class="term-badge"
+              title="녹화된 실행 기록을 재생합니다. 브라우저에서 실시간 API를 부르지 않습니다."
+              >REPLAY</span
             >
           </div>
-          <div id="events" class="events">
-            <p class="muted">기록을 선택하면 이벤트가 표시됩니다.</p>
+          <div id="termLog" class="term-log" role="log" aria-live="off">
+            <p class="t-dim">기록을 불러오는 중…</p>
           </div>
         </section>
-        <details id="experimentDetails" class="block experiment-details" open>
-          <summary>실험 비교 · 기억 근거</summary>
-          <div id="panel" class="panel" aria-label="실험 비교 및 기억 근거">
-            <p class="muted">실험 데이터를 불러오는 중입니다…</p>
+        <div id="controls" class="controls">
+          <details id="experimentDetails" class="block experiment-details" open>
+            <summary>실험 비교 · 기억 근거</summary>
+            <div id="panel" class="panel" aria-label="실험 비교 및 기억 근거">
+              <p class="muted">실험 데이터를 불러오는 중입니다…</p>
+            </div>
+          </details>
+          <section class="block events-block" aria-label="기록 이벤트">
+            <div class="section-title">
+              <strong>기록 이벤트</strong
+              ><label class="event-filter"
+                ><input id="failuresOnly" type="checkbox" /> 실패만</label
+              >
+            </div>
+            <div id="events" class="events">
+              <p class="muted">기록을 선택하면 이벤트가 표시됩니다.</p>
+            </div>
+          </section>
+          <div class="console-foot">
+            공급·밀대 배출은 시연 · 실제 로봇 제어 연결 전<br />성공 판정은 원래
+            LIBERO 기록 기준<br />스페이스: 현재 단계 재생/정지 · V: 기본 시점
           </div>
-        </details>
-        <div class="console-foot">
-          공급·밀대 배출은 시연 · 실제 로봇 제어 연결 전<br />성공 판정은 원래
-          LIBERO 기록 기준<br />스페이스: 현재 단계 재생/정지 · V: 기본 시점
         </div>
       </aside>
     </main>
