@@ -1,0 +1,28 @@
+# ui/ provenance
+
+Written on 2026-12-10 during the event (13:30–14:10 KST), by the hackathon worker (Claude Code) for team WEMINE.
+
+## Code (written today)
+- `index.html`, `src/main.js`, `src/stage.js`, `src/style.css`, `vite.config.js`, `package.json`.
+- `tools/export_data.py` (rollouts + results to JSON), `tools/shrink_assets.py` (asset trimming for Vercel).
+- Read as reference only, not copied: `~/project/Qwen_hackathon/replay_ui` (pre-event prototype: step names
+  Library → Recover → Generalize, the default-view-with-V idea, the backdrop calibration matrix layout) and the
+  teammate rebuild `github.com/Sehyeogkim/QWEN_Hackathon` `web/` (written today; its idea of loading the MJCF in
+  mujoco-js and dropping `njmax/nconmax`).
+- Libraries (npm): three 0.181.0 (MIT), mujoco-js 0.0.7 (Apache-2.0), @sparkjsdev/spark 2.4.0 (MIT), vite 6.4.6.
+
+## Data reused (made before or during the event; see `DATA_SHA256.txt` for every file)
+- `public/data/rollouts/*`, `public/data/results.json`: exported by `tools/export_data.py` from recorded runs
+  - `~/project/Qwen_hackathon/runs/nor190_q4max_think/{C,D_k300}` (Qwen4-max orchestrator, Grounding DINO perception,
+    20 inits of LIBERO-10 task 0; C = memory.md 7/20, D = AutoRAG agent k=300 11/20)
+  - `~/project/Qwen_hackathon/runs/nor181/{B,C,D}` (water bottle, gpt-6-luna orchestrator, simulator coordinates,
+    50 episodes each; B 9/50, C 5/50, D 15/50)
+  - Joint states only (qpos every 2nd control step). The UI replays them; nothing is simulated in the browser.
+- `public/data/scenes/*`, `public/data/assets/*`: LIBERO / robosuite scene MJCF and meshes from the eval venv
+  (`eval/.venv-libero`), trimmed: robot OBJ → binary STL, hidden living-room/wall meshes and their textures replaced
+  by tiny stand-ins, other textures ≤1024 px.
+- `public/worlds/factory/factory-500k.spz` (sha256 7b392e7e89a785b9…): AI-generated factory backdrop (World Labs Marble),
+  from `replay_ui/public/worlds/factory-conveyor-hq`; `ATTRIBUTION.txt`, `SPARK_LICENSE.txt` kept next to it.
+  `world.json` keeps only the recorded `rawToWorld` calibration.
+- `public/objects/*`: renders and Tripo previews of the three objects made today (NOR-187: cola can, AutoRAG bag,
+  burger bag), from `GAES_Loop/hackathon/docs/artifacts/NOR-187`. Placement/rest checks only; no robot runs on them yet.

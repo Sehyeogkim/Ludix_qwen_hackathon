@@ -1,0 +1,36 @@
+{
+ "file": "factory-500k.spz",
+ "rawToWorld": [
+  [
+   1.8628434731952757,
+   0.00743122610245794,
+   -1.2021159841230611e-05,
+   -0.004929953161889281
+  ],
+  [
+   -8.442078193586625e-06,
+   0.005129692215788961,
+   1.8628512326749649,
+   -0.0028890361650671754
+  ],
+  [
+   0.007431231030283741,
+   -1.8628364104312858,
+   0.0051296850769931455,
+   1.1051909087211504
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "offset": [
+  0,
+  0,
+  0
+ ],
+ "source": "https://marble.worldlabs.ai/world/55ff7d06-eaef-4460-9197-8db675bd1293",
+ "note": "AI-generated factory backdrop (World Labs Marble); rawToWorld from the calibration data of the recorded asset"
+}

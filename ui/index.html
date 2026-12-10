@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RoboMem · Robots fail. But they don't have to forget.</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><b>RoboMem</b><span>Robots fail. But they don't have to forget.</span></div>
+    <nav class="steps" id="steps">
+      <button data-step="library"><i>1</i>Library</button>
+      <button data-step="recover"><i>2</i>Recover</button>
+      <button data-step="generalize"><i>3</i>Generalize</button>
+    </nav>
+    <div class="tag">Qwen orchestrator · AutoRAG agent memory · LIBERO sim</div>
+  </header>
+  <main class="layout">
+    <section class="stage-wrap">
+      <div id="stage" class="stage"></div>
+      <div id="status" class="status"></div>
+      <div class="overlay-top" id="overlay"></div>
+      <div class="player" id="player">
+        <button id="play" title="Play / pause (space)">▶</button>
+        <div class="track" id="track"><input id="scrub" type="range" min="0" max="0" value="0" /><div class="marks" id="marks"></div></div>
+        <span id="time" class="time">0.0 s</span>
+        <button id="viewBtn" title="Default view (V)">V</button>
+      </div>
+    </section>
+    <aside class="panel" id="panel"></aside>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

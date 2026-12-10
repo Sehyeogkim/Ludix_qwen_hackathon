@@ -1,0 +1,19 @@
+{
+  "name": "ludix-robomem-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5181 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5184 --strictPort"
+  },
+  "dependencies": {
+    "@sparkjsdev/spark": "2.4.0",
+    "mujoco-js": "0.0.7",
+    "three": "0.181.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.6"
+  }
+}
