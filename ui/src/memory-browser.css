@@ -1,0 +1,538 @@
+.memory-db {
+  width: min(1450px, 96vw);
+  height: 92dvh;
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0;
+  border: 1px solid #9db2c1;
+  border-radius: 9px;
+  background: #f4f7fa;
+  color: #1d3547;
+  box-shadow: 0 24px 90px #00172566;
+  font:
+    12px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    sans-serif;
+  overflow: hidden;
+}
+.memory-db::backdrop {
+  background: #06121cbf;
+  backdrop-filter: blur(3px);
+}
+.memory-db[open] {
+  display: flex;
+  flex-direction: column;
+}
+.memory-db * {
+  box-sizing: border-box;
+}
+.memory-db button,
+.memory-db select,
+.memory-db input,
+.memory-db textarea {
+  font: inherit;
+}
+.memory-db button {
+  cursor: pointer;
+  min-height: 34px;
+}
+.memory-db button:focus-visible,
+.memory-db input:focus-visible,
+.memory-db select:focus-visible,
+.memory-db textarea:focus-visible {
+  outline: 2px solid #1183c3;
+  outline-offset: 2px;
+}
+.memory-db-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 22px;
+  background: #0b2133;
+  color: #ecf4f8;
+  flex-shrink: 0;
+}
+.memory-db-head h2 {
+  font-size: 21px;
+  margin: 1px 0 0;
+}
+.memory-db-eyebrow {
+  font:
+    9px ui-monospace,
+    monospace;
+  letter-spacing: 1.5px;
+  color: #9bc8e3;
+}
+.memory-db-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.memory-db-readonly {
+  font:
+    10px ui-monospace,
+    monospace;
+  color: #a6c6d8;
+}
+.memory-db-close {
+  background: #17364b;
+  color: #f0f7fa;
+  border: 1px solid #64859c;
+  border-radius: 5px;
+  padding: 6px 12px;
+}
+.memory-db-source {
+  margin: 0;
+  padding: 9px 22px;
+  border-bottom: 1px solid #cedbe4;
+  background: #eaf1f6;
+  color: #4f6c7f;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.memory-db-body {
+  display: grid;
+  grid-template-columns: 175px minmax(340px, 1fr) 300px;
+  min-height: 0;
+  flex: 1;
+}
+.memory-db-schema {
+  background: #edf3f7;
+  border-right: 1px solid #d0dde6;
+  padding: 15px 11px;
+  overflow: auto;
+}
+.memory-db-schema-heading {
+  display: block;
+  color: #59778c;
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0.7px;
+  margin: 3px 0 11px;
+}
+.memory-db-table-name {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #dbeaf5;
+  border: 1px solid #b5cedf;
+  padding: 7px 8px;
+  border-radius: 4px;
+  color: #155d8b;
+  margin-bottom: 11px;
+  font-size: 11px !important;
+}
+.memory-db-column {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 3px 4px;
+  color: #375a71;
+  font:
+    10px/1.7 ui-monospace,
+    monospace;
+}
+.memory-db-column small {
+  color: #7a8f9d;
+  font-size: 9px;
+}
+.memory-db-schema-heading:not(:first-child) {
+  margin-top: 24px;
+}
+.memory-db-layers {
+  display: grid;
+  gap: 5px;
+}
+.memory-db-layers button {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #cedce5;
+  border-radius: 4px;
+  padding: 6px;
+  font-size: 10px !important;
+  color: #375c73;
+}
+.memory-db-workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: white;
+}
+.memory-db-query-panel {
+  padding: 13px 16px 11px;
+  border-bottom: 1px solid #d7e2e9;
+  flex-shrink: 0;
+}
+.memory-db-query-label {
+  display: block;
+  margin: 0 0 7px;
+  font:
+    11px ui-monospace,
+    monospace;
+  color: #3b647e;
+}
+.memory-db-sql {
+  width: 100%;
+  height: 102px;
+  resize: vertical;
+  max-height: 220px;
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid #bbcedc;
+  border-radius: 5px;
+  background: #0e1d2b;
+  color: #c4e4f6;
+  font:
+    12px/1.7 ui-monospace,
+    SFMono-Regular,
+    monospace !important;
+  tab-size: 2;
+}
+.memory-db-query-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.memory-db-run {
+  background: #097bc0;
+  color: white;
+  border: 1px solid #097bc0;
+  border-radius: 4px;
+  padding: 5px 13px;
+  font-weight: 600 !important;
+}
+.memory-db-preset {
+  border: 1px solid #c3d2dd;
+  border-radius: 4px;
+  padding: 6px;
+  min-width: 120px;
+  color: #37596e;
+  background: #fff;
+  max-width: 210px;
+  font-size: 11px !important;
+}
+.memory-db-key-hint {
+  font-size: 9px;
+  color: #708797;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.memory-db-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e1e8ed;
+  flex-shrink: 0;
+}
+.memory-db-filter-bar label {
+  font-size: 10px;
+  color: #607c90;
+  white-space: nowrap;
+}
+.memory-db-search {
+  min-width: 0;
+  flex: 1;
+  padding: 7px 9px;
+  background: #f8fafc;
+  border: 1px solid #c7d6e1;
+  border-radius: 4px;
+  color: #294d64;
+}
+.memory-db-filter-bar button,
+.memory-db-pager button {
+  padding: 5px 10px;
+  background: #fff;
+  color: #345a72;
+  border: 1px solid #c3d4df;
+  border-radius: 4px;
+  font-size: 10px !important;
+}
+.memory-db-status {
+  font:
+    10px ui-monospace,
+    monospace;
+  color: #4f798e;
+  padding: 9px 16px;
+  background: #f5f9fc;
+  border-bottom: 1px solid #dce6ed;
+  flex-shrink: 0;
+}
+.memory-db-status.error {
+  color: #9a3c2e;
+  background: #fff0ec;
+  white-space: pre-wrap;
+}
+.memory-db-results {
+  overflow: auto;
+  flex: 1;
+  min-height: 130px;
+  min-width: 0;
+}
+.memory-db-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font:
+    10px/1.5 ui-monospace,
+    SFMono-Regular,
+    monospace;
+}
+.memory-db-table th {
+  position: sticky;
+  top: 0;
+  background: #e7eff5;
+  color: #355c75;
+  font-weight: 600;
+  z-index: 1;
+  text-align: left;
+  border-bottom: 1px solid #bacfdd;
+}
+.memory-db-table td,
+.memory-db-table th {
+  padding: 7px 9px;
+  border-right: 1px solid #e1e9ee;
+  border-bottom: 1px solid #e1e9ee;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memory-db-table tr:nth-child(even) {
+  background: #f7fafc;
+}
+.memory-db-table tbody tr {
+  cursor: pointer;
+}
+.memory-db-table tbody tr:hover,
+.memory-db-table tbody tr[aria-selected="true"] {
+  background: #e0f0fb;
+}
+.memory-db-table .memory-db-rownum {
+  color: #7b8f9d;
+  text-align: right;
+  background: #f0f5f8;
+  min-width: 30px;
+}
+.memory-db-row-open {
+  border: 1px solid #bfd4e2;
+  background: #f7fcff;
+  color: #1d6b9b;
+  border-radius: 3px;
+  padding: 2px 7px;
+  min-height: 25px !important;
+  font-size: 10px !important;
+}
+.memory-db-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid #d4e0e8;
+  padding: 9px 14px;
+  color: #587589;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.memory-db button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.memory-db-detail {
+  background: #f7fafd;
+  border-left: 1px solid #d1e0e9;
+  padding: 16px;
+  overflow: auto;
+  min-width: 0;
+}
+.memory-db-detail h3 {
+  font-size: 13px;
+  color: #274f6b;
+  margin: 0 0 11px;
+}
+.memory-db-detail h4 {
+  font-size: 11px;
+  color: #4d7189;
+  margin: 17px 0 8px;
+}
+.memory-db-detail-id {
+  font:
+    10px/1.7 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  color: #296586;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #dce6ee;
+}
+.memory-db-attributes {
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr);
+  gap: 6px;
+  font-size: 10px;
+}
+.memory-db-attributes dt {
+  color: #6d8797;
+}
+.memory-db-attributes dd {
+  margin: 0;
+  color: #36586f;
+  overflow-wrap: anywhere;
+}
+.memory-db-record {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  background: #fff;
+  color: #35556c;
+  border: 1px solid #d8e4ec;
+  padding: 11px;
+  border-radius: 4px;
+  font:
+    10px/1.8 ui-monospace,
+    monospace;
+  max-height: none;
+}
+.memory-db-empty {
+  padding: 20px;
+  color: #6b8495;
+  font-size: 12px;
+}
+.memory-db-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+@media (max-width: 1100px) {
+  .memory-db-body {
+    grid-template-columns: 145px minmax(300px, 1fr) 250px;
+  }
+  .memory-db-detail {
+    padding: 12px;
+  }
+  .memory-db-key-hint {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .memory-db-body {
+    grid-template-columns: 125px minmax(0, 1fr);
+    overflow: auto;
+  }
+  .memory-db-detail {
+    grid-column: 1/-1;
+    border-left: 0;
+    border-top: 1px solid #cbdde8;
+    max-height: 230px;
+  }
+  .memory-db-workspace {
+    min-height: 390px;
+  }
+  .memory-db-schema {
+    grid-row: 1;
+  }
+  .memory-db-head {
+    padding: 12px 15px;
+  }
+  .memory-db-source {
+    padding: 8px 15px;
+  }
+  .memory-db-readonly {
+    display: none;
+  }
+  .memory-db-query-panel {
+    padding: 11px;
+  }
+  .memory-db-filter-bar {
+    padding: 8px 11px;
+  }
+  .memory-db-status {
+    padding: 8px 11px;
+  }
+  .memory-db-preset {
+    max-width: 155px;
+  }
+}
+@media (max-width: 540px) {
+  .memory-db {
+    width: 98vw;
+    max-width: 98vw;
+    height: 95dvh;
+    max-height: 95dvh;
+  }
+  .memory-db-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .memory-db-schema {
+    display: none;
+  }
+  .memory-db-workspace {
+    min-height: 420px;
+    flex: 1;
+  }
+  .memory-db-detail {
+    max-height: 220px;
+    min-height: 150px;
+    flex-shrink: 0;
+  }
+  .memory-db-head h2 {
+    font-size: 17px;
+  }
+  .memory-db-head-actions {
+    gap: 8px;
+  }
+  .memory-db-close {
+    font-size: 10px !important;
+    padding: 5px 8px;
+  }
+  .memory-db-source {
+    font-size: 9px;
+  }
+  .memory-db-query-tools {
+    gap: 5px;
+  }
+  .memory-db-query-label {
+    font-size: 10px;
+  }
+  .memory-db-sql {
+    font-size: 11px !important;
+    height: 94px;
+  }
+  .memory-db-filter-bar label {
+    display: none;
+  }
+  .memory-db-pager {
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-db * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* 2026-12-10: tabs, raw view, sortable headers */
+.memory-db-tabs { display: inline-flex; gap: 2px; padding: 2px; border-radius: 7px; background: rgba(127,127,127,.18); }
+.memory-db-tab { border: 0; background: transparent; color: inherit; font: 600 13px/1 inherit; padding: 7px 14px; border-radius: 5px; cursor: pointer; }
+.memory-db-tab[aria-pressed="true"] { background: #f0b429; color: #081a2b; }
+.memory-db-raw { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 5px; padding: 6px 10px; cursor: pointer; font-size: 12px; }
+.memory-db-raw:disabled { opacity: .35; cursor: default; }
+.memory-db-rawview { margin: 0; padding: 14px; white-space: pre-wrap; font: 12px/1.55 ui-monospace, monospace; }
+.memory-db-sortable button { all: unset; cursor: pointer; font-weight: 700; }
+.memory-db-sortable button:hover { text-decoration: underline; }
+.memory-db-table-list, .memory-db-sqlite-list { display: grid; gap: 2px; margin-bottom: 10px; }
+.memory-db-table-list .memory-db-table-name { text-align: left; font-size: 12px; }

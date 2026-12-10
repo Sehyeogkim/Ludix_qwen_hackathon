@@ -72,3 +72,10 @@ Written on 2026-12-10 during the event (13:30–14:10 KST), by the hackathon wor
 - 새 물체 tab: optional visual swap of the water bottle for a Tripo model (`public/objects/*.glb`, copied unchanged
   from `assets/objects/` at commit 199a69a, checksums in DATA_SHA256.txt). Appearance only: the motion, task text
   and scoring are the water-bottle recording, and the view says so. No robot run on these objects exists.
+
+## Mailbox-only restoration — 2026-12-10
+- Restored the same-day SQL mailbox and final-memory export from commit 814e6fd, after 33a4c23 removed it.
+- Kept the current Sangmin stage, system map, terminal, experiment tabs and recorded data unchanged.
+- The top-right mailbox reads public/data/final-memory.json from final_result/memory using scripts/export_final_memory.py.
+- Source data: memory_md/memory.md and autorag_lib_1000/memory.sqlite; 6,935 cards, utility/situation/lesson tables.
+- sql.js 1.13.0 provides in-browser, read-only SQL. No live API or secret is used.

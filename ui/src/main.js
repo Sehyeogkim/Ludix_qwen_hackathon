@@ -1,5 +1,6 @@
 // Written 2026-12-10. Recorded robot motion, with optional illustrative factory effects.
 import { Stage, DEFAULT_VIEW } from "./stage.js";
+import { createMemoryBrowser } from "./memory-browser.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) =>
@@ -324,6 +325,7 @@ document.addEventListener("fullscreenchange", () =>
 );
 window.addEventListener("keydown", (e) => {
   if (
+    document.querySelector("dialog[open]") ||
     e.target.closest("input,button,select,textarea,a,summary,[contenteditable]")
   )
     return;
@@ -1018,5 +1020,10 @@ async function start() {
     $("#retry").onclick = start;
   }
 }
+const memoryBrowser = createMemoryBrowser({
+  button: $("#memoryOpen"),
+  loadCards: () => getJSON("data/final-memory.json"),
+  onOpen: () => setPlaying(false),
+});
 start();
-window.__demo = { stage, state, setPhase, setPlaying };
+window.__demo = { stage, state, setPhase, setPlaying, memoryBrowser };

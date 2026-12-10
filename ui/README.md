@@ -44,3 +44,5 @@ The earlier CLI deployment from the `ui/` subdirectory was replaced by this Git-
 2026-12-10. Use the repository root when preparing a manual source deployment: Vercel now resolves `ui/`
 relative to the uploaded repository root.
 See `PROVENANCE.md` and `DATA_SHA256.txt` for code/data sources and recorded conditions.
+
+Top-right 사서함 opens the final memory.md and AutoRAG data in a read-only SQL browser.

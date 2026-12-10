@@ -1463,3 +1463,30 @@ body:not([data-mode="generalize"]) .swap-pick {
 .inspector[data-mode="learning"] .split-h {
   display: none;
 }
+
+/* Mailbox entry (top-right), from 0575d04 */
+.mailbox-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  padding: 5px 11px;
+  border: 1px solid #408fbe;
+  border-radius: 6px;
+  background: #0a7cc1;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mailbox-open span {
+  font: 600 9px/1 ui-monospace, monospace;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: #081a2b;
+  color: #b7def6;
+}
+.mailbox-open:hover {
+  filter: brightness(1.08);
+}
