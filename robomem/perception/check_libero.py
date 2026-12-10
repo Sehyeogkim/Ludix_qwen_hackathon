@@ -1,6 +1,6 @@
 """Measure perception error against simulator ground truth on LIBERO scenes (ground truth used only to score).
 
-    MUJOCO_GL=cgl python -m robomem.perception.check_libero --task 0 --inits 0 1 2 3 4 --out runs/perception_check.json
+    MUJOCO_GL=cgl python -m robomem.perception.check_libero --task 0 --inits 0-19 --out runs/perception_check.json
 """
 import argparse
 import json
@@ -32,9 +32,11 @@ def natural(obj: str) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", type=int, default=0)
-    ap.add_argument("--inits", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    ap.add_argument("--inits", nargs="+", default=["0-4"], help="numbers or ranges, e.g. 0-19 or 0 3 7")
     ap.add_argument("--out", default="runs/perception_check.json")
     a = ap.parse_args()
+    from robomem.eval.run import parse_inits
+    a.inits = parse_inits(",".join(a.inits))
     env, task, inits = make_env(a.task)
     per = Perceiver()
     rows = []
