@@ -2,7 +2,8 @@
 
 Build with Qwen: AutoRAG Hackathon 2026 · 팀 WEMINE · [English](README.en.md)
 
-<p align="center"><img src="media/agentic_loop.gif" alt="Agentic loop: VLM orchestrator calls code skills and the VLA, observes the robot, and retries" width="520"></p>
+<p align="center"><img src="media/autorag_loop.gif" alt="AutoRAG retrieval loop: on a failure the orchestrator queries the AutoRAG Agent, which retrieves past failure-recovery cards and returns a recovery hint" width="720"></p>
+<p align="center"><sub>실패하면 오케스트레이터가 AutoRAG Agent에 묻고, 비슷한 과거 실패·복구 카드를 찾아 복구 힌트로 돌려받아요. (설명용 그림: 최종 평가는 오케스트레이터 qwen4-max, 후보 300개 → 상위 5장)</sub></p>
 
 ## 무엇을 했나
 
