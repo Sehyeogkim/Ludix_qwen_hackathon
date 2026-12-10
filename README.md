@@ -38,13 +38,14 @@ Build with Qwen: AutoRAG Hackathon 2026 · 팀 WEMINE · [English](README.en.md)
 
 ```mermaid
 flowchart LR
-  CAM[카메라] --> PER[지각<br/>Grounding DINO + SAM 2.1 + 깊이]
-  PER --> ORC[Qwen 오케스트레이터<br/>qwen4-max]
-  ORC --> SK[코드 스킬]
-  ORC --> VLA[SmolVLA]
-  SK --> DET{실패 감지}
-  VLA --> DET
-  DET -- 아니요 --> DONE[다음 단계]
+  ORC[Qwen 오케스트레이터<br/>qwen4-max] -->|도구 호출| PER["지각 locate()<br/>Grounding DINO + SAM 2.1 + 깊이"]
+  ORC -->|도구 호출| SK[코드 스킬<br/>move_above · grasp · place_in]
+  ORC -->|도구 호출| VLA[SmolVLA]
+  PER --> ORC
+  SK --> ROBOT[로봇]
+  VLA --> ROBOT
+  ROBOT --> DET{실패 감지}
+  DET -- 아니요 --> DONE[다음 단계 / 성공]
   DET -- 예 --> RAG[AutoRAG Agent<br/>비슷한 경험 300개 검색]
   RAG --> RR[실패 종류·물체·성공률로 상위 5장]
   RR --> ADV[qwen3.8-flash 조언]
