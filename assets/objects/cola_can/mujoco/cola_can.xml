@@ -1,0 +1,20 @@
+<mujoco model="cola_can">
+  <!-- NOR-187 demo object. Visual = Tripo v3.1 mesh (photo by Jeff, assets/demo3/ref/cola.jpg), height 0.0828 m
+       (visual extent [0.0456, 0.0456, 0.0828]). Collision = {'type': 'cylinder', 'radius': 0.0228, 'half_h': 0.0414}. Mass 0.15 kg. Friction/solref like the LIBERO cans. -->
+  <asset>
+    <texture file="texture.png" name="tex-cola_can" type="2d" />
+    <material name="cola_can" reflectance="0.2" texrepeat="1 1" texture="tex-cola_can" texuniform="false" />
+    <mesh file="cola_can_vis.obj" name="cola_can_vis" />
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom type="mesh" mesh="cola_can_vis" material="cola_can" conaffinity="0" contype="0" group="1" mass="0.0001" />
+        <geom name="body_col" type="cylinder" pos="0 0 0" size="0.0228 0.0414" mass="0.15" solimp="0.998 0.998 0.001" solref="0.001 1" friction="0.95 0.3 0.1" group="0" rgba="0.8 0.8 0.8 0.3" />
+      </body>
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 -0.0414" name="bottom_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 0.0414" name="top_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0.0228 0.0228 0" name="horizontal_radius_site" />
+    </body>
+  </worldbody>
+</mujoco>
