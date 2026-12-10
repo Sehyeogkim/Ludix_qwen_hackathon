@@ -3,7 +3,10 @@
 Written on 2026-12-10 during the event (13:30–14:10 KST), by the hackathon worker (Claude Code) for team WEMINE.
 
 ## Code (written today)
-- `index.html`, `src/main.js`, `src/stage.js`, `src/style.css`, `vite.config.js`, `package.json`.
+- `index.html`, `src/main.js`, `src/stage.js`, `src/workcell.js`, `src/style.css`, `vite.config.js`, `package.json`.
+- `src/workcell.js` (14:10–14:40): Jeff's factory workcell design (one conveyor, red bin A, dark-green bin B, side pusher,
+  table top lifted to 0.87 m) re-implemented today from scratch; the old `replay_ui/src/sim/NativeWorkcellSkin.ts`
+  was read for the layout rules (belt/bin proportions, colors), not copied. Default camera values are Jeff's (old demo).
 - `tools/export_data.py` (rollouts + results to JSON), `tools/shrink_assets.py` (asset trimming for Vercel).
 - Read as reference only, not copied: `~/project/Qwen_hackathon/replay_ui` (pre-event prototype: step names
   Library → Recover → Generalize, the default-view-with-V idea, the backdrop calibration matrix layout) and the

@@ -3,9 +3,11 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import loadMujoco from "mujoco-js";
+import { WORK_TOP, FEED_DIST, makeLayout, buildWorkcell, setBelt, setPusher } from "./workcell.js";
 
-export const DEFAULT_VIEW = { position: [1.45, 0.95, 1.2], target: [-0.12, 0.02, 0.5], fov: 42 };
-const HIDE_BODY = /^(floor|wall|living_room$|living_room_vis|wall_decoration)/;
+// Jeff's default camera from the earlier demo (display frame: factory floor z = 0, work surface z = 0.87).
+export const DEFAULT_VIEW = { position: [1.85, 1.05, 1.85], target: [-0.15, -0.3, 0.95], fov: 40 };
+const HIDE_BODY = /^(floor|wall|living_room|wall_decoration)|table/;
 const HIDE_GEOM = /^(wall|floor|living_room_vis|wall_decoration)/;
 
 let mujocoP = null;
@@ -51,6 +53,19 @@ function primitive(type, s) {
     case 6: return new THREE.BoxGeometry(s[0] * 2, s[1] * 2, s[2] * 2);
     default: return null;
   }
+}
+
+// world-space bounding box of one geom, from its local AABB and current pose
+function geomBox(model, data, g) {
+  const a = model.geom_aabb, R = data.geom_xmat, P = data.geom_xpos, o = g * 9;
+  const c = [a[g * 6], a[g * 6 + 1], a[g * 6 + 2]], h = [a[g * 6 + 3], a[g * 6 + 4], a[g * 6 + 5]];
+  const lo = new THREE.Vector3(), hi = new THREE.Vector3();
+  for (let i = 0; i < 3; i++) {
+    const w = P[g * 3 + i] + R[o + i * 3] * c[0] + R[o + i * 3 + 1] * c[1] + R[o + i * 3 + 2] * c[2];
+    const e = Math.abs(R[o + i * 3]) * h[0] + Math.abs(R[o + i * 3 + 1]) * h[1] + Math.abs(R[o + i * 3 + 2]) * h[2];
+    lo.setComponent(i, w - e); hi.setComponent(i, w + e);
+  }
+  return new THREE.Box3(lo, hi);
 }
 
 export class Stage {
@@ -109,7 +124,7 @@ export class Stage {
 
   async load(rollout) {
     const mujoco = await (mujocoP ||= loadMujoco());
-    if (this.current?.scene === rollout.scene) { this.current.rollout = rollout; this.seek(0); return; }
+    if (this.current?.scene === rollout.scene) { this.current.rollout = rollout; this.prepareRollout(); this.seek(0); return; }
     this.onStatus("Loading scene…");
     const payload = sceneCache.get(rollout.scene) || await getJSON(`data/scenes/${rollout.scene}.json`);
     sceneCache.set(rollout.scene, payload);
@@ -138,10 +153,26 @@ export class Stage {
     const visBodies = new Set();
     for (let g = 0; g < model.ngeom; g++) if (model.geom_group[g] === 1) visBodies.add(model.geom_bodyid[g]);
     const geoCache = new Map(), texCache = new Map(), loader = new THREE.TextureLoader();
-    this.bodyOf = new Map();
+    // free-body root of each body (-1 for the static scene and the robot)
+    const rootOf = new Int32Array(model.nbody).fill(-1);
+    for (let b = 1; b < model.nbody; b++) {
+      for (let x = b; x > 0; x = model.body_parentid[x]) if (model.body_jntnum[x] > 0 && model.jnt_type[model.body_jntadr[x]] === 0) { rootOf[b] = x; break; }
+    }
+    data.qpos.set(rollout.qpos[0]); mujoco.mj_forward(model, data);
+    let tableTop = -Infinity, lowest = Infinity;
+    const frame0 = new Map();
+    for (let g = 0; g < model.ngeom; g++) {
+      const b = model.geom_bodyid[g], r = rootOf[b], bx = geomBox(model, data, g);
+      if (r >= 0) { if (!frame0.has(r)) frame0.set(r, new THREE.Box3()); frame0.get(r).union(bx); if (!/^basket/.test(name(OBJ.mjOBJ_BODY.value, r))) lowest = Math.min(lowest, bx.min.z); }
+    }
+    for (let g = 0; g < model.ngeom; g++) {
+      const b = model.geom_bodyid[g];
+      if (rootOf[b] < 0 && /table/.test(name(OBJ.mjOBJ_BODY.value, b))) { const z = geomBox(model, data, g).max.z; if (z <= lowest + 0.03) tableTop = Math.max(tableTop, z); }
+    }
+    if (!Number.isFinite(tableTop)) tableTop = lowest;
     for (let g = 0; g < model.ngeom; g++) {
       const b = model.geom_bodyid[g], bname = name(OBJ.mjOBJ_BODY.value, b), gname = name(OBJ.mjOBJ_GEOM.value, g);
-      if (HIDE_BODY.test(bname) || HIDE_GEOM.test(gname)) continue;
+      if (rootOf[b] < 0 && (HIDE_BODY.test(bname) || HIDE_GEOM.test(gname))) continue;
       if (model.geom_group[g] !== 1 && visBodies.has(b)) continue;      // collision duplicate of a visual body
       if (model.geom_group[g] > 2) continue;
       if (model.geom_rgba[g * 4 + 3] <= 0.01) continue;
@@ -162,10 +193,24 @@ export class Stage {
           mat.map = texCache.get(u); mat.color.set(0xffffff);
         }
       }
-      const o = new THREE.Mesh(geo, mat); o.matrixAutoUpdate = false; o.userData = { g, body: bname };
+      const o = new THREE.Mesh(geo, mat); o.matrixAutoUpdate = false; o.userData = { g, body: bname, root: rootOf[b] };
       this.world.add(o); this.objects.push(o);
     }
-    this.current = { scene: rollout.scene, model, data, mujoco, rollout };
+    // lift the native scene so its table top sits at the workcell surface, then dress the cell around it
+    this.world.position.z = WORK_TOP - tableTop;
+    const lift = this.world.position.z, supply = new THREE.Box3(); let basket = null; this.roots = new Map();
+    for (const [r, bx] of frame0) {
+      const nm = name(OBJ.mjOBJ_BODY.value, r), lb = bx.clone().translate(new THREE.Vector3(0, 0, lift));
+      if (/^basket/.test(nm)) basket = lb; else supply.union(lb);
+      this.roots.set(r, { name: nm, basket: /^basket/.test(nm), off: new THREE.Vector3() });
+    }
+    const rb = mujoco.mj_name2id(model, OBJ.mjOBJ_BODY.value, "robot0_base");
+    const robot = rb >= 0 ? [data.xpos[rb * 3], data.xpos[rb * 3 + 1]] : [-0.6, 0];
+    if (this.cell) this.scene.remove(this.cell);
+    this.cell = buildWorkcell(makeLayout({ robot, supply, basket }));
+    this.scene.add(this.cell);
+    this.current = { scene: rollout.scene, model, data, mujoco, rollout, rootOf };
+    this.prepareRollout();
     this.seek(0);
     this.onStatus("");
   }
@@ -186,9 +231,48 @@ export class Stage {
       const g = o.userData.g;
       m.set(R[g * 9], R[g * 9 + 1], R[g * 9 + 2], P[g * 3], R[g * 9 + 3], R[g * 9 + 4], R[g * 9 + 5], P[g * 3 + 1],
         R[g * 9 + 6], R[g * 9 + 7], R[g * 9 + 8], P[g * 3 + 2], 0, 0, 0, 1);
+      const fx = this.roots?.get(o.userData.root);
+      if (fx && (fx.off.x || fx.off.y || fx.off.z)) { m.elements[12] += fx.off.x; m.elements[13] += fx.off.y; m.elements[14] += fx.off.z; }
       o.matrix.copy(m); o.matrixWorldNeedsUpdate = true;
     }
   }
+
+  // which objects end up outside the basket (the pusher sweeps those into B), from the last recorded frame
+  prepareRollout() {
+    const c = this.current, q = c.rollout.qpos, { model, data } = c;
+    data.qpos.set(q[q.length - 1]); c.mujoco.mj_forward(model, data);
+    const last = new Map();
+    for (let g = 0; g < model.ngeom; g++) { const r = c.rootOf[model.geom_bodyid[g]]; if (r < 0) continue; if (!last.has(r)) last.set(r, new THREE.Box3()); last.get(r).union(geomBox(model, data, g)); }
+    let basket = null; for (const [r, fx] of this.roots) if (fx.basket) basket = last.get(r);
+    for (const [r, fx] of this.roots) {
+      const bx = last.get(r), ctr = bx.getCenter(new THREE.Vector3());
+      const inBasket = basket && ctr.x > basket.min.x - 0.02 && ctr.x < basket.max.x + 0.02 && ctr.y > basket.min.y - 0.02 && ctr.y < basket.max.y + 0.02;
+      fx.leftover = !fx.basket && !inBasket; fx.minX = bx.min.x; fx.cx = ctr.x; fx.off.set(0, 0, 0);
+    }
+    this.leftovers = [...this.roots.values()].filter((f) => f.leftover).length;
+    this.fxMode = "none"; setBelt(this.cell, 0); setPusher(this.cell, 0);
+  }
+
+  // feed: objects ride in from the -Y end of the belt (p 0 -> 1); robot stays at frame 0
+  feed(p) {
+    const e = 1 - Math.pow(1 - p, 3);
+    for (const fx of this.roots.values()) fx.off.set(0, fx.basket ? 0 : -FEED_DIST * (1 - e), 0);
+    setBelt(this.cell, FEED_DIST * e); setPusher(this.cell, 0); this.seek(0);
+  }
+
+  // push: the plate sweeps +X; leftovers in front of it move with it and drop into bin B past the belt edge
+  push(p) {
+    const L = this.cell.userData.layout, plateX = setPusher(this.cell, p < 0.75 ? p / 0.75 : 1 - (p - 0.75) / 0.25);
+    const sweepX = L.pusher.park + 0.015 + (L.pusher.end - L.pusher.park) * Math.min(1, p / 0.75);
+    for (const fx of this.roots.values()) {
+      if (!fx.leftover) { fx.off.set(0, 0, 0); continue; }
+      const dx = Math.max(0, sweepX - fx.minX), over = fx.cx + dx - L.belt.x1;
+      fx.off.set(dx, 0, over > 0 ? -Math.min(WORK_TOP - L.B.z0 - 0.1, over * 4) : 0);
+    }
+    void plateX; this.seek(this.current.rollout.qpos.length - 1);
+  }
+
+  rest() { for (const fx of this.roots?.values() || []) fx.off.set(0, 0, 0); setPusher(this.cell, 0); }
 
   bodyPos(name) {
     const c = this.current; if (!c) return null;

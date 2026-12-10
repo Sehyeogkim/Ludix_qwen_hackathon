@@ -26,11 +26,11 @@ RUNS = Path.home() / "project/Qwen_hackathon/prototype/runs"
 
 # (run key, folder, label shown in the UI)
 SETS = {
-    "q4_C": (RUNS / "nor190_q4max_think/C", "C · memory.md (Qwen4-max)"),
-    "q4_D": (RUNS / "nor190_q4max_think/D_k300", "D · AutoRAG agent (Qwen4-max)"),
-    "bottle_B": (RUNS / "nor181/B", "B · no memory"),
-    "bottle_C": (RUNS / "nor181/C", "C · memory.md"),
-    "bottle_D": (RUNS / "nor181/D", "D · AutoRAG agent"),
+    "q4_C": (RUNS / "nor190_q4max_think/C", "C · memory.md (orchestrator qwen4-max)"),
+    "q4_D": (RUNS / "nor190_q4max_think/D_k300", "D · AutoRAG memory (orchestrator qwen4-max, advisor qwen3.8-flash)"),
+    "bottle_B": (RUNS / "nor181/B", "B · no memory (orchestrator gpt-6-luna)"),
+    "bottle_C": (RUNS / "nor181/C", "C · memory.md (orchestrator gpt-6-luna)"),
+    "bottle_D": (RUNS / "nor181/D", "D · AutoRAG memory (orchestrator gpt-6-luna)"),
 }
 # rollouts exported for playback (all 40 of the main comparison + a few bottle episodes)
 PLAY = {"q4_C": "all", "q4_D": "all", "bottle_D": ["D_j003_i19", "D_j005_i25"], "bottle_C": ["C_j003_i19"], "bottle_B": ["B_j001_i12"]}

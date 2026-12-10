@@ -78,3 +78,11 @@ pre { white-space: pre-wrap; font-size: 11.5px; background: #0b0e11; padding: 8p
 #libQ { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: #0f1316; color: var(--ink); }
 .lib { margin-top: 8px; }
 .seg.wrap button { flex: 1 1 45%; }
+
+.phase { color: var(--d); font-size: 12px; min-width: 76px; text-align: right; }
+.player button.reset { width: auto; padding: 0 10px; }
+.curve { width: 100%; background: #12171b; border: 1px solid var(--line); border-radius: 10px; }
+.curve .ax { stroke: #3a444d; fill: none; } .curve .ln { stroke: var(--d); stroke-width: 2.5; fill: none; }
+.curve text { fill: var(--mute); font-size: 11px; } .curve circle.ok { fill: var(--ok); } .curve circle.bad { fill: var(--bad); }
+.curve.ghost .ln { stroke: #3a444d; stroke-dasharray: 6 6; }
+.empty { position: relative; } .empty p { position: absolute; left: 30px; right: 30px; top: 40px; margin: 0; color: #c4cdd5; font-size: 13px; background: #12171be6; padding: 8px 10px; border-radius: 8px; }

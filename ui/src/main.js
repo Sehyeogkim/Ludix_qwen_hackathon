@@ -16,26 +16,32 @@ async function getRollout(path) {
 }
 
 // ------------------------------------------------------------------ playback
+// Every playback: belt feed (3 s) -> recorded rollout -> pusher sweeps leftovers into B (3 s).
+const FEED_S = 3, PUSH_S = 3;
 let last = 0, acc = 0;
+state.phase = "idle"; state.phaseT = 0;
+function setPhase(ph) { state.phase = ph; state.phaseT = 0; acc = 0; if (ph === "play") stage.rest(); $("#phase").textContent = { feed: "Belt feed", play: "Robot", push: "Pusher → B", done: "Done", idle: "" }[ph]; }
 function tick(t) {
-  const r = state.rollout;
-  if (state.playing && r) {
-    acc += Math.min(0.1, (t - last) / 1000);
-    const dt = 1 / r.fps;
-    while (acc >= dt) {
-      acc -= dt;
-      if (stage.frame >= r.qpos.length - 1) { setPlaying(false); break; }
-      stage.seek(stage.frame + 1);
-    }
+  const r = state.rollout, dt = Math.min(0.1, (t - last) / 1000);
+  if (state.playing && r && stage.current) {
+    if (state.phase === "feed") { state.phaseT += dt; stage.feed(Math.min(1, state.phaseT / FEED_S)); if (state.phaseT >= FEED_S) setPhase("play"); }
+    else if (state.phase === "play") {
+      acc += dt; const step = 1 / r.fps;
+      while (acc >= step) { acc -= step; if (stage.frame >= r.qpos.length - 1) { setPhase(stage.leftovers ? "push" : "done"); break; } stage.seek(stage.frame + 1); }
+    } else if (state.phase === "push") { state.phaseT += dt; stage.push(Math.min(1, state.phaseT / PUSH_S)); if (state.phaseT >= PUSH_S) setPhase("done"); }
+    if (state.phase === "done") setPlaying(false);
     syncPlayer();
   }
   last = t; requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
 
-function setPlaying(p) { state.playing = p; $("#play").textContent = p ? "❚❚" : "▶"; if (p && state.rollout && stage.frame >= state.rollout.qpos.length - 1) stage.seek(0); }
+function setPlaying(p) {
+  if (p && (state.phase === "done" || state.phase === "idle")) { stage.rest(); stage.seek(0); setPhase("feed"); }
+  state.playing = p; $("#play").textContent = p ? "❚❚" : "▶";
+}
 $("#play").onclick = () => setPlaying(!state.playing);
-$("#scrub").oninput = (e) => { stage.seek(+e.target.value); syncPlayer(); };
+$("#scrub").oninput = (e) => { setPhase("play"); stage.seek(+e.target.value); syncPlayer(); };
 $("#viewBtn").onclick = () => stage.view(DEFAULT_VIEW);
 window.addEventListener("keydown", (e) => {
   if (e.target.tagName === "INPUT" && e.target.type === "search") return;
@@ -78,7 +84,7 @@ async function play(path, autoplay = true) {
   $("#scrub").max = r.qpos.length - 1;
   marks();
   try { await stage.load(r); } catch (e) { $("#status").hidden = false; $("#status").textContent = "Scene error: " + e.message; console.error(e); return; }
-  stage.seek(0); syncPlayer(); renderCall();
+  setPhase("idle"); stage.feed(0); syncPlayer(); renderCall();
   if (autoplay) setPlaying(true);
 }
 
@@ -113,7 +119,7 @@ function recoverPanel() {
   }).join("");
   $("#panel").innerHTML = `
     <h2>Recover from failure</h2>
-    <p class="lead">Same 20 starting states, same Qwen4-max orchestrator. <b>C</b> reads a static memory.md; <b>D</b> asks the AutoRAG agent for past failure → recovery episodes at every failure.</p>
+    <p class="lead">Same 20 starting states, same orchestrator (qwen4-max). <b>C</b> reads a static memory.md; <b>D</b> asks the AutoRAG memory (advisor qwen3.8-flash) for past failure → recovery episodes at every failure.</p>
     ${bar(C.label, C.success, C.n, "c")}${bar(D.label, D.success, D.n, "d")}
     <div class="sub">Pick an episode (green = task success)</div>
     <div class="grid">${grid}</div>
@@ -183,17 +189,49 @@ async function libraryPanel() {
   draw();
 }
 
+async function learningPanel() {
+  // runs/nor191 (continual learning): exported later as data/learning.json
+  //   { label, episodes:[{i, success, n_cards}], frozen:{label, success, n}, notes }
+  let L = null;
+  try { const r = await fetch("data/learning.json"); if (r.ok) L = await r.json(); } catch { /* not exported yet */ }
+  const W = 400, H = 170, pad = 28;
+  let chart;
+  if (L?.episodes?.length) {
+    const n = L.episodes.length; let cum = 0;
+    const pts = L.episodes.map((e, k) => { cum += e.success ? 1 : 0; return [pad + ((W - pad * 2) * k) / Math.max(1, n - 1), H - pad - ((H - pad * 2) * cum) / (k + 1)]; });
+    chart = `<svg viewBox="0 0 ${W} ${H}" class="curve"><path d="M${pad} ${H - pad}H${W - pad}M${pad} ${pad}V${H - pad}" class="ax"/>
+      <polyline points="${pts.map((p) => p.join(",")).join(" ")}" class="ln"/>
+      ${L.episodes.map((e, k) => `<circle cx="${pts[k][0]}" cy="${H - 10}" r="4" class="${e.success ? "ok" : "bad"}"/>`).join("")}
+      <text x="${pad}" y="${pad - 8}">running success rate</text><text x="${W - pad}" y="${H - 14}" text-anchor="end">episode ${n}</text></svg>`;
+  } else {
+    chart = `<div class="empty"><svg viewBox="0 0 ${W} ${H}" class="curve ghost"><path d="M${pad} ${H - pad}H${W - pad}M${pad} ${pad}V${H - pad}" class="ax"/>
+      <polyline points="${pad},${H - pad - 20} ${W / 3},${H - pad - 45} ${(2 * W) / 3},${H - pad - 80} ${W - pad},${H - pad - 95}" class="ln"/></svg>
+      <p><b>Waiting for runs/nor191.</b> The curve appears here once the 20 learning episodes and the frozen evaluation are exported.</p></div>`;
+  }
+  $("#panel").innerHTML = `
+    <h2>Keep learning</h2>
+    <p class="lead">After every episode, the new failure → recovery experience is written back to the AutoRAG memory. The next episode can retrieve it. No VLA retraining.</p>
+    <div class="sub">Learning phase · 20 episodes, memory grows</div>
+    ${chart}
+    <div class="sub">Then frozen evaluation · memory fixed</div>
+    ${L?.frozen ? bar(L.frozen.label || "frozen memory", L.frozen.success, L.frozen.n, "d") : `<div class="muted">Not run yet.</div>`}
+    ${L?.notes ? `<p class="note">${esc(L.notes)}</p>` : ""}
+    <p class="foot">Conditions are shown with every number once the run lands (orchestrator, perception, memory learning or frozen, episodes).</p>`;
+}
+
 function go(step) {
   state.step = step;
   document.querySelectorAll("#steps button").forEach((b) => b.classList.toggle("on", b.dataset.step === step));
   if (step === "recover") { recoverPanel(); playCurrent(); }
   if (step === "generalize") { generalizePanel(); play(`data/rollouts/${state.bottle}.json`); }
   if (step === "library") { libraryPanel(); if (!state.rollout) playCurrent(); }
+  if (step === "learning") { learningPanel(); if (!state.rollout) playCurrent(); }
   history.replaceState(null, "", `#${step}`);
 }
 document.querySelectorAll("#steps button").forEach((b) => (b.onclick = () => go(b.dataset.step)));
 
 (async () => {
   state.results = await (await fetch("data/results.json")).json();
-  go(["library", "recover", "generalize"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "recover");
+  go(["library", "recover", "generalize", "learning"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "recover");
 })();
+window.__demo = { stage, state, setPhase, setPlaying };
