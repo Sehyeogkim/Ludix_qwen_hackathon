@@ -2,6 +2,8 @@
 
 Build with Qwen: AutoRAG Hackathon 2026 · 팀 WEMINE · [English](README.en.md)
 
+<p align="center"><img src="media/agentic_loop.gif" alt="Agentic loop: VLM orchestrator calls code skills and the VLA, observes the robot, and retries" width="520"></p>
+
 ## 무엇을 했나
 
 - 시뮬레이션 속 로봇 팔이 캔 두 개를 바구니에 넣다가 가끔 실패해요(헛손질, 떨어뜨림).
